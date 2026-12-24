@@ -1,0 +1,9 @@
+.python/
+nastroje/volba.txt
+*.nosync/
+*.db
+*.part
+__pycache__/
+.DS_Store
+aplikace/zaklad/data/*.pdf
+obsah/balicek/data/zpravy/

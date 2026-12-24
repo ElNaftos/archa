@@ -1,0 +1,2743 @@
+[
+  {
+    "id": "letecky-poplach",
+    "skupina": "valka",
+    "nazev": "Letecký poplach a ostřelování",
+    "popis": "Během pár vteřin vyberete v bytě nebo na ulici místo, které vás ochrání před tlakovou vlnou, sklem i střepinami.",
+    "kdy": "Když zní siréna, slyšíte výbuchy, svist nebo dron, který zní jako moped.",
+    "faze": [
+      {
+        "cas": "Prvních 60 vteřin",
+        "kroky": [
+          "Máte-li sklep nebo kryt na dosah, jděte hned a po schodech. Výtah vynechte, při výpadku v něm uvíznete.",
+          "Nestíháte-li, použijte pravidlo dvou stěn: první stěna zastaví náraz, druhá střepiny a sklo. Mezi vámi a ulicí musí být obě.",
+          "V paneláku to bývá předsíň, koupelna nebo záchod bez okna. Ověřte, že naproti dveřím není okno ani zrcadlo.",
+          "Sedněte si do rohu k nosné zdi, blízko cesty ven, ne pod police a skříňky.",
+          "Stihnete-li to do pár vteřin, zavřete plyn a vypněte hlavní jistič. Po zásahu hrozí požár.",
+          "Schovejte hlavu mezi ruce, zakryjte si uši a pootevřete ústa. Ulevíte bubínkům od tlaku."
+        ]
+      },
+      {
+        "cas": "Když vás to zastihne venku",
+        "kroky": [
+          "Slyšíte svist: hned k zemi. Dopad přijde za 2–3 vteřiny, na běh není čas.",
+          "Lehněte si do příkopu, prohlubně nebo aspoň těsně k obrubníku. Dostaňte se pod úroveň terénu.",
+          "Neschovávejte se za auto, kiosek, do podloubí ani k čerpací stanici.",
+          "Z auta a autobusu vystupte, odběhněte od silnice a lehněte si.",
+          "Na dron nad hlavou nečekejte. Každých 7–10 m změňte směr a zmizte pod pevnou střechu, v nouzi do hustého křoví."
+        ]
+      },
+      {
+        "cas": "Po posledním výbuchu",
+        "kroky": [
+          "Zůstaňte v krytu. Po jednotlivé střelbě čekejte aspoň 5 minut, po raketách a salvách aspoň 10.",
+          "Místo dopadu nechoďte okukovat. Druhý úder může přijít na stejné místo, když se tam sejdou lidé.",
+          "Než otevřete dveře, zkuste je hřbetem ruky. Horké neotvírejte, za nimi hoří.",
+          "V bytě choďte v pevných botách a nejdřív zkuste, jestli není cítit plyn. Do té doby nic nezapínejte a nezapalujte.",
+          "Prohlédněte schodiště a balkony zdola. Je-li prasklá nosná zeď, odejděte."
+        ]
+      },
+      {
+        "cas": "Než přijde další poplach",
+        "kroky": [
+          "Přelepte okna zevnitř fólií nebo širokou páskou a zatáhněte závěs. Sklo nezachráníte, jen omezíte jeho rozlet.",
+          "Odsuňte postele od oken a z předsíně odneste sklo, zrcadla a těžké věci z výšky.",
+          "Nechte v krytém místě boty, svítilnu, vodu, škrtidlo a doklady. V noci spěte rovnou tam."
+        ]
+      }
+    ],
+    "cisla": [
+      {
+        "hodnota": "2 stěny",
+        "popis": "mezi vámi a ulicí, když nestihnete kryt"
+      },
+      {
+        "hodnota": "2–3 s",
+        "popis": "od svistu do dopadu"
+      },
+      {
+        "hodnota": "5 / 10 min",
+        "popis": "čekání po jednotlivé střelbě / po raketách"
+      },
+      {
+        "hodnota": "140 s",
+        "popis": "kolísavý tón všeobecné výstrahy v ČR"
+      }
+    ],
+    "chyby": [
+      "Lidé jdou k oknu natáčet. Tlaková vlna dorazí po záblesku a okno jim vlétne do obličeje.",
+      "Lidé vyběhnou hned po ráně. Další raketa téže salvy může dopadnout i o minuty později.",
+      "Lidé berou dvě stěny jako plnohodnotný kryt. Je to krajní řešení, přímý zásah domu nevydrží. Při delším ostřelování se přesuňte do sklepa."
+    ],
+    "vybaveni": [
+      "pevné boty u postele",
+      "čelovka",
+      "píšťalka",
+      "škrtidlo a obvazy",
+      "široká lepicí páska nebo fólie",
+      "voda",
+      "ochrana sluchu"
+    ],
+    "wiki": [
+      "Protiletecký kryt",
+      "Jednotný systém varování a vyrozumění",
+      "Bezpilotní letadlo",
+      "Barotrauma"
+    ],
+    "zdroje": [
+      {
+        "nazev": "Dovidka.info: chování při ostřelování (ukrajinské centrum strategické komunikace)",
+        "url": "https://dovidka.info/u-zoni-bojovyh-dij/"
+      },
+      {
+        "nazev": "Dovidka.info: rady obyvatelům Chersonu (drony)",
+        "url": "https://dovidka.info/kherson-advice/"
+      },
+      {
+        "nazev": "72 hodin (MV ČR): ukrytí",
+        "url": "https://www.72h.gov.cz/cs/ukryt"
+      },
+      {
+        "nazev": "Ready.gov: výbuchy",
+        "url": "https://www.ready.gov/explosions"
+      }
+    ]
+  },
+  {
+    "id": "ukryt-ve-sklepe",
+    "skupina": "valka",
+    "nazev": "Úkryt ve sklepě",
+    "popis": "Vyberete a upravíte sklep tak, aby v něm dům vydržel dva dny a nestal se pastí.",
+    "kdy": "Když hrozí opakované nálety a nejbližší stálý kryt je daleko nebo zavřený.",
+    "faze": [
+      {
+        "cas": "První hodina: vyberte sklep",
+        "kroky": [
+          "Ověřte dva východy. Druhý může být okno, světlík nebo průchod do sousedního sklepa.",
+          "Vyřaďte sklep, kterým vede plyn, horkovod nebo hlavní potrubí vody. Prasklá trubka zaplaví nebo opaří.",
+          "Vyřaďte garáž s auty, kotelnu a sklad barev. Rozestavěným domům se vyhněte.",
+          "Spočítejte místo: 0,6 m² na sedící osobu. Víc lidí znamená vydýchaný vzduch.",
+          "Zapište si dva až tři náhradní úkryty v okolí pro případ, že tenhle bude plný nebo zasažený."
+        ]
+      },
+      {
+        "cas": "První den: připravte ho",
+        "kroky": [
+          "Odneste hořlaviny, plynové láhve a chemii. Průchod nechte volný v celé šířce.",
+          "Dejte ke každému východu páčidlo, sekeru a lopatu. Zavalené dveře otevřete jen zevnitř.",
+          "Sklepní okna zakryjte zvenčí pytli s hlínou nebo pískem. Větrání nechte aspoň na dvou protilehlých místech.",
+          "Postavte záchod za plachtu na opačný konec, než je voda a jídlo.",
+          "Napište na dveře zvenčí ÚKRYT a počet lidí. Soupis se jmény nechte i u souseda mimo dům.",
+          "Domluvte se, kdo má klíče. Zamčený úkryt při poplachu k ničemu není."
+        ]
+      },
+      {
+        "cas": "Během poplachu",
+        "kroky": [
+          "Nepouštějte plynové topidlo, gril ani centrálu. Oxid uhelnatý ve sklepě zabije všechny najednou.",
+          "Sviťte baterkou, ne svíčkami. Ubírají vzduch a mohou zapálit.",
+          "Bolí-li víc lidí současně hlava a je jim zle, vyveďte všechny a vyvětrejte.",
+          "Seďte dál od dveří a otvorů, u nosné zdi, na podložce, ne na betonu."
+        ]
+      },
+      {
+        "cas": "Při zavalení východu",
+        "kroky": [
+          "Zkuste druhý východ, potom teprve odklízejte. Nehýbejte kusy, které něco podpírají.",
+          "Klepejte na trubku nebo zeď, pískejte, sviťte. Křičte jen v tichu, ušetříte dech a nevdechnete tolik prachu.",
+          "Napište SMS. Projde i ve chvíli, kdy hovor neprojde.",
+          "Neškrtejte zapalovačem, v sutinách může unikat plyn."
+        ]
+      }
+    ],
+    "cisla": [
+      {
+        "hodnota": "0,6 m²",
+        "popis": "plochy na osobu"
+      },
+      {
+        "hodnota": "2",
+        "popis": "nezávislé východy jako minimum"
+      },
+      {
+        "hodnota": "2 dny",
+        "popis": "na tolik připravte zásoby"
+      },
+      {
+        "hodnota": "50 lidí",
+        "popis": "nad tento počet přirozené větrání nestačí"
+      }
+    ],
+    "chyby": [
+      "Lidé utěsní sklep i proti výbuchu. Bez větrání se začnou dusit dřív, než skončí poplach.",
+      "Lidé nanosí zásoby do chodby. Při panice v ní někdo upadne a zablokuje východ.",
+      "Lidé použijí sklep i při úniku chemikálie. Většina těchto látek je těžší než vzduch a steče dolů."
+    ],
+    "vybaveni": [
+      "páčidlo, sekera, lopata",
+      "hasicí přístroj",
+      "pytle s pískem",
+      "svítilny",
+      "voda a jídlo na 2 dny",
+      "kbelík, pytle a plachta na záchod",
+      "deky a podložky",
+      "lékárnička"
+    ],
+    "wiki": [
+      "Improvizovaný úkryt",
+      "Protiletecký kryt",
+      "Otrava oxidem uhelnatým",
+      "Hasičský záchranný sbor České republiky"
+    ],
+    "zdroje": [
+      {
+        "nazev": "Dovidka.info: úkryty a jejich vybavení",
+        "url": "https://dovidka.info/ukryttya/"
+      },
+      {
+        "nazev": "Ukrajinští záchranáři (DSNS): jak se chovat v závalu",
+        "url": "https://armyinform.com.ua/2023/01/18/shho-robyty-yakshho-vy-opynylys-pid-zavalom-rozyasnennya-dsns/"
+      },
+      {
+        "nazev": "Ready.gov: výbuchy",
+        "url": "https://www.ready.gov/explosions"
+      },
+      {
+        "nazev": "72 hodin (MV ČR): ukrytí",
+        "url": "https://www.72h.gov.cz/cs/ukryt"
+      }
+    ]
+  },
+  {
+    "id": "evakuace-autem-pesky",
+    "skupina": "valka",
+    "nazev": "Odjezd z ohrožené oblasti",
+    "popis": "Rozhodnete, kdy odjet a kdy zůstat, a zvládnete cestu i bez navigace, benzinek a signálu.",
+    "kdy": "Když se blíží fronta, hoří okolí nebo úřad vyhlásí evakuaci.",
+    "faze": [
+      {
+        "cas": "Rozhodnutí",
+        "kroky": [
+          "Nařízenou evakuaci uposlechněte. V jiném případě odjeďte, dokud jezdí vlaky a prodávají benzinky.",
+          "Zůstaňte, když se právě střílí, je noc v zaminované oblasti nebo venku uniká chemikálie. Přesun je tehdy nebezpečnější než kryt.",
+          "Určete hranici předem: například dva dny bez vody, zásah ve čtvrti, dojde lék. Až nastane, už se nehádejte.",
+          "Zvolte tři cíle: přespání do hodiny cesty, příbuzné v jiném kraji, hranici.",
+          "Ke každému cíli vyberte dvě trasy, které nevedou přes stejný most, a zakreslete je do papírové mapy."
+        ]
+      },
+      {
+        "cas": "Poslední hodina doma",
+        "kroky": [
+          "Zavřete vodu a plyn. Lednici s mrazákem nechte zapnuté.",
+          "Nechte na dveřích uvnitř lístek: kdy a kam jste odjeli, jména, telefon.",
+          "Rozdělte peníze a doklady mezi dospělé. Na jednu tašku nespoléhejte.",
+          "Dejte dětem do kapsy kartičku se jménem, telefonem a alergiemi.",
+          "Vyfoťte doklady, očkování, technický průkaz a stav bytu. Fotky uložte přímo do telefonu, ne jen do cloudu.",
+          "Vezměte platný pas nebo občanku každému, i miminku."
+        ]
+      },
+      {
+        "cas": "Autem",
+        "kroky": [
+          "Jeďte ve skupině aspoň dvou aut a podělte se o palivo.",
+          "Tankujte už na půlce nádrže. Čerpadla bez proudu nečerpají.",
+          "Zůstaňte na asfaltu. Krajnice, výmoly a polní cesty mohou být zaminované.",
+          "Překážku na silnici neobjíždějte ani neodklízejte. Zastavte a hledejte jinou trasu.",
+          "Kontrolní stanoviště neobjíždějte okolním terénem. Bývá kolem něj zaminováno.",
+          "Zastihne-li vás palba, vystupte a lehněte si dál od silnice. Auto není kryt."
+        ]
+      },
+      {
+        "cas": "Pěšky a po příjezdu",
+        "kroky": [
+          "Počítejte, že část cesty půjdete pěšky. Balte tak, aby každý svůj batoh unesl celý den.",
+          "Jděte ve dne a plánujte dojít dvě hodiny před západem slunce.",
+          "Hned po příjezdu nahlaste novou adresu obci a rodině. Nikdo vás pak nebude hledat v opuštěném bytě.",
+          "V cizině se zapište do systému DROZD, aby o vás česká ambasáda věděla."
+        ]
+      }
+    ],
+    "cisla": [
+      {
+        "hodnota": "2 trasy",
+        "popis": "ke každému cíli, bez společného mostu"
+      },
+      {
+        "hodnota": "½ nádrže",
+        "popis": "na této úrovni už tankujte"
+      },
+      {
+        "hodnota": "2 h před západem",
+        "popis": "nejpozději buďte v cíli"
+      }
+    ],
+    "chyby": [
+      "Lidé čekají, až bude jisté, že je zle. Tehdy odjíždějí všichni a kolona stojí na otevřené silnici.",
+      "Lidé spoléhají, že za hranice odjedou kdykoli. Za stavu ohrožení státu nebo válečného stavu potřebuje každý občan s brannou povinností (18–60 let) souhlas vojenského velitelství.",
+      "Lidé volí maskáčové oblečení, protože je praktické. Z dálky vypadají jako vojáci."
+    ],
+    "vybaveni": [
+      "papírová mapa s trasami",
+      "doklady a kopie",
+      "hotovost v malých bankovkách",
+      "voda a jídlo na 2 dny",
+      "pravidelně užívané léky a recepty",
+      "reflexní vesta do batohu, ne na sebe",
+      "powerbanka"
+    ],
+    "wiki": [
+      "Evakuace",
+      "Evakuační zavazadlo",
+      "Schengenský prostor",
+      "Buzola"
+    ],
+    "zdroje": [
+      {
+        "nazev": "Dovidka.info: evakuace",
+        "url": "https://dovidka.info/evakuatsiya-ta-organizatsiya-pryhystkiv/"
+      },
+      {
+        "nazev": "72 hodin (MV ČR): evakuace",
+        "url": "https://www.72h.gov.cz/cs/evakuace"
+      },
+      {
+        "nazev": "Dovidka.info: pohyb v zaminovaném území",
+        "url": "https://dovidka.info/yak-povodytys-v-umovah-zagrozy-zaminuvannya/"
+      },
+      {
+        "nazev": "DROZD: registrace na cestách (MZV ČR)",
+        "url": "https://drozd.mzv.gov.cz/"
+      },
+      {
+        "nazev": "Branný zákon č. 585/2004 Sb.",
+        "url": "https://www.zakonyprolidi.cz/cs/2004-585"
+      }
+    ]
+  },
+  {
+    "id": "radiace-a-jaderny-vybuch",
+    "skupina": "valka",
+    "nazev": "Radiace a jaderný výbuch",
+    "popis": "Přečkáte nejhorší hodiny spadu a zbavíte se většiny zamoření mýdlem a pytlem.",
+    "kdy": "Po hlášení havárie elektrárny, po špinavé bombě nebo po jaderném záblesku.",
+    "faze": [
+      {
+        "cas": "Prvních 10 minut",
+        "kroky": [
+          "Uvidíte-li záblesk, nedívejte se tam. Lehněte si obličejem dolů, nohama k výbuchu, ruce pod tělo.",
+          "Po přechodu tlakové vlny vstaňte a jděte do nejbližší zděné budovy. Do dopadu spadu máte asi 10 minut nebo víc.",
+          "Jděte do sklepa. Ve vysoké budově bez sklepa jděte do středních pater, co nejdál od obvodových zdí i střechy.",
+          "Pro dítě do školy nejezděte. Škola ho schová lépe než auto pod spadem.",
+          "V autě nezůstávejte. Zdivo, beton a hlína stíní, plech ne."
+        ]
+      },
+      {
+        "cas": "Do hodiny: smyjte to ze sebe",
+        "kroky": [
+          "Svlékněte vrchní vrstvu ještě u dveří. Tím odstraníte až 90 % zamoření.",
+          "Neklepejte ji. Vložte ji do pytle, zavažte a dejte co nejdál od lidí.",
+          "Osprchujte se vlažnou vodou a mýdlem, kůži nedrhněte. Umyjte si i vlasy.",
+          "Bez vody otřete ruce, obličej a vlasy vlhkým hadrem.",
+          "Psa a kočku vykartáčujte venku a umyjte, pak je teprve pusťte dovnitř."
+        ]
+      },
+      {
+        "cas": "Prvních 24–48 hodin",
+        "kroky": [
+          "Zavřete okna, vypněte větrání, klimatizaci a digestoř. Štěrbiny přelepte.",
+          "Zůstaňte uvnitř nejméně 24 hodin, pokud úřady neřeknou jinak. Venku záření za tu dobu výrazně zeslábne.",
+          "Jezte jen zabalené jídlo. Obal nejdřív otřete mokrým hadrem a hadr vyhoďte do pytle.",
+          "Pijte balenou vodu nebo vodu natočenou před spadem. Převaření radioaktivitu neodstraní.",
+          "Nalaďte Radiožurnál a čekejte na pokyn k evakuaci nebo k jodu."
+        ]
+      },
+      {
+        "cas": "Jodové tablety",
+        "kroky": [
+          "Vezměte je jen na pokyn úřadů. Chrání výhradně štítnou žlázu a jen proti radioaktivnímu jodu.",
+          "Dávku změřte podle letáku v krabičce. V okolí Temelína a Dukovan tablety rozdává elektrárna předem.",
+          "Lidem nad 40 let se většinou nedoporučují. Přednost mají děti, těhotné a kojící.",
+          "Novorozencům, těhotným, kojícím a lidem nad 60 dávku neopakujte.",
+          "Kuchyňská jodovaná sůl tablety nenahradí a ve velkém množství škodí."
+        ]
+      }
+    ],
+    "cisla": [
+      {
+        "hodnota": "7 : 10",
+        "popis": "po každém sedminásobku času od výbuchu klesne záření spadu zhruba desetkrát"
+      },
+      {
+        "hodnota": "24 h",
+        "popis": "minimum uvnitř"
+      },
+      {
+        "hodnota": "až 90 %",
+        "popis": "zamoření odstraní svlečení vrchní vrstvy"
+      },
+      {
+        "hodnota": "< 24 h před až 2 h po",
+        "popis": "nejlepší doba pro jod, smysl má ještě do 8 h"
+      },
+      {
+        "hodnota": "16 / 32 / 65 / 130 mg",
+        "popis": "jodid draselný do 1 měsíce / do 3 let / do 12 let / dospělí do 40 (americká CDC, český leták má přednost)"
+      }
+    ],
+    "chyby": [
+      "Lidé si vezmou jod po první zprávě. Dávka chrání zhruba den a v pravou chvíli pak chybí.",
+      "Lidé hned odjíždějí. Spad je nejsilnější v prvních hodinách a v koloně ho dostanou nejvíc.",
+      "Lidé drhnou kůži kartáčem. Odřeninou pustí částice do těla."
+    ],
+    "vybaveni": [
+      "pytle a lepicí páska",
+      "mýdlo a šampon",
+      "náhradní oblečení uvnitř",
+      "balená voda na 2 dny",
+      "zabalené jídlo",
+      "rádio na baterie",
+      "jodové tablety s letákem"
+    ],
+    "wiki": [
+      "Jaderný výbuch",
+      "Radioaktivní kontaminace",
+      "Špinavá bomba",
+      "Jodid draselný",
+      "Protiatomový kryt"
+    ],
+    "zdroje": [
+      {
+        "nazev": "Ready.gov: radiace",
+        "url": "https://www.ready.gov/radiation"
+      },
+      {
+        "nazev": "REMM (USA): jak budovy stíní spad",
+        "url": "https://remm.hhs.gov/buildingblast.htm"
+      },
+      {
+        "nazev": "WHO: jodid draselný při radiační nehodě",
+        "url": "https://www.who.int/news-room/questions-and-answers/item/use-of-potassium-iodine-for-thyroid-protection-during-nuclear-or-radiological-emergencies"
+      },
+      {
+        "nazev": "CDC: dávky jodidu draselného",
+        "url": "https://www.cdc.gov/radiation-emergencies/treatment/potassium-iodide.html"
+      },
+      {
+        "nazev": "Wikipedie (EN): radioaktivní spad a pravidlo 7:10",
+        "url": "https://en.wikipedia.org/wiki/Nuclear_fallout"
+      }
+    ]
+  },
+  {
+    "id": "chemicky-unik",
+    "skupina": "valka",
+    "nazev": "Chemický únik a útok",
+    "popis": "Poznáte jedovatý oblak, vyberete správné patro a rychle ze sebe látku smyjete.",
+    "kdy": "Když víc lidí náhle kolabuje, padají ptáci, cítíte cizí zápach nebo úřad hlásí únik.",
+    "faze": [
+      {
+        "cas": "Prvních 5 minut",
+        "kroky": [
+          "Zjistěte směr větru podle kouře, vlajky nebo stromů. Jděte proti větru, oblaku v cestě uhněte nejdřív stranou.",
+          "Jděte rychle, neběžte. Při běhu vdechnete mnohem víc.",
+          "Dýchejte mělce přes šátek nebo ručník. Množství látky sníží, maska to ale není.",
+          "V autě zavřete okna, vypněte ventilaci, topení i klimatizaci, dojeďte k nejbližší budově a schovejte se v ní.",
+          "Doma jděte do vyššího patra na straně odvrácené od úniku. Sklep vynechte, většina látek je těžší než vzduch."
+        ]
+      },
+      {
+        "cas": "Do 15 minut: utěsněte místnost",
+        "kroky": [
+          "Vyberte místnost s nejméně okny. Voda uvnitř je výhoda.",
+          "Vypněte větrání, digestoř a klimatizaci. Zavřete komínová dvířka.",
+          "Větrací mřížky přelepte alobalem nebo pytlem a páskou.",
+          "Pode dveře nacpěte mokré ručníky. Okna přelepte fólií po celém obvodu rámu.",
+          "Nechte zapnuté rádio a čekejte na odvolání. Potom hned vyvětrejte."
+        ]
+      },
+      {
+        "cas": "Když vás látka zasáhla",
+        "kroky": [
+          "Svlékněte všechno včetně hodinek a opasku. Oděv přes hlavu nepřetahujte, rozstřihněte ho.",
+          "Sundejte brýle a kontaktní čočky.",
+          "Oplachujte se hodně vodou a mýdlem, oči čistou vodou. Kůži nedrhněte.",
+          "Oděv zavažte do pytle a ten do druhého. Nechte ho venku.",
+          "Zasaženému pomáhejte v rukavicích. Potom si hned umyjte ruce.",
+          "Zapište čas a příznaky a dostaňte se k lékaři, jakmile je venku bezpečno."
+        ]
+      }
+    ],
+    "cisla": [
+      {
+        "hodnota": "150 / 112",
+        "popis": "hasiči; řekněte místo, zápach, barvu oblaku a kolik lidí má potíže"
+      },
+      {
+        "hodnota": "nejvyšší patro",
+        "popis": "proti úniku; proti náletu a radiaci naopak dolů"
+      }
+    ],
+    "chyby": [
+      "Lidé utečou do sklepa jako při náletu. Těžký plyn tam steče za nimi.",
+      "Lidé utíkají po větru, protože je to směr od zdroje. Oblak jde za nimi.",
+      "Lidé zůstanou v utěsněné místnosti i po odvolání. Do místnosti se část látky dostane vždy, proto po odvolání hned vyvětrejte."
+    ],
+    "vybaveni": [
+      "fólie nebo pytle na odpad",
+      "široká lepicí páska",
+      "alobal",
+      "ručníky",
+      "nůžky na oděv",
+      "gumové rukavice",
+      "rádio na baterie"
+    ],
+    "wiki": [
+      "Chemická zbraň",
+      "Chlor",
+      "Amoniak",
+      "Integrovaný záchranný systém"
+    ],
+    "zdroje": [
+      {
+        "nazev": "Dovidka.info: chemický útok",
+        "url": "https://dovidka.info/yak-diyaty-pid-chas-ataky-iz-zastosuvannyam-himichnoyi-zbroyi/"
+      },
+      {
+        "nazev": "Ready.gov: únik nebezpečných látek",
+        "url": "https://www.ready.gov/hazmat"
+      },
+      {
+        "nazev": "72 hodin (MV ČR): ukrytí",
+        "url": "https://www.72h.gov.cz/cs/ukryt"
+      }
+    ]
+  },
+  {
+    "id": "miny-drony-munice",
+    "skupina": "valka",
+    "nazev": "Miny, drony a munice",
+    "popis": "Vyjdete z podezřelého místa stejnou cestou a naučíte děti, čeho se nesmějí dotknout.",
+    "kdy": "Po ostřelování, po odchodu vojsk nebo když najdete neznámý předmět či spadlý dron.",
+    "faze": [
+      {
+        "cas": "Našli jste podezřelý předmět",
+        "kroky": [
+          "Zastavte se a nezvedejte nohy. Řekněte ostatním: stůjte.",
+          "Rozhlédněte se kolem bot po drátech, čerstvé hlíně a dalších kusech. Málokdy leží jedna mina sama.",
+          "Vraťte se přesně ve vlastních stopách na asfalt nebo jiný pevný povrch. Nevidíte-li stopy, stůjte a volejte o pomoc.",
+          "Teprve odtud zavolejte 158 nebo 112. Popište místo podle čísla lampy, přejezdu nebo budovy.",
+          "Označte místo z bezpečné vzdálenosti větví nebo hadrem přes cestu. K předmětu se nevracejte."
+        ]
+      },
+      {
+        "cas": "Spadlý dron a trosky",
+        "kroky": [
+          "Nedotýkejte se ho, ani když je rozlomený. Nálož může vybuchnout až po dopadu.",
+          "Nesahejte na tenké vlákno na zemi nebo ve stromech. Vede k dronu a pořeže ruce.",
+          "Odejděte a schovejte se. Nad spadlým strojem často krouží další.",
+          "Nefoťte ho zblízka a polohu nedávejte na internet. Útočník podle ní opraví další zásah."
+        ]
+      },
+      {
+        "cas": "Cesta podezřelým územím",
+        "kroky": [
+          "Jděte jen po vyježděném asfaltu a jen za světla.",
+          "Držte rozestup asi 25 metrů mezi lidmi a 100 metrů mezi auty.",
+          "Nešlapejte na papír, prkno ani hadr. Mohou zakrývat minu.",
+          "Neodklízejte větev či pneumatiku ze silnice. Může být nastražená.",
+          "Najede-li auto na podezřelé místo, zastavte a necouvejte. Volejte pomoc."
+        ]
+      },
+      {
+        "cas": "Návrat domů a děti",
+        "kroky": [
+          "Do domu, kde byli vojáci, vejděte až po prohlídce pyrotechnikem.",
+          "Nelezte do zničené techniky. Kromě munice bývá zamořená jedovatými látkami.",
+          "Naučte děti větu: neberu, stojím, vracím se, řeknu to. Opakujte ji jako hru.",
+          "Ukažte jim obrázek miny motýlek. Vypadá jako barevná plastová hračka."
+        ]
+      }
+    ],
+    "cisla": [
+      {
+        "hodnota": "25 m",
+        "popis": "rozestup mezi lidmi"
+      },
+      {
+        "hodnota": "100 m",
+        "popis": "rozestup mezi auty"
+      },
+      {
+        "hodnota": "158",
+        "popis": "policie, má pyrotechniky"
+      }
+    ],
+    "chyby": [
+      "Lidé couvnou nebo uskočí stranou. Jediné vyzkoušené místo je jejich vlastní stopa.",
+      "Lidé odnesou nález na úřad, aby neublížil dětem. Starou munici může odpálit i otřes.",
+      "Lidé volají přímo od nálezu. Nejdřív odejděte."
+    ],
+    "vybaveni": [],
+    "wiki": [
+      "Pozemní mina",
+      "Nevybuchlá munice",
+      "Kazetová puma",
+      "Bezpilotní letadlo"
+    ],
+    "zdroje": [
+      {
+        "nazev": "Dovidka.info: pohyb v zaminovaném území",
+        "url": "https://dovidka.info/yak-povodytys-v-umovah-zagrozy-zaminuvannya/"
+      },
+      {
+        "nazev": "Dovidka.info: rady obyvatelům Chersonu (drony)",
+        "url": "https://dovidka.info/kherson-advice/"
+      },
+      {
+        "nazev": "Dovidka.info: chování při ostřelování (ukrajinské centrum strategické komunikace)",
+        "url": "https://dovidka.info/u-zoni-bojovyh-dij/"
+      },
+      {
+        "nazev": "Karta MV ČR: nález nevybuchlé munice (PDF)",
+        "url": "https://www.72h.gov.cz/public/files/2025-09/KPS-Nalez-nevybuchle-munice-v1.2.pdf"
+      }
+    ]
+  },
+  {
+    "id": "valecny-stav-a-dezinformace",
+    "skupina": "valka",
+    "nazev": "Válečný stav a falešné zprávy",
+    "popis": "Budete vědět, co po vás stát v ČR smí chtít, a odhalíte podvržený pokyn.",
+    "kdy": "Po vyhlášení krizového stavu, mobilizaci nebo když dům obíhá poplašná zpráva.",
+    "faze": [
+      {
+        "cas": "První hodina: co platí",
+        "kroky": [
+          "Zjistěte přesný název stavu. Stav nebezpečí vyhlašuje hejtman, nouzový stav vláda, stav ohrožení státu a válečný stav Parlament.",
+          "Slyšíte-li o stanném právu, zpozorněte. Mezi českými krizovými stavy není.",
+          "Kolísavý tón sirény 140 vteřin je výstraha. Zapněte Radiožurnál. Zkouška sirén bývá jen první středu v měsíci.",
+          "Rozlišujte povinnost od prosby. Závazné je krizové opatření zveřejněné na úřední desce a ve vysílání."
+        ]
+      },
+      {
+        "cas": "První dny: vaše povinnosti",
+        "kroky": [
+          "Na výzvu se zaevidujte a změnu pobytu nahlaste obci, kde právě jste.",
+          "Uloženou práci vykonejte. Osvobozeni jsou lidé do 18 a od 62 let, invalidé 3. stupně, těhotné a někteří pečující.",
+          "Za stavu ohrožení státu a válečného stavu může úřad obce s rozšířenou působností určit pro obranu i vaše auto nebo stroj. Rozhodnutí si nechte dát písemně.",
+          "Po pracovní výpomoci chtějte potvrzení s daty, počtem hodin a druhem práce. Je v něm i poučení o náhradě.",
+          "Povinnost podle krizového zákona smíte odmítnout, pokud by ohrozila život nebo zdraví vaše či jiných, nebo je v rozporu se zákonem.",
+          "Zákaz vycházení nebo uzavřené území respektujte. Vláda je za stavu ohrožení státu i válečného stavu nařídit může."
+        ]
+      },
+      {
+        "cas": "Mobilizace",
+        "kroky": [
+          "Nařizuje ji prezident na návrh vlády. Podrobnosti najdete v mobilizační vyhlášce na úřední desce.",
+          "Branná povinnost se týká občanů od 18 do 60 let. To ještě neznamená, že všichni hned narukují.",
+          "Rozkaz si přečtěte celý: kam, kdy, co s sebou. Nemůžete-li nastoupit, oznamte to hned krajskému vojenskému velitelství.",
+          "Do ciziny potřebujete za stavu ohrožení státu a válečného stavu jeho souhlas.",
+          "Odmítnout službu kvůli svědomí nebo víře lze písemně s ověřeným podpisem. Voják v záloze na to má 15 dnů od rozhodnutí o odvodu nebo od vyhlášení stavu."
+        ]
+      },
+      {
+        "cas": "Každý den: třídění zpráv",
+        "kroky": [
+          "Zapište ke zprávě tři věci: kdo ji říká, odkud to ví, kdy se to stalo. Chybí-li dvě, nešiřte ji.",
+          "Počkejte na druhý nezávislý zdroj. Dva kanály, které citují totéž video, jsou jeden zdroj.",
+          "Výzvu ke kapitulaci, útěku nebo výběru peněz ověřte v rozhlase. Hlas i video politika jdou vyrobit.",
+          "Mějte v domě jednu nástěnku. Ke každé zprávě pište hodinu a zdroj.",
+          "Pohyb vojáků, zásahy a trosky nefoťte a nesdílejte."
+        ]
+      }
+    ],
+    "cisla": [
+      {
+        "hodnota": "4",
+        "popis": "krizové stavy v ČR"
+      },
+      {
+        "hodnota": "30 dnů",
+        "popis": "nejdéle trvá stav nebezpečí a nouzový stav bez prodloužení"
+      },
+      {
+        "hodnota": "18–60 let",
+        "popis": "věk branné povinnosti"
+      },
+      {
+        "hodnota": "140 s",
+        "popis": "kolísavý tón všeobecné výstrahy"
+      }
+    ],
+    "chyby": [
+      "Lidé pošlou dál poplašnou zprávu „pro jistotu“. Zbytečný útěk pak ucpe silnici sanitkám.",
+      "Lidé otevřou odkaz z SMS od údajného úřadu a přihlásí se do banky. Takový odkaz je podvod.",
+      "Lidé ignorují rozkaz, protože jim přišel pozdě. Zpoždění i překážku ohlaste velitelství hned."
+    ],
+    "vybaveni": [
+      "rádio na baterie",
+      "sešit na zprávy",
+      "doklady a potvrzení v obálce"
+    ],
+    "wiki": [
+      "Válečný stav",
+      "Stav ohrožení státu v Česku",
+      "Nouzový stav",
+      "Všeobecná branná povinnost",
+      "Deepfake"
+    ],
+    "zdroje": [
+      {
+        "nazev": "Ministerstvo obrany, POKOS: krizové stavy (PDF)",
+        "url": "https://pokos.mo.gov.cz/sites/pokos/files/2026-06/4_Bulletin%20POKOS_Krizov%C3%A9%20stavy_0.pdf"
+      },
+      {
+        "nazev": "Krizový zákon č. 240/2000 Sb.",
+        "url": "https://www.zakonyprolidi.cz/cs/2000-240"
+      },
+      {
+        "nazev": "Branný zákon č. 585/2004 Sb.",
+        "url": "https://www.zakonyprolidi.cz/cs/2004-585"
+      },
+      {
+        "nazev": "Zákon o zajišťování obrany ČR č. 222/1999 Sb.",
+        "url": "https://www.zakonyprolidi.cz/cs/1999-222"
+      },
+      {
+        "nazev": "Dovidka.info: spojení a ověřování informací",
+        "url": "https://dovidka.info/zvyazok-ta-poshuk-informatsiyi-v-nadzvychajnyh-sytuatsiyah/"
+      }
+    ]
+  },
+  {
+    "id": "panelak-bez-energii",
+    "skupina": "valka",
+    "nazev": "Panelák bez tepla a vody",
+    "popis": "Udržíte byt ve vysokém patře obyvatelný, když po útoku nejde proud, topení, voda ani výtah.",
+    "kdy": "Po náletu na elektrárnu, teplárnu nebo rozvodnu, když oprava potrvá dny.",
+    "faze": [
+      {
+        "cas": "První hodina",
+        "kroky": [
+          "Napusťte vanu, hrnce a kbelíky, dokud v potrubí drží tlak. Horní patra o něj přijdou první.",
+          "Zaklepejte na dveře výtahu v každém patře a zjistěte, jestli v něm někdo nezůstal.",
+          "Pouštějte horkou vodu opatrně. U dálkového tepla může po výpadku téct až vroucí.",
+          "Vypněte jističe velkých spotřebičů a nechte jednu lampu zapnutou jako signál.",
+          "Zavřete kohout pračky a myčky. Po obnově tlaku může prasklá hadice vytopit byty pod vámi."
+        ]
+      },
+      {
+        "cas": "První den: organizace domu",
+        "kroky": [
+          "Najděte jednoho člověka na každé patro. Sepište nemohoucí, děti, léky a přístroje na proud.",
+          "Nabídněte starým lidem z horních pater místo v přízemí nebo v 1. patře.",
+          "Rozepište směny na nošení vody. Do schodů noste dvě poloviční nádoby, ne jednu plnou.",
+          "Zavřete vchodové a sklepní dveře. Schodištěm uniká teplo z celého domu.",
+          "Určete jeden sklep jako úkryt a jeden suchý kout na odpad."
+        ]
+      },
+      {
+        "cas": "Mráz přes noc",
+        "kroky": [
+          "Přestěhujte dvě rodiny do jednoho bytu uprostřed domu. Teplo mu drží sousední byty.",
+          "Zeptejte se správce, zda vypustí topení a vodu. Zamrzlá stoupačka vyřadí dům i po obnově tepla.",
+          "Vodu v bytě mějte u vnitřní zdi a nádoby neplňte po okraj.",
+          "Plynovým sporákem netopte. V utěsněném bytě rychle vzniká oxid uhelnatý.",
+          "Bez vody nesplachujte. Ucpaná stoupačka vyteče v nejnižších bytech."
+        ]
+      },
+      {
+        "cas": "Když proud naskočí",
+        "kroky": [
+          "Nejdřív rozsviťte jednu lampu a počkejte 20 minut. Síť může znovu spadnout.",
+          "Potom zapněte lednici a router, za 40–60 minut velké spotřebiče.",
+          "Hned dobijte powerbanky, dovařte jídlo do termosek a doplňte vodu.",
+          "Do výtahu nastupte, až proud drží a správce ho prohlédl."
+        ]
+      }
+    ],
+    "cisla": [
+      {
+        "hodnota": "20 min",
+        "popis": "po obnově proudu čekejte s lednicí a routerem"
+      },
+      {
+        "hodnota": "40–60 min",
+        "popis": "s velkými spotřebiči"
+      },
+      {
+        "hodnota": "10–15 l",
+        "popis": "vody na osobu a den i s vařením a hygienou"
+      }
+    ],
+    "chyby": [
+      "Lidé zapnou při obnově všechno naráz. Dům společně shodí jistič nebo celou čtvrť.",
+      "Lidé nechají otevřený kohout, aby poznali, že teče voda. Když přijde v noci, vytopí sousedy.",
+      "Lidé rozpalují na plynu hrnec nebo cihlu, aby si zatopili. Oxid uhelnatý přitom vzniká stejně."
+    ],
+    "vybaveni": [
+      "kanystry 5–10 l",
+      "čelovka",
+      "klíče od sklepa",
+      "seznam sousedů",
+      "termosky",
+      "detektor oxidu uhelnatého"
+    ],
+    "wiki": [
+      "Panelový dům",
+      "Dálkové vytápění",
+      "Vodojem",
+      "Elektrická síť"
+    ],
+    "zdroje": [
+      {
+        "nazev": "Dovidka.info: zima a výpadky proudu za války",
+        "url": "https://dovidka.info/pidgotovka-do-zymy-v-umovah-vijny/"
+      },
+      {
+        "nazev": "72 hodin (MV ČR): bez elektřiny",
+        "url": "https://www.72h.gov.cz/cs/bez-elektriny"
+      },
+      {
+        "nazev": "72 hodin (MV ČR): voda",
+        "url": "https://www.72h.gov.cz/cs/voda"
+      },
+      {
+        "nazev": "HSE (Británie): oxid uhelnatý",
+        "url": "https://www.hse.gov.uk/gas/domestic/co.htm"
+      },
+      {
+        "nazev": "72 hodin (MV ČR): sousedi",
+        "url": "https://www.72h.gov.cz/cs/sousedi"
+      }
+    ]
+  },
+  {
+    "id": "blackout-prvni-hodina",
+    "skupina": "blackout",
+    "nazev": "První hodina bez proudu",
+    "popis": "Stihnete věci, které jdou jen dokud drží tlak vody, signál a baterie.",
+    "kdy": "Když zhasne celá ulice a nevíte proč.",
+    "faze": [
+      {
+        "cas": "Prvních 10 minut",
+        "kroky": [
+          "Zjistěte rozsah: jistič, chodba, okna naproti, světla na obzoru. Je-li tma až k obzoru, připravte se na dlouhý výpadek.",
+          "Pošlete rodině jednu SMS: kde jste, kam jdete, kdy se ozvete. Vysílače drží na bateriích jen omezeně.",
+          "Zapněte v telefonu režim Letadlo. Vypínejte ho jednou za hodinu, vždy ve stejnou minutu.",
+          "Napusťte vodu do všeho, co těsní. Tlak může zmizet během hodin.",
+          "Sporák, žehličku a troubu přepněte na nulu a vytáhněte ze zásuvky. Zapomenutá plotna po obnově proudu zapálí byt."
+        ]
+      },
+      {
+        "cas": "Do 30 minut",
+        "kroky": [
+          "Uložte si mapy, telefonní čísla a návody, dokud běží internet. Čísla opište na papír.",
+          "Zapněte rádio. Mobil FM většinou nechytí, spolehněte se na autorádio nebo tranzistor.",
+          "Projděte dům a poslouchejte u výtahu. Uvězněným řekněte, ať zůstanou uvnitř a šachtou nelezou.",
+          "Dojděte za sousedy, kteří mají doma kyslík, dýchací přístroj nebo elektrický vozík.",
+          "Lednici s mrazákem neotvírejte a nalepte na dveře čas výpadku."
+        ]
+      },
+      {
+        "cas": "Do hodiny",
+        "kroky": [
+          "Auto vyvezte z garáže a najděte ruční odjištění vrat, dokud je vidět.",
+          "Rozhodněte, kdo jde pro děti. Jeden jde, druhý čeká doma.",
+          "Spočítejte vodu a jídlo na osoby a dny. Teprve potom případně jděte nakoupit a vezměte hotovost.",
+          "Připravte na večer jednu osvětlenou místnost. Ostatní nechte ve tmě, ušetříte baterie a nebudete zvenčí nápadní."
+        ]
+      }
+    ],
+    "cisla": [
+      {
+        "hodnota": "4 h",
+        "popis": "vydrží studená zavřená lednice"
+      },
+      {
+        "hodnota": "48 h",
+        "popis": "vydrží zmrazený plný zavřený mrazák"
+      },
+      {
+        "hodnota": "1 lampa",
+        "popis": "nechte ji zapnutou, ukáže návrat proudu"
+      }
+    ],
+    "chyby": [
+      "Lidé telefonují, aby zjistili, co se děje. Vybijí se a ucpou síť, SMS projde snáz.",
+      "Lidé hned otevřou lednici a začnou vařit. Každé otevření zkrátí čas, kdy zůstane studená.",
+      "Lidé vyrazí autem do města. Bez semaforů a benzinek uvíznou a dojede jim nádrž."
+    ],
+    "vybaveni": [
+      "rádio na baterie",
+      "čelovka",
+      "powerbanka",
+      "hotovost v drobných",
+      "papír s čísly",
+      "nádoby na vodu"
+    ],
+    "wiki": [
+      "Elektrická síť",
+      "Vodojem",
+      "Tísňové volání",
+      "SMS"
+    ],
+    "zdroje": [
+      {
+        "nazev": "72 hodin (MV ČR): bez elektřiny",
+        "url": "https://www.72h.gov.cz/cs/bez-elektriny"
+      },
+      {
+        "nazev": "72 hodin (MV ČR): informace a komunikace",
+        "url": "https://www.72h.gov.cz/cs/informace-komunikace"
+      },
+      {
+        "nazev": "72 hodin (MV ČR): voda",
+        "url": "https://www.72h.gov.cz/cs/voda"
+      },
+      {
+        "nazev": "Ready.gov: výpadky proudu",
+        "url": "https://www.ready.gov/power-outages"
+      }
+    ]
+  },
+  {
+    "id": "blackout-prvni-tri-dny",
+    "skupina": "blackout",
+    "nazev": "Blackout: 1. až 3. den",
+    "popis": "Rozvrhnete jídlo, vodu, baterie a lidi tak, aby třetí den nebyl horší než první.",
+    "kdy": "Když výpadek trvá přes noc a nikdo neví, kdy skončí.",
+    "faze": [
+      {
+        "cas": "První den",
+        "kroky": [
+          "Po čtyřech hodinách vyndejte z lednice maso, mléko a hotová jídla. Snězte je hned, nebo je tepelně upravte.",
+          "Přesuňte zmrazené láhve a balíčky do lednice. Tají a chladí ji dál.",
+          "Rozdělte vodu na tři skupiny: pití, vaření, mytí. Vodu z mytí nechte na záchod.",
+          "Zjistěte, kde obec zřídila výdej vody a dobíjení. Vývěsku hledejte u úřadu, školy a hasičárny.",
+          "Zaveďte pevný čas pro zprávy. Stačí ráno, v poledne a večer."
+        ]
+      },
+      {
+        "cas": "První noc",
+        "kroky": [
+          "Spěte všichni v jedné místnosti.",
+          "Oheň ani plynové topidlo nenechávejte přes noc hořet. Oxid uhelnatý zabíjí ve spánku.",
+          "Domluvte hlídku na chodbě nebo aspoň zamkněte vchod.",
+          "Telefony přes noc vypněte úplně, nechte zapnutý jen jeden."
+        ]
+      },
+      {
+        "cas": "Druhý den",
+        "kroky": [
+          "Vyhoďte kazivé jídlo, které bylo dvě hodiny nad 4 °C. Čichem jed nepoznáte a var ho vždy nezničí.",
+          "Udělejte soupis zásob na papír a rozdělte ho na sedm dílů.",
+          "Obejděte sousedy, kteří včera neotevřeli.",
+          "Připravte záchod bez vody. Jednou spláchnete, podruhé už se nádržka nenaplní.",
+          "Telefon dobíjejte z auta jen venku, nikdy s běžícím motorem v garáži."
+        ]
+      },
+      {
+        "cas": "Třetí den",
+        "kroky": [
+          "Rozhodněte, jestli zůstat. Odejděte, když dochází voda nebo lék nebo nejde udržet teplo.",
+          "Dejte lidem úkoly i volno. Kdo nemá co dělat, snáz propadne strachu.",
+          "Vyměňte si se sousedy přebytky a sepište, co domu chybí.",
+          "Zapisujte teplotu v bytě ráno a večer. Klesá-li každý den, přesuňte se k někomu, kdo topí dřevem, dřív než začne mrznout."
+        ]
+      }
+    ],
+    "cisla": [
+      {
+        "hodnota": "2 l",
+        "popis": "na pití na osobu a den, úplné minimum"
+      },
+      {
+        "hodnota": "10–15 l",
+        "popis": "s vařením a hygienou"
+      },
+      {
+        "hodnota": "2 h nad 4 °C",
+        "popis": "a kazivé jídlo vyhoďte"
+      }
+    ],
+    "chyby": [
+      "Lidé šetří pitím místo mytím. Omezte mytí těla, ne pití a mytí rukou.",
+      "Lidé znovu zmrazí maso, které povolilo. Nejdřív ho uvařte, pak teprve zmrazte.",
+      "Lidé splachují pitnou vodou. Jedno spláchnutí spotřebuje denní pití několika lidí."
+    ],
+    "vybaveni": [
+      "sešit a tužka",
+      "teploměr do lednice a pokoje",
+      "chladicí box",
+      "kanystry",
+      "pytle a kočkolit",
+      "rádio"
+    ],
+    "wiki": [
+      "Pitná voda",
+      "Salmonelóza",
+      "Hygiena",
+      "Otrava oxidem uhelnatým"
+    ],
+    "zdroje": [
+      {
+        "nazev": "72 hodin (MV ČR): voda",
+        "url": "https://www.72h.gov.cz/cs/voda"
+      },
+      {
+        "nazev": "72 hodin (MV ČR): jídlo",
+        "url": "https://www.72h.gov.cz/cs/jidlo"
+      },
+      {
+        "nazev": "72 hodin (MV ČR): bez elektřiny",
+        "url": "https://www.72h.gov.cz/cs/bez-elektriny"
+      },
+      {
+        "nazev": "Ready.gov: výpadky proudu",
+        "url": "https://www.ready.gov/power-outages"
+      },
+      {
+        "nazev": "Velké Meziříčí: blackout, doporučení pro obyvatele (PDF)",
+        "url": "https://www.velkemezirici.cz/images/stories/2024/09/p%C5%99%C3%ADloha_1_Blackout_-_v%C5%A1eobecn%C3%A1_doporu%C4%8Den%C3%AD.pdf"
+      }
+    ]
+  },
+  {
+    "id": "blackout-druhy-tyden",
+    "skupina": "blackout",
+    "nazev": "Druhý týden a dál",
+    "popis": "Přejdete z přečkávání na provoz: směny, zdroje, čistota a zdraví celého domu.",
+    "kdy": "Když je jasné, že proud týden nebo déle nepoběží.",
+    "faze": [
+      {
+        "cas": "Den 7: inventura",
+        "kroky": [
+          "Spočítejte zásoby v kaloriích: kcal na 100 g z obalu krát hmotnost. Výsledek vydělte počtem lidí a číslem 2 100. Vyjde počet dní.",
+          "Vyjde-li méně než 14 dní, hned hledejte výdej, výměnu nebo příbuzné mimo oblast.",
+          "Sepište léky podle dne, kdy dojdou. Lékaře hledejte dva týdny předem.",
+          "Spočítejte, kolik elektřiny denně opravdu potřebujete, a zbytek spotřebičů odložte."
+        ]
+      },
+      {
+        "cas": "Den 8–10: provoz",
+        "kroky": [
+          "Rozdělte role: voda, dřevo a teplo, vaření, čistota, zprávy, děti. Každý má zástupce.",
+          "Vařte jednou denně pro víc bytů. Jeden velký hrnec spotřebuje méně paliva než pět malých.",
+          "Určete jedno místo na fekálie a jedno na ostatní odpad, obě daleko od studny a vchodu.",
+          "Střídejte hlídku a spánek. Z nevyspání přibývá úrazů a hádek."
+        ]
+      },
+      {
+        "cas": "Den 11–14: zdraví",
+        "kroky": [
+          "Myjte si ruce mýdlem u záchodu a před jídlem u společného kanystru. Průjem se domem šíří rychle.",
+          "Nemocného s průjmem oddělte a dejte mu vlastní kbelík.",
+          "Ohlaste obci lidi, kteří potřebují dialýzu, kyslík nebo inzulin. Bez hlášení o nich nikdo neví.",
+          "Každou drobnou ránu omyjte a zakryjte hned."
+        ]
+      },
+      {
+        "cas": "Každý další týden",
+        "kroky": [
+          "Plán přepočítejte podle skutečné spotřeby.",
+          "Udržujte jednu teplou společnou místnost pro starší lidi a děti.",
+          "Až začnou proud přidělovat po hodinách, zapojujte spotřebiče postupně. Přednost má voda, nabíjení a chlazení léků.",
+          "Jeden den v týdnu udělejte jiný: lepší jídlo, hra, mytí vlasů."
+        ]
+      }
+    ],
+    "cisla": [
+      {
+        "hodnota": "2 100 kcal",
+        "popis": "průměrná denní potřeba, s níž počítá UNHCR"
+      },
+      {
+        "hodnota": "14 dní",
+        "popis": "s nižší zásobou hledejte další zdroj už teď"
+      }
+    ],
+    "chyby": [
+      "Lidé drží zásoby v tajnosti a každý vaří sám. Rychle dojde palivo, i když jídla je dost.",
+      "Lidé hned první týden drasticky omezí jídlo. Chybí jim pak síla nosit vodu a dřevo.",
+      "Lidé vylévají záchod za dům. Splašky se dostanou do studny a dům onemocní."
+    ],
+    "vybaveni": [
+      "kalendář léků",
+      "velký hrnec",
+      "kanystr s kohoutkem",
+      "mýdlo",
+      "pracovní rukavice",
+      "lopata"
+    ],
+    "wiki": [
+      "Krizové řízení",
+      "Joule",
+      "Hygiena",
+      "Cholera"
+    ],
+    "zdroje": [
+      {
+        "nazev": "UNHCR: standard nouzové potravinové pomoci",
+        "url": "https://emergency.unhcr.org/emergency-assistance/food-security/emergency-food-assistance-standard"
+      },
+      {
+        "nazev": "WHO: průjmová onemocnění",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/diarrhoeal-disease"
+      },
+      {
+        "nazev": "Oregon State University: nouzový dvoukbelíkový záchod",
+        "url": "https://extension.oregonstate.edu/catalog/pub/em9334"
+      },
+      {
+        "nazev": "72 hodin (MV ČR): sousedi",
+        "url": "https://www.72h.gov.cz/cs/sousedi"
+      }
+    ]
+  },
+  {
+    "id": "nouzova-elektrina",
+    "skupina": "blackout",
+    "nazev": "Nouzová elektřina",
+    "popis": "Spočítáte, co utáhne powerbanka, autobaterie nebo solár, a neohrozíte sebe ani montéry.",
+    "kdy": "Když potřebujete světlo, telefon, rádio, router nebo lednici bez sítě.",
+    "faze": [
+      {
+        "cas": "Spočítejte to",
+        "kroky": [
+          "Převádějte všechno na watthodiny: volty krát ampérhodiny. Powerbanka 20 000 mAh má 3,7 V × 20 Ah = 74 Wh.",
+          "Autobaterie 12 V 60 Ah má na papíře 720 Wh. Plánujte nejvýš polovinu, hluboké vybití ji ničí a auto nenastartuje.",
+          "Spotřebu zjistěte ze štítku: watty krát hodiny. Router 10 W by ze 74Wh powerbanky běžel nejvýš 7 hodin.",
+          "Lednici spočítejte z energetického štítku: roční kWh děleno 365. Při 180 kWh za rok je to asi 0,5 kWh denně.",
+          "Odečtěte ztráty v měniči a kabelech. Vypočtená výdrž je strop, skutečná bude vždy kratší."
+        ]
+      },
+      {
+        "cas": "Nejdřív bez měniče",
+        "kroky": [
+          "Nabíjejte telefon z USB zásuvky v autě, ne přes měnič a síťovou nabíječku. Každý převod ubírá.",
+          "Router na 9 nebo 12 V napájejte z powerbanky přes kabel se zvyšovačem napětí. Napětí a konektor ověřte na štítku.",
+          "Zásuvka v autě unese jen malý výkon. Největší proud najdete na pojistce a v návodu k autu.",
+          "Topení, konvici, vařič a fén z baterie nepouštějte. Vyprázdní ji během chvíle."
+        ]
+      },
+      {
+        "cas": "Solární panel",
+        "kroky": [
+          "Natočte panel kolmo ke slunci a několikrát denně ho posuňte. I stín přes roh výrazně srazí výkon.",
+          "Dejte baterii do stínu, na slunci stojí jen panel.",
+          "Panel připojte k baterii vždy přes regulátor.",
+          "V zimě a pod mrakem počítejte se zlomkem výkonu na štítku. Nabíjejte hlavně kolem poledne."
+        ]
+      },
+      {
+        "cas": "Elektrocentrála",
+        "kroky": [
+          "Postavte ji venku aspoň 6 metrů od oken a dveří, výfukem pryč. Garáž s otevřenými vraty venku není.",
+          "Spotřebiče připojte přímo venkovní prodlužovačkou s dostatečným průřezem. Nejdřív sečtěte watty.",
+          "Nikdy ji nepřipojujte do zásuvky v bytě. Proud projde přes trafo zpátky do sítě a může zabít montéra nebo souseda.",
+          "Napájení celého domu smí připravit jen elektrikář, a to s přepínačem, který dům od sítě odpojí.",
+          "Palivo dolévejte do vypnutého a vychladlého motoru.",
+          "Pouštějte ji v blocích: lednice, mrazák a nabíjení současně, potom ticho."
+        ]
+      }
+    ],
+    "cisla": [
+      {
+        "hodnota": "74 Wh",
+        "popis": "powerbanka 20 000 mAh"
+      },
+      {
+        "hodnota": "360 Wh",
+        "popis": "polovina autobaterie 60 Ah"
+      },
+      {
+        "hodnota": "0,5 kWh/den",
+        "popis": "lednice se 180 kWh za rok"
+      },
+      {
+        "hodnota": "6 m",
+        "popis": "nejmenší vzdálenost centrály od oken"
+      }
+    ],
+    "chyby": [
+      "Lidé vypnou hlavní jistič a centrálu zapojí do zásuvky. Stačí, aby ho někdo nahodil, a zabíjí. Obejdou tím i jištění vedení.",
+      "Lidé věří číslu mAh. Platí pro 3,7 V uvnitř, na výstupu 5 V nebo 12 V je ampérhodin méně.",
+      "Lidé nechají centrálu běžet na balkoně. Spaliny natečou do okolních bytů."
+    ],
+    "vybaveni": [
+      "powerbanka",
+      "USB nabíječka do auta",
+      "kabel USB na 9/12 V",
+      "wattmetr",
+      "solární panel s regulátorem",
+      "venkovní prodlužovačka",
+      "detektor oxidu uhelnatého"
+    ],
+    "wiki": [
+      "Powerbanka",
+      "Olověný akumulátor",
+      "Střídač",
+      "Solární panel",
+      "Motorgenerátor se spalovacím motorem"
+    ],
+    "zdroje": [
+      {
+        "nazev": "CPSC (USA): bezpečnost elektrocentrál (PDF)",
+        "url": "https://www.cpsc.gov/s3fs-public/Portable_Generator_Safety_Alert_2017_5123.pdf"
+      },
+      {
+        "nazev": "Ready.gov: výpadky proudu",
+        "url": "https://www.ready.gov/power-outages"
+      },
+      {
+        "nazev": "Dovidka.info: zima a výpadky proudu za války",
+        "url": "https://dovidka.info/pidgotovka-do-zymy-v-umovah-vijny/"
+      },
+      {
+        "nazev": "72 hodin (MV ČR): bez elektřiny",
+        "url": "https://www.72h.gov.cz/cs/bez-elektriny"
+      }
+    ]
+  },
+  {
+    "id": "teplo-v-jedne-mistnosti",
+    "skupina": "blackout",
+    "nazev": "Teplo v jedné místnosti",
+    "popis": "Zmenšíte obydlený prostor tak, že ho zahřejí lidé a jedno bezpečné topidlo.",
+    "kdy": "Když v zimě přestane topení a v bytě začne klesat teplota.",
+    "faze": [
+      {
+        "cas": "První hodina",
+        "kroky": [
+          "Vyberte nejmenší místnost, nejlépe na jih, uprostřed domu a s bytem nad i pod sebou.",
+          "Zatěsněte spodek dveří srolovaným ručníkem a přes dveře pověste deku.",
+          "Přelepte spáry oken malířskou páskou. Nejvíc tepla utíká škvírami.",
+          "Položte koberce a matrace. Seďte a spěte na nich, ne na holé podlaze."
+        ]
+      },
+      {
+        "cas": "Do večera",
+        "kroky": [
+          "Napněte na okenní rám průhlednou fólii a přilepte ji po celém obvodu. Vzduch mezi ní a sklem izoluje.",
+          "Ve dne pusťte dovnitř slunce, za soumraku zakryjte okno dekou.",
+          "Postavte přes postel stan nebo stůl s dekami. Zahřejete malý prostor místo celého pokoje.",
+          "Vodu a elektroniku přineste k sobě. Baterie v mrazu ztrácí kapacitu."
+        ]
+      },
+      {
+        "cas": "Noc",
+        "kroky": [
+          "Nalijte do pevné láhve horkou, ne vroucí vodu, zabalte ji do ponožky a dejte k nohám.",
+          "Vezměte si na tělo tenkou vrstvu, která odvádí pot, na ni fleece nebo vlnu. Do postele jděte v suchém.",
+          "Přidejte víc tenkých dek místo jedné silné. Teplo drží vzduch mezi nimi.",
+          "Najezte se před spaním a vypijte něco teplého. Alkohol vynechte, tělo po něm chladne rychleji."
+        ]
+      },
+      {
+        "cas": "Máte-li kamna nebo topidlo",
+        "kroky": [
+          "Detektor oxidu uhelnatého dejte do místnosti, kde spíte.",
+          "Topidlo na propan-butan používejte uvnitř jen tehdy, dovoluje-li to výrobce. Nechte škvíru na větrání a před spaním ho zhasněte.",
+          "Plynovým sporákem ani troubou netopte.",
+          "Žlutý plamen, saze a zarosená okna hlásí špatné hoření. Zhasněte a vyvětrejte.",
+          "Bolí-li dva lidi zároveň hlava, jděte všichni ven a potom teprve hledejte příčinu."
+        ]
+      }
+    ],
+    "cisla": [
+      {
+        "hodnota": "< 35 °C",
+        "popis": "tělesná teplota podchlazení; volejte 155"
+      },
+      {
+        "hodnota": "≥ 6 m",
+        "popis": "od oken venku s grilem, vařičem i centrálou"
+      }
+    ],
+    "chyby": [
+      "Lidé podchlazeného třou, dají ho do horké vany nebo ho obloží horkými láhvemi. Zhorší tím jeho stav. Zabalte ho do sucha a dejte mu teplé sladké pití, je-li plně při vědomí.",
+      "Lidé utěsní pokoj a zapálí v něm gril nebo vařič. Právě kombinace izolace a ohně zabíjí.",
+      "Lidé větrají dlouho pootevřeným oknem. Otevřete ho dokořán na chvíli, zdi zůstanou teplé."
+    ],
+    "vybaveni": [
+      "malířská páska",
+      "průhledná fólie",
+      "deky a karimatky",
+      "láhve na horkou vodu",
+      "teploměr",
+      "detektor oxidu uhelnatého"
+    ],
+    "wiki": [
+      "Podchlazení",
+      "Tepelný izolant",
+      "Vedení tepla",
+      "Oxid uhelnatý"
+    ],
+    "zdroje": [
+      {
+        "nazev": "Dovidka.info: zima a výpadky proudu za války",
+        "url": "https://dovidka.info/pidgotovka-do-zymy-v-umovah-vijny/"
+      },
+      {
+        "nazev": "NHS: podchlazení",
+        "url": "https://www.nhs.uk/conditions/hypothermia/"
+      },
+      {
+        "nazev": "HSE (Británie): oxid uhelnatý",
+        "url": "https://www.hse.gov.uk/gas/domestic/co.htm"
+      },
+      {
+        "nazev": "72 hodin (MV ČR): bez elektřiny",
+        "url": "https://www.72h.gov.cz/cs/bez-elektriny"
+      },
+      {
+        "nazev": "Ready.gov: výpadky proudu",
+        "url": "https://www.ready.gov/power-outages"
+      }
+    ]
+  },
+  {
+    "id": "vareni-bez-proudu",
+    "skupina": "blackout",
+    "nazev": "Vaření bez proudu a plynu",
+    "popis": "Uvaříte teplé jídlo se zlomkem paliva a neotrávíte se spalinami.",
+    "kdy": "Když nejde sporák a paliva do vařiče máte jen pár dávek.",
+    "faze": [
+      {
+        "cas": "Nejdřív bez ohně",
+        "kroky": [
+          "Kuskus, vločky a instantní kaši zalijte studenou vodou. Změknou samy, jen to trvá déle.",
+          "Konzervy s hotovým jídlem jezte studené. Jsou už uvařené.",
+          "Luštěniny večer namočte. Zkrátíte var. Vodu z namáčení vylijte."
+        ]
+      },
+      {
+        "cas": "Termobox: dovaření bez paliva",
+        "kroky": [
+          "Vezměte bednu, chladicí box nebo krabici a vystelte ji dekou, spacákem nebo polštáři. Na dno dejte složený ručník.",
+          "Naplňte hrnec skoro po okraj a jídlo nechte ponořené v tekutině. Poloprázdný rychle vychladne.",
+          "Přiveďte ho k plnému varu a povařte s pokličkou, u zeleninového guláše asi 15 minut.",
+          "Zabalte hrnec i s pokličkou ze všech stran a neotvírejte ho 2–4 hodiny.",
+          "Fazole předtím vařte naprudko aspoň 10 minut. Samotné dovaření v teple jed v nich nezničí.",
+          "Po vybalení změřte teplotu. Bylo-li jídlo déle než 2 hodiny pod 60 °C, vyhoďte ho."
+        ]
+      },
+      {
+        "cas": "Oheň a vařič",
+        "kroky": [
+          "Vařte jen venku, aspoň 6 metrů od oken. Balkon, garáž ani předsíň stanu venku nejsou.",
+          "Postavte kolem ohniště závětří z cihel nebo plechu. Plynovou kartuši nezakrývejte, přehřátá může prasknout.",
+          "Hrnec vždy přiklopte a ohřívejte jen tolik vody, kolik opravdu použijete.",
+          "Po uvaření hned postavte na zbytkové teplo vodu na mytí."
+        ]
+      },
+      {
+        "cas": "Celodenní rytmus",
+        "kroky": [
+          "Vařte jednou denně. Vroucí vodu slijte do termosek na čaj a ranní kaši.",
+          "Uvařte jen to, co sníte. Zbytek bez lednice se do druhého dne zkazí.",
+          "Zapisujte, kolik jídel vydrží jedna kartuše. Teprve pak plánujte týden."
+        ]
+      }
+    ],
+    "cisla": [
+      {
+        "hodnota": "10 min",
+        "popis": "prudkého varu potřebují fazole"
+      },
+      {
+        "hodnota": "60 °C",
+        "popis": "pod touto teplotou se v jídle množí bakterie"
+      },
+      {
+        "hodnota": "6 m",
+        "popis": "od oken s grilem a vařičem"
+      }
+    ],
+    "chyby": [
+      "Lidé dají do termoboxu malé množství jídla. Zchladne do teploty, kde bakterie rostou nejrychleji.",
+      "Lidé vaří na grilu za otevřeným oknem. Dřevěné uhlí vydává oxid uhelnatý, i když už nekouří.",
+      "Lidé vaří fazole jen pomalu na mírném teple. Bez prudkého varu je po nich zle."
+    ],
+    "vybaveni": [
+      "hrnec s těsnou pokličkou",
+      "bedna a deky",
+      "vařič a kartuše",
+      "termosky",
+      "kuchyňský teploměr",
+      "zápalky ve sklenici"
+    ],
+    "wiki": [
+      "Termoska",
+      "LPG",
+      "Oxid uhelnatý",
+      "Tepelný izolant"
+    ],
+    "zdroje": [
+      {
+        "nazev": "West Sussex: domácí termobox na dovaření",
+        "url": "https://www.westsussex.gov.uk/land-waste-and-housing/waste-and-recycling/recycling-and-waste-prevention/waste-prevention-blog/diy-thermal-cookers"
+      },
+      {
+        "nazev": "Wikipedie (EN): vaření zbytkovým teplem",
+        "url": "https://en.wikipedia.org/wiki/Thermal_cooking"
+      },
+      {
+        "nazev": "72 hodin (MV ČR): jídlo",
+        "url": "https://www.72h.gov.cz/cs/jidlo"
+      },
+      {
+        "nazev": "Ready.gov: výpadky proudu",
+        "url": "https://www.ready.gov/power-outages"
+      }
+    ]
+  },
+  {
+    "id": "zachod-bez-vody",
+    "skupina": "blackout",
+    "nazev": "Záchod a hygiena bez vody",
+    "popis": "Udržíte byt bez zápachu a rodinu bez průjmu se dvěma kbelíky a pytlem pilin.",
+    "kdy": "Když neteče voda nebo nefunguje kanalizace.",
+    "faze": [
+      {
+        "cas": "První hodina",
+        "kroky": [
+          "Přestaňte splachovat. Nádržka stačí na jedno použití, potom hrozí ucpaná stoupačka.",
+          "Do suché mísy vložte silný pytel, do něj noviny nebo kočkolit. Poslouží, než připravíte kbelíky.",
+          "V přízemí utěsněte podlahovou vpusť a mísu. Splašky z horních pater mohou vytéct u vás."
+        ]
+      },
+      {
+        "cas": "Dva kbelíky",
+        "kroky": [
+          "Označte jeden MOČ a druhý STOLICE. Oddělením zmizí většina zápachu i objemu.",
+          "Kbelík na moč nechte bez pytle a zakrývejte víkem.",
+          "Do kbelíku na stolici dejte silný pytel a na dno hrst pilin.",
+          "Po každém použití zasypte stolici půl hrnkem pilin, hoblin, rašeliny nebo natrhaného papíru.",
+          "Naplňte pytel nejvýš do poloviny. Zavažte ho a vložte do druhého.",
+          "Zakryjte kbelík síťkou nebo volným víkem kvůli mouchám. Vzduch obsah vysušuje."
+        ]
+      },
+      {
+        "cas": "Kam s tím",
+        "kroky": [
+          "Moč zřeďte vodou a vylévejte pokaždé na jiné místo na trávník, ne ke studni ani k potoku.",
+          "Zavřené pytle dejte venku do nádoby s víkem, oddělené od běžného odpadu. Občas odpusťte plyn, jinak prasknou.",
+          "Sledujte, kdy a kde je obec bude vybírat. Do té doby je nezakopávejte u vody."
+        ]
+      },
+      {
+        "cas": "Mytí s litrem vody",
+        "kroky": [
+          "Dejte ke kbelíkům kanystr s kohoutkem, mýdlo a záchytnou mísu.",
+          "Myjte si ruce vodou a mýdlem. Na viditelně špinavých rukou gel nefunguje.",
+          "Tělo umyjte hadříkem v pořadí obličej, podpaží, rozkrok, nohy. Hadřík potom vyvařte.",
+          "Použitou vodou z mytí zřeďte moč, než ji vylijete. Na nic jiného ji nepoužívejte.",
+          "Nemocnému s průjmem vyhraďte vlastní kbelík, ručník a hrnek."
+        ]
+      }
+    ],
+    "cisla": [
+      {
+        "hodnota": "1–2 l",
+        "popis": "moči denně na osobu"
+      },
+      {
+        "hodnota": "< 1 kg",
+        "popis": "stolice týdně na osobu"
+      },
+      {
+        "hodnota": "½ hrnku",
+        "popis": "pilin po každém použití"
+      },
+      {
+        "hodnota": "½ pytle",
+        "popis": "víc ho neplňte"
+      }
+    ],
+    "chyby": [
+      "Lidé dělají obojí do jednoho pytle. Je těžký, protrhne se a směs brzy páchne.",
+      "Lidé zavřou stolici vzduchotěsně. Vznikne plyn a pytel praskne.",
+      "Lidé hodí do mísy vlhčené ubrousky. Po obnově vody ucpou stoupačku celého domu."
+    ],
+    "vybaveni": [
+      "2 kbelíky asi 20 l",
+      "prkénko nebo pěnová trubka na okraj",
+      "silné pytle",
+      "piliny, hobliny nebo kočkolit",
+      "kanystr s kohoutkem",
+      "mýdlo",
+      "rukavice"
+    ],
+    "wiki": [
+      "Kompostovací toaleta",
+      "Suchý záchod",
+      "Hygiena",
+      "Průjem"
+    ],
+    "zdroje": [
+      {
+        "nazev": "Oregon State University: nouzový dvoukbelíkový záchod",
+        "url": "https://extension.oregonstate.edu/catalog/pub/em9334"
+      },
+      {
+        "nazev": "PHLUSH: časté otázky ke dvoukbelíkovému záchodu",
+        "url": "https://phlush.org/twin-bucket-toilet-faqs/"
+      },
+      {
+        "nazev": "72 hodin (MV ČR): voda",
+        "url": "https://www.72h.gov.cz/cs/voda"
+      }
+    ]
+  },
+  {
+    "id": "voda-najit-a-vycistit",
+    "skupina": "preziti",
+    "nazev": "Voda: najít a vyčistit",
+    "popis": "Najdete vodu doma i v okolí a zvolíte úpravu podle toho, čím je znečištěná.",
+    "kdy": "Když z kohoutku neteče voda nebo je zakázané ji pít.",
+    "faze": [
+      {
+        "cas": "První hodina: doma",
+        "kroky": [
+          "Zavřete přívod vody do bytu, teprve pak čerpejte z bojleru. Vypněte mu proud, nechte ho zchladnout a vodu vypusťte spodním ventilem.",
+          "V domě zkuste nejnižší kohoutek a nahoře jeden otevřete. Zbytek vody z trubek steče dolů.",
+          "Vodu z nádržky záchodu nechte na mytí a splachování, ne na pití.",
+          "Rozpusťte led z mrazáku a slijte nálev z konzerv do polévky.",
+          "Vodu z radiátorů a vodních postelí nepijte. Bývá v ní chemie."
+        ]
+      },
+      {
+        "cas": "Venku: co brát a co ne",
+        "kroky": [
+          "Hledejte v pořadí: výdej obce, hlubší studna, pramen, dešťovka, potok, rybník.",
+          "Vynechte vodu s olejovým filmem, zápachem chemie, barevnou nebo s mrtvými rybami. Var ani chlor ji nezachrání.",
+          "Vodu z řeky pod městem, polem a továrnou berte jako poslední.",
+          "Tekoucí voda je lepší než stojatá. Nabírejte ji pod hladinou, ne ode dna, a výš po proudu, než se myjete.",
+          "Mějte zvlášť nádobu na surovou a na čistou vodu. Popište je."
+        ]
+      },
+      {
+        "cas": "Vyčištění",
+        "kroky": [
+          "Nechte vodu usadit a přelijte ji přes hustou látku nebo kávový filtr. Kal zeslabuje účinek chloru i slunce.",
+          "Převařte ji: 1 minuta prudkého varu, nad 1 000 m 3 minuty. Je to nejspolehlivější způsob proti bakteriím, virům i parazitům.",
+          "Nemáte-li palivo, použijte tablety na pitnou vodu podle obalu. Parazita kryptosporidium zničí jen tablety s oxidem chloričitým.",
+          "Cestovní filtr s póry do 0,3 µm zachytí bakterie i parazity. Viry projdou, proto vodu potom ještě dezinfikujte.",
+          "Čistý chlornan 5–9 % bez vůně a přísad: 2 kapky na litr, zakalená nebo ledová voda 4. Zamíchejte a čekejte 30 minut.",
+          "Necítíte-li po půl hodině slabě chlor, dávku jednou zopakujte a čekejte dalších 15 minut."
+        ]
+      },
+      {
+        "cas": "Bez paliva i chemie",
+        "kroky": [
+          "Naplňte čirou PET láhev do 3 litrů přefiltrovanou vodou. Přes plnou láhev musí jít přečíst novinový titulek.",
+          "Položte ji naležato na plné slunce na 6 hodin, nejlépe na plech.",
+          "Je-li víc než půl oblohy zatažené, nechte ji ležet dva dny po sobě. V dešti metoda nefunguje.",
+          "Pijte přímo z láhve, přelitím vodu znovu znečistíte."
+        ]
+      }
+    ],
+    "cisla": [
+      {
+        "hodnota": "1 min",
+        "popis": "varu, nad 1 000 m 3 minuty"
+      },
+      {
+        "hodnota": "2 kapky/l",
+        "popis": "chlornanu 5–9 %, zakalená voda 4"
+      },
+      {
+        "hodnota": "30 min",
+        "popis": "působení chlornanu"
+      },
+      {
+        "hodnota": "6 h",
+        "popis": "plného slunce v PET láhvi"
+      },
+      {
+        "hodnota": "0,3 µm",
+        "popis": "póry filtru, aby zachytil bakterie"
+      },
+      {
+        "hodnota": "2 l",
+        "popis": "pitné vody na osobu a den"
+      }
+    ],
+    "chyby": [
+      "Lidé sahají po Savu. Výrobce ho už k dezinfekci pitné vody nedeklaruje a Státní zdravotní ústav ho nedoporučuje. Nechte ho na úklid a na vodu mějte tablety.",
+      "Lidé převaří vodu s benzinem nebo pesticidy. Var ji bezpečnou neudělá, jed v ní zůstane.",
+      "Lidé nalijí čistou vodu do kanystru od surové. Všechna práce je pryč.",
+      "Lidé dají do vody vonný nebo pěnivý čistič. Přísady do pití nepatří."
+    ],
+    "vybaveni": [
+      "tablety na pitnou vodu",
+      "filtr s póry do 0,3 µm",
+      "kávové filtry nebo husté plátno",
+      "čiré PET láhve",
+      "kapátko",
+      "dva popsané kanystry"
+    ],
+    "wiki": [
+      "Pitná voda",
+      "Chlornan sodný",
+      "Kryptosporidióza",
+      "Giardióza",
+      "Studna"
+    ],
+    "zdroje": [
+      {
+        "nazev": "CDC (USA): bezpečná voda v nouzi",
+        "url": "https://www.cdc.gov/water-emergency/about/index.html"
+      },
+      {
+        "nazev": "EPA (USA): nouzová dezinfekce vody",
+        "url": "https://www.epa.gov/ground-water-and-drinking-water/emergency-disinfection-drinking-water"
+      },
+      {
+        "nazev": "SODIS: dezinfekce vody sluncem",
+        "url": "https://www.sodis.ch/methode/anwendung/index_EN.html"
+      },
+      {
+        "nazev": "SZÚ: sanace studní po povodni (2024, PDF)",
+        "url": "https://szu.gov.cz/wp-content/uploads/2024/09/Postupy_pri_sanaci_studni_postizenych_povodnemi_web_SZU_2024.pdf"
+      },
+      {
+        "nazev": "72 hodin (MV ČR): voda",
+        "url": "https://www.72h.gov.cz/cs/voda"
+      }
+    ]
+  },
+  {
+    "id": "jidlo-poradi-a-uchovani",
+    "skupina": "preziti",
+    "nazev": "Jídlo: pořadí a uchování",
+    "popis": "Sníte zásoby ve správném pořadí a neotrávíte rodinu vlastní konzervou.",
+    "kdy": "Když nejede lednice a obchody jsou prázdné nebo zavřené.",
+    "faze": [
+      {
+        "cas": "Prvních 48 hodin",
+        "kroky": [
+          "Jezte v pořadí: lednice, mrazák, čerstvé, trvanlivé. Konzervy a sušené věci otevřete až naposled.",
+          "Z lednice snězte nejdřív maso, ryby, mléčné výrobky a hotová jídla.",
+          "Mrazák otevírejte jednou denně s připraveným seznamem.",
+          "Rozmrazené maso uvařte celé najednou. Uvařené snězte tentýž den.",
+          "Zmrazené PET láhve přendávejte do lednice. Po roztátí je vypijte."
+        ]
+      },
+      {
+        "cas": "Plán na dva týdny",
+        "kroky": [
+          "Spočítejte kalorie z obalů. Počítejte v průměru 2 100 kcal na osobu a den, při nošení vody a dřeva víc.",
+          "Hledejte tuk: olej, ořechy, arašídové máslo a sádlo mají nejvíc energie na kilo.",
+          "Přidejte k obilovině luštěninu. Rýže s čočkou zasytí na déle než samotná rýže.",
+          "Suchá jídla potřebují vodu na vaření. Máte-li jí málo, jezte konzervy.",
+          "Těhotným a těžce pracujícím dejte větší porci. Domluvte to nahlas, ať nevznikne křivda."
+        ]
+      },
+      {
+        "cas": "Uchování bez proudu",
+        "kroky": [
+          "Ovoce, džemy a okurky v octu zavařte ve vroucí vodě podle receptu. Kyselost brání botulismu.",
+          "Maso, fazole, hrášek a zeleninu bez octa ve vroucí vodě nezavařujte. Spóry botulismu zničí až tlakový zavařovací hrnec při 116–121 °C.",
+          "Zelí nakvaste se solí. Musí být celou dobu ponořené pod nálevem.",
+          "Kořenovou zeleninu uložte do vlhkého písku ve sklepě, brambory do tmy.",
+          "Mouku, rýži a luštěniny přesypte do skla nebo kovu. Myši prokoušou pytel i plast."
+        ]
+      },
+      {
+        "cas": "Před každým jídlem",
+        "kroky": [
+          "Vyhoďte konzervu, která je vypouklá, teče, při otevření stříká nebo pění. Neochutnávejte ji.",
+          "Podezřelou sklenici dejte zavřenou do pytle a vyhoďte. Sahejte na ni v rukavicích, toxin škodí i přes ranku na kůži.",
+          "„Minimální trvanlivost“ na obalu mluví o kvalitě. „Spotřebujte do“ u masa a ryb mluví o bezpečí.",
+          "Rozmazané nebo dvojité vidění, padající víčka a potíže s polykáním po jídle mohou znamenat botulismus. Okamžitě k lékaři."
+        ]
+      }
+    ],
+    "cisla": [
+      {
+        "hodnota": "2 100 kcal",
+        "popis": "průměrná denní potřeba člověka"
+      },
+      {
+        "hodnota": "pH 4,6",
+        "popis": "nad touto hodnotou nestačí zavařování ve vroucí vodě"
+      },
+      {
+        "hodnota": "116–121 °C",
+        "popis": "teplota v tlakovém zavařovacím hrnci"
+      },
+      {
+        "hodnota": "2 h nad 4 °C",
+        "popis": "a kazivé jídlo vyhoďte"
+      }
+    ],
+    "chyby": [
+      "Lidé zavaří maso ve vroucí vodě, protože to tak dělala babička. Zkažení přitom nemusí být vidět ani cítit.",
+      "Lidé začnou konzervami a lednici nechají zkazit. Přijdou o několik dní jídla.",
+      "Lidé mají zásobu rýže a těstovin bez paliva a vody na vaření."
+    ],
+    "vybaveni": [
+      "otvírák na konzervy",
+      "sklenice s víčky",
+      "sůl a ocet",
+      "kuchyňský teploměr",
+      "olej a ořechy",
+      "fix na data"
+    ],
+    "wiki": [
+      "Botulismus",
+      "Zavařování",
+      "Kvašení",
+      "Konzervace potravin"
+    ],
+    "zdroje": [
+      {
+        "nazev": "NCHFP (USA): bezpečné zavařování",
+        "url": "https://nchfp.uga.edu/how/can/general-information/ensuring-safe-canned-foods/"
+      },
+      {
+        "nazev": "NCHFP (USA): jak poznat zkaženou konzervu",
+        "url": "https://nchfp.uga.edu/how/store/store-home-canned-foods/identifying-and-handling-spoiled-canned-food/"
+      },
+      {
+        "nazev": "NHS: botulismus",
+        "url": "https://www.nhs.uk/conditions/botulism/"
+      },
+      {
+        "nazev": "UNHCR: standard nouzové potravinové pomoci",
+        "url": "https://emergency.unhcr.org/emergency-assistance/food-security/emergency-food-assistance-standard"
+      },
+      {
+        "nazev": "Ready.gov: výpadky proudu",
+        "url": "https://www.ready.gov/power-outages"
+      }
+    ]
+  },
+  {
+    "id": "penize-smena-sousede",
+    "skupina": "preziti",
+    "nazev": "Peníze, směna a sousedi",
+    "popis": "Zaplatíte bez karty, bezpečně vyměníte přebytky a domluvíte dům na společné ochraně.",
+    "kdy": "Když nefungují karty, bankomaty ani obchody a v ulici přibývá cizích lidí.",
+    "faze": [
+      {
+        "cas": "První den",
+        "kroky": [
+          "Rozdělte hotovost na dvě místa a k ruce nechte jen denní část. Drobné se hodí víc než velká bankovka, nikdo vám nemusí mít jak vrátit.",
+          "Kupte nejdřív to, co se nedá nahradit: léky, plenky, baterie, plyn. Potom jídlo.",
+          "Zapisujte dluhy a platby na papír. Podpis obou stran zabrání sporu.",
+          "Stáhněte si výpis z účtu, dokud jde síť. Doložíte jím později zůstatek."
+        ]
+      },
+      {
+        "cas": "První schůzka domu",
+        "kroky": [
+          "Svolejte ji na schodišti v pevný čas. Přineste papír, tužku a tři otázky: kdo potřebuje pomoc, kdo co umí, co máme.",
+          "Hledejte zdravotníka, elektrikáře, topenáře, člověka s kamny, studnou a vysílačkou.",
+          "Ke každému nemohoucímu určete jménem dva lidi. „Někdo se zastaví“ znamená, že nepřijde nikdo.",
+          "Domluvte znamení na dveře: bílý hadr je v pořádku, červený potřebuji pomoc, nic po 9. hodině znamená zaklepat."
+        ]
+      },
+      {
+        "cas": "Směna",
+        "kroky": [
+          "Měňte přebytek za konkrétní potřebu a cenu řekněte předem v kusech.",
+          "Vyměňujte venku ve dne ve dvou, ne ve dveřích bytu. Neukazujte, kolik toho máte.",
+          "Nabídněte práci: nabíjení, dovoz vody, hlídání, opravy. Zásoby vám přitom neubydou.",
+          "Neberte léky bez krabičky, otevřené jídlo ani palivo v láhvi od pití.",
+          "Šperky a zlato nevyměňujte ve stresu první den. Cenu nikdo neověří a zpátky je nedostanete."
+        ]
+      },
+      {
+        "cas": "Bezpečný dům",
+        "kroky": [
+          "Zamykejte vchod a mějte u něj dvojici s píšťalkou. Úkol hlídky je všimnout si a vzbudit ostatní, ne se prát.",
+          "Zatáhněte závěsy, než rozsvítíte. Jediné světlé okno v ulici prozradí, kdo má proud.",
+          "Centrálu a vaření nedávejte k ulici. Hluk a vůně přivolají lidi.",
+          "Zloděje nepronásledujte. Zapamatujte si popis a předejte ho policii nebo obecnímu úřadu.",
+          "Potřebným dávejte jídlo společně za celý dům, ne ode dveří bytu."
+        ]
+      }
+    ],
+    "cisla": [
+      {
+        "hodnota": "2 místa",
+        "popis": "na hotovost v bytě"
+      },
+      {
+        "hodnota": "2 lidé",
+        "popis": "jménem ke každému, kdo sám nezvládne schody"
+      }
+    ],
+    "chyby": [
+      "Lidé se zabarikádují sami. Bez sousedů neuhlídáte noc, neunesete vodu ani zraněného.",
+      "Lidé vyvěsí, co mají na výměnu. Seznam zásob s adresou je pozvánka.",
+      "Lidé si nechají jen velké bankovky. V prodejně bez pokladny jim nikdo nevrátí."
+    ],
+    "vybaveni": [
+      "hotovost v malých bankovkách a mincích",
+      "sešit",
+      "píšťalky",
+      "barevné hadry",
+      "kopie klíčů od domu",
+      "petlice na sklep"
+    ],
+    "wiki": [
+      "Směnný obchod",
+      "Peníze",
+      "Inflace",
+      "Krizová situace"
+    ],
+    "zdroje": [
+      {
+        "nazev": "72 hodin (MV ČR): sousedi",
+        "url": "https://www.72h.gov.cz/cs/sousedi"
+      },
+      {
+        "nazev": "72 hodin (MV ČR): bez elektřiny",
+        "url": "https://www.72h.gov.cz/cs/bez-elektriny"
+      },
+      {
+        "nazev": "Dovidka.info: příprava civilistů na obléhání",
+        "url": "https://dovidka.info/pidgotovka-tsyvilnoyi-oborony-v-umovah-oblogy/"
+      }
+    ]
+  },
+  {
+    "id": "tezke-krvaceni-strepiny",
+    "skupina": "zdravi",
+    "nazev": "Těžké krvácení a střepiny",
+    "popis": "Zastavíte krev z končetiny, třísla i podpaží a ošetříte průstřel hrudníku.",
+    "kdy": "Když krev stříká, teče proudem, prosakuje oblečením nebo má člověk ránu po střele či střepině.",
+    "faze": [
+      {
+        "cas": "První minuta",
+        "kroky": [
+          "Nejdřív kryt. Raněného pod palbou odtáhněte za zeď, teprve pak ho ošetřete.",
+          "Rozstřihněte oděv a najděte, odkud krev teče. Prohlédněte i záda, podpaží a třísla, střepina dělá víc ran.",
+          "Zatlačte na ránu oběma rukama celou vahou. Zavolejte 155 nebo 112 na hlasitý odposlech.",
+          "Nezastaví-li tlak krvácení z paže nebo nohy, hned nasaďte škrtidlo."
+        ]
+      },
+      {
+        "cas": "Škrtidlo na končetinu",
+        "kroky": [
+          "Nasaďte ho 5–7 cm nad ránu, blíž k tělu, nikdy na loket nebo koleno. Nevidíte-li ránu, dejte ho co nejvýš.",
+          "Vyndejte věci z kapsy pod ním. Utahujte, dokud krev nepřestane téct. Bude to hodně bolet, je to správně.",
+          "Napište čas na obvaz nebo na čelo: T 14:35.",
+          "Krvácí-li rána dál, přidejte druhé škrtidlo hned nad první.",
+          "Nemáte-li hotové, vezměte pruh látky aspoň 5 cm široký a metr dlouhý. Uvažte ho, vložte pevnou tyčku, otáčejte a zajistěte ji.",
+          "Už ho nepovolujte. Sundat ho smí jen zdravotník."
+        ]
+      },
+      {
+        "cas": "Tříslo, podpaží, krk: vycpěte ránu",
+        "kroky": [
+          "Otřete krev a najděte místo, odkud vytéká.",
+          "Nacpěte do rány gázu nebo čistou látku až na dno. Přidávejte, dokud se vejde.",
+          "Tlačte oběma rukama bez přestávky, dokud raněného nepřevezme zdravotník.",
+          "Prosákne-li látka, přidejte další a tlačte víc. Spodní vrstvu nevytahujte.",
+          "Na krku tlačte jen na ránu, nic neomotávejte dokola. Hrudník nikdy nevycpávejte."
+        ]
+      },
+      {
+        "cas": "Hrudník a dýchání",
+        "kroky": [
+          "Otevřenou ránu na hrudníku nezakrývejte. Vzduch musí mít cestu ven.",
+          "Krvácí-li okraj rány, tiskněte jen na něj. Ventilovanou náplast na hrudník použijte, jen když ji máte a umíte to.",
+          "Posaďte raněného tak, jak se mu dýchá nejlíp. V bezvědomí, dýchá-li, ho položte na bok.",
+          "Zhorší-li se dech po přilepení krytí, hned ho odlepte."
+        ]
+      },
+      {
+        "cas": "Do příjezdu pomoci",
+        "kroky": [
+          "Zabalte raněného shora i zespodu. Prochladlému se krev hůř sráží.",
+          "Předmět v ráně nechte a obložte ho látkou, aby se nehýbal.",
+          "Nedávejte mu jíst ani pít, čeká-li ho operace.",
+          "Utržený prst zabalte do vlhké čisté látky a vložte do sáčku. Ten dejte do druhého se studenou vodou a ledem. Prst nesmí zmrznout."
+        ]
+      }
+    ],
+    "cisla": [
+      {
+        "hodnota": "5–7 cm",
+        "popis": "nad ránou, ne přes kloub"
+      },
+      {
+        "hodnota": "≥ 5 cm × 1 m",
+        "popis": "látka na nouzové škrtidlo"
+      },
+      {
+        "hodnota": "5 kroků",
+        "popis": "krvácení, dýchací cesty, dýchání, oběh, teplo; v tomto pořadí"
+      }
+    ],
+    "chyby": [
+      "Lidé škrtidlo po chvíli povolí, aby končetina „nabrala krev“. Raněný může vykrvácet.",
+      "Lidé použijí provázek, kabel nebo tkaničku. Řežou do tkáně a tepnu nezavřou.",
+      "Lidé zalepí průstřel hrudníku igelitem. Vzduch se může hromadit uvnitř a stlačit plíci i srdce. Některé příručky to ještě radí.",
+      "Lidé zvedají gázu, aby se podívali. Strhnou sraženinu a začínají od nuly."
+    ],
+    "vybaveni": [
+      "škrtidlo se šroubem (typ CAT)",
+      "gáza na vycpání rány",
+      "tlakový obvaz",
+      "nůžky na oděv",
+      "rukavice",
+      "fix",
+      "izotermická fólie"
+    ],
+    "wiki": [
+      "Zaškrcovadlo",
+      "Krvácení",
+      "Hemoragický šok",
+      "Pneumotorax"
+    ],
+    "zdroje": [
+      {
+        "nazev": "Resuscitation Council UK: první pomoc 2025",
+        "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines"
+      },
+      {
+        "nazev": "Britské ministerstvo obrany: použití škrtidla",
+        "url": "https://cgo.mod.uk/clinical-guidelines-for-operations/resuscitation-procedures/tourniquet-use/"
+      },
+      {
+        "nazev": "Stop the Bleed: vycpání rány (Binghamton University)",
+        "url": "https://www.binghamton.edu/emergency/life-safety/stop-the-bleed/packing-a-wound.html"
+      },
+      {
+        "nazev": "Dovidka.info: chování při ostřelování (ukrajinské centrum strategické komunikace)",
+        "url": "https://dovidka.info/u-zoni-bojovyh-dij/"
+      }
+    ]
+  },
+  {
+    "id": "popaleniny-a-tlakova-vlna",
+    "skupina": "zdravi",
+    "nazev": "Popáleniny a tlaková vlna",
+    "popis": "Zchladíte popáleninu správně dlouho a poznáte vnitřní zranění, které není vidět.",
+    "kdy": "Po požáru, opaření, výbuchu nebo zásahu hořlavou látkou.",
+    "faze": [
+      {
+        "cas": "Prvních 20 minut",
+        "kroky": [
+          "Hoří-li na člověku oděv, položte ho, převalujte ho a plameny uduste dekou.",
+          "Chlaďte popálené místo studenou tekoucí vodou celých 20 minut. Má to smysl i do tří hodin po úrazu.",
+          "Neteče-li voda, lijte na ně balenou vodu, mléko nebo limonádu, případně přikládejte mokrý ručník.",
+          "Sundejte prsteny, hodinky a pásek hned, za chvíli to pro otok nepůjde.",
+          "Zbytek těla udržujte v teple. Při velké popálenině člověk rychle prochladne, hlavně dítě."
+        ]
+      },
+      {
+        "cas": "Zakrytí",
+        "kroky": [
+          "Přiložte potravinářskou fólii naplocho, neomotávejte ji dokola. Ruku nebo nohu dejte do čistého sáčku.",
+          "Přilepené oblečení nechte a kolem něj ho obstřihněte.",
+          "Puchýře nepropichujte a nic nemažte: žádné máslo, olej, zubní pasta, krém ani led.",
+          "Podejte lék na bolest podle letáku.",
+          "S popáleným dítětem jděte k lékaři vždy, i když je rána malá."
+        ]
+      },
+      {
+        "cas": "Bílý fosfor",
+        "kroky": [
+          "Fosfor na vzduchu sám hoří a znovu se vznítí, jakmile oschne. Odejděte z oblaku proti větru.",
+          "Rozstřihněte oděv v rukavicích. Zbytků se nedotýkejte holou rukou a neroztírejte je.",
+          "Ponořte místo do studené vody nebo ho oplachujte aspoň 15 minut.",
+          "Potom ho držte pod mokrou látkou celou cestu k lékaři.",
+          "Nepoužívejte mast, sodu ani peroxid."
+        ]
+      },
+      {
+        "cas": "Po výbuchu: hledejte skryté",
+        "kroky": [
+          "Prohlédněte všechny, i ty bez rány. Ptejte se na sluch, dech, břicho a co si pamatují.",
+          "Při dušnosti, bolesti na hrudi nebo vykašlávání krve volejte hned 155.",
+          "Zmatenost, zvracení, křeče, čirá tekutina z ucha nebo nosu: podezření na úraz mozku. Volejte 155.",
+          "Krvácí-li ucho, nevyplachujte ho a nic do něj nedávejte.",
+          "Předmět v oku nevytahujte. Zakryjte oko kelímkem, aby na ně nic netlačilo.",
+          "Po úrazu hlavy nenechávejte člověka prvních 24 hodin samotného."
+        ]
+      }
+    ],
+    "cisla": [
+      {
+        "hodnota": "20 min",
+        "popis": "chlazení pod tekoucí vodou"
+      },
+      {
+        "hodnota": "3 h",
+        "popis": "do té doby má chlazení ještě smysl"
+      },
+      {
+        "hodnota": "15 min",
+        "popis": "nejméně oplachujte místo zasažené fosforem"
+      },
+      {
+        "hodnota": "24 h",
+        "popis": "hlídejte člověka po úrazu hlavy"
+      }
+    ],
+    "chyby": [
+      "Lidé skončí s chlazením po minutě, protože bolest poleví. Teplo v kůži působí dál.",
+      "Lidé přiloží led. Popálenou kůži tím ještě poškodí.",
+      "Lidé pošlou domů toho, kdo po výbuchu chodí a mluví. Poranění plic nebo mozku se může projevit až později."
+    ],
+    "vybaveni": [
+      "potravinářská fólie",
+      "láhve s vodou",
+      "čisté sáčky",
+      "nůžky",
+      "rukavice",
+      "léky na bolest"
+    ],
+    "wiki": [
+      "Popálenina",
+      "Bílý fosfor",
+      "Barotrauma",
+      "Otřes mozku"
+    ],
+    "zdroje": [
+      {
+        "nazev": "Britský Červený kříž: popáleniny",
+        "url": "https://www.redcross.org.uk/first-aid/learn-first-aid/burns"
+      },
+      {
+        "nazev": "NHS: popáleniny a opařeniny",
+        "url": "https://www.nhs.uk/conditions/burns-and-scalds/"
+      },
+      {
+        "nazev": "NHS: úraz hlavy a otřes mozku",
+        "url": "https://www.nhs.uk/conditions/head-injury-and-concussion/"
+      },
+      {
+        "nazev": "Dovidka.info: chování při ostřelování (ukrajinské centrum strategické komunikace)",
+        "url": "https://dovidka.info/u-zoni-bojovyh-dij/"
+      }
+    ]
+  },
+  {
+    "id": "zavaleni-crush-syndrom",
+    "skupina": "zdravi",
+    "nazev": "Zavalený člověk",
+    "popis": "Vyprostíte zasypaného a poznáte, co mu hrozí ve chvíli, kdy tlak povolí.",
+    "kdy": "Když někoho drží pod troskami, autem nebo nábytkem a pomoc není hned na místě.",
+    "faze": [
+      {
+        "cas": "Prvních 10 minut",
+        "kroky": [
+          "Zavolejte 150 nebo 112 a řekněte přesně: kolik lidí, která část těla, od kdy.",
+          "Zavřete plyn a proud. Nekuřte a neškrtejte, sviťte baterkou.",
+          "Vyhlaste minutu ticha, zaklepejte na trubku a poslouchejte. Opakujte na více místech.",
+          "Nelezte na hromadu shora a nevytahujte kusy, které nesou další. Sesunuly by se na něj.",
+          "Zapište čas, od kdy je stlačený. Rozhoduje o léčbě."
+        ]
+      },
+      {
+        "cas": "Dostanete ho ven hned",
+        "kroky": [
+          "Je-li to bezpečné, uvolněte ho co nejdřív. Čekání ho neochrání, každá další minuta stlačení škodí.",
+          "Před uvolněním mějte po ruce škrtidlo a látku. Rána pod břemenem může začít krvácet až potom.",
+          "Navlékněte škrtidlo volně nad stlačené místo. Utáhněte ho jen při prudkém krvácení.",
+          "Zvedejte břemeno rovně a po malých kouscích podkládejte, aby nespadlo zpátky."
+        ]
+      },
+      {
+        "cas": "Musíte čekat na hasiče",
+        "kroky": [
+          "Ptejte se linky 155, zda mu můžete dávat pít. Tekutiny před uvolněním chrání ledviny.",
+          "Nedovoláte-li se: dávejte vodu po doušcích, jen je-li plně při vědomí, polyká, nezvrací a nemá ránu v břiše.",
+          "Přikryjte ho a podložte, na betonu rychle chladne.",
+          "Čistěte mu ústa a nos od prachu a přeložte přes ně látku.",
+          "Mluvte na něj a ptejte se na brnění a sílu v prstech. Zhoršení nahlaste záchranářům."
+        ]
+      },
+      {
+        "cas": "Po uvolnění",
+        "kroky": [
+          "Položte ho a nenechte ho vstát, ani když říká, že mu nic není.",
+          "Sledujte ho nepřetržitě. Ze stlačených svalů se vyplaví látky, které mohou náhle zastavit srdce.",
+          "Přestane-li normálně dýchat, začněte s resuscitací.",
+          "Do nemocnice musí každý, kdo měl stlačenou nohu, paži nebo trup zhruba hodinu a déle.",
+          "Moč tmavá jako kola znamená poškozené svaly a ohrožené ledviny. Okamžitě k lékaři."
+        ]
+      },
+      {
+        "cas": "Když jste zavalení vy",
+        "kroky": [
+          "Zakryjte si ústa látkou a hýbejte se co nejmíň, zvířený prach dusí.",
+          "Klepejte na trubku nebo zeď, třikrát a pauza. Křičte, jen když slyšíte lidi.",
+          "Napište SMS místo volání a snižte jas.",
+          "Neškrtejte zapalovačem. Hýbejte prsty a chraňte se před chladem vším, co je po ruce."
+        ]
+      }
+    ],
+    "cisla": [
+      {
+        "hodnota": "asi 1 h",
+        "popis": "stlačení už může stačit na crush syndrom"
+      },
+      {
+        "hodnota": "150",
+        "popis": "hasiči mají vyprošťovací techniku"
+      }
+    ],
+    "chyby": [
+      "Lidé před uvolněním utáhnou škrtidlo „proti jedům“. Mezinárodní postupy to běžně nedoporučují, patří jen na prudké krvácení.",
+      "Lidé nechají člověka pod břemenem, protože slyšeli, že uvolnění zabíjí. Bezpečné vyproštění co nejdřív je správně, jen potom musí hned do péče.",
+      "Lidé pustí vyproštěného domů. Selhání srdce nebo ledvin může přijít, když už se nikdo nedívá."
+    ],
+    "vybaveni": [
+      "hever a dřevěné podkládky",
+      "páčidlo",
+      "pracovní rukavice",
+      "přilba a brýle",
+      "škrtidlo",
+      "píšťalka",
+      "deka a voda"
+    ],
+    "wiki": [
+      "Crush syndrom",
+      "Rhabdomyolýza",
+      "Hasičský záchranný sbor České republiky",
+      "První pomoc"
+    ],
+    "zdroje": [
+      {
+        "nazev": "Britské ministerstvo obrany: crush injury",
+        "url": "https://cgo.mod.uk/clinical-guidelines-for-operations/treatment-guidelines/urgent-and-emergency-care-guidelines/crush-injury/"
+      },
+      {
+        "nazev": "INSARAG (OSN): zavalený pacient s crush syndromem (PDF)",
+        "url": "https://www.insarag.org/wp-content/uploads/2023/03/Attachment-C-MWG-The-Medical-Management-of-the-Entrapped-Patient-with-Crush-Syndrome-final-draft-March-2023.pdf"
+      },
+      {
+        "nazev": "Ukrajinští záchranáři (DSNS): jak se chovat v závalu",
+        "url": "https://armyinform.com.ua/2023/01/18/shho-robyty-yakshho-vy-opynylys-pid-zavalom-rozyasnennya-dsns/"
+      },
+      {
+        "nazev": "Ready.gov: výbuchy",
+        "url": "https://www.ready.gov/explosions"
+      }
+    ]
+  },
+  {
+    "id": "prujem-a-dehydratace",
+    "skupina": "zdravi",
+    "nazev": "Průjem a dehydratace",
+    "popis": "Namícháte doma roztok, který zachraňuje při choleře, a poznáte, kdy už nestačí.",
+    "kdy": "Když někdo v domě zvrací nebo má průjem a lékař ani lékárna nejsou po ruce.",
+    "faze": [
+      {
+        "cas": "Hned: namíchejte roztok",
+        "kroky": [
+          "Odměřte 1 litr převařené a vychladlé vody, 6 zarovnaných čajových lžiček cukru a půl zarovnané lžičky soli.",
+          "Zamíchejte do úplného rozpuštění a ochutnejte. Nesmí být slanější než slzy.",
+          "Měřte lžičkou, ne odhadem. Moc soli je nebezpečné, hlavně dětem.",
+          "Máte-li sáčky z lékárny, dejte jim přednost a řeďte je přesně podle obalu.",
+          "Napište na láhev čas. Druhý den namíchejte nový roztok."
+        ]
+      },
+      {
+        "cas": "První den: jak pít",
+        "kroky": [
+          "Podávejte malé doušky pořád dokola, ne sklenici naráz.",
+          "Po zvracení chvíli počkejte a pokračujte pomaleji, po lžičkách.",
+          "Kojence dál kojte, častěji a po menších dávkách. Umělé mléko neřeďte víc než obvykle.",
+          "Džus, kolu, kávu a alkohol vynechte. Potíže zhoršují.",
+          "Jezte, jakmile to jde: rýže, brambory, pečivo, polévka.",
+          "Zapisujte pití, průjmy a močení. Bez zápisu zhoršení snadno přehlédnete."
+        ]
+      },
+      {
+        "cas": "Ochrana ostatních",
+        "kroky": [
+          "Dejte nemocnému vlastní kbelík, hrnek a ručník a jednoho ošetřujícího.",
+          "Myjte si ruce mýdlem po každém kontaktu. Gel tady nestačí.",
+          "Nemocný nesmí vařit ani nosit vodu, dokud neuběhnou dva dny bez příznaků.",
+          "Znečištěné prádlo perte zvlášť, co nejteplejší vodou.",
+          "Onemocní-li víc bytů, přestaňte používat společný zdroj vody a vše převařujte."
+        ]
+      },
+      {
+        "cas": "Kdy musí k lékaři",
+        "kroky": [
+          "Krev ve stolici, krev nebo „kávová sedlina“ ve zvratcích, zelené zvratky.",
+          "Neudrží žádné tekutiny, téměř nemočí, je zmatený nebo spavý.",
+          "Kojenec má málo mokrých plen, odmítá pít nebo je apatický.",
+          "Průjem trvá přes 7 dnů nebo zvracení přes 2 dny.",
+          "Prudký vodnatý průjem a rychlé slábnutí může být cholera. Dávejte roztok i cestou do nemocnice."
+        ]
+      }
+    ],
+    "cisla": [
+      {
+        "hodnota": "1 l + 6 + ½",
+        "popis": "voda, lžičky cukru a lžičky soli"
+      },
+      {
+        "hodnota": "80 %",
+        "popis": "případů cholery zvládne samotný roztok"
+      },
+      {
+        "hodnota": "2 dny",
+        "popis": "bez příznaků, než nemocný smí vařit"
+      },
+      {
+        "hodnota": "12 let",
+        "popis": "mladším nedávejte léky, které průjem zastavují"
+      }
+    ],
+    "chyby": [
+      "Lidé dají víc soli, aby to víc pomohlo. Přesolený roztok odvodňuje a dítěti může ublížit.",
+      "Lidé přestanou pít, protože to jen proteče. Část roztoku se vstřebá i při prudkém průjmu.",
+      "Lidé vezmou lék na zastavení průjmu, i když je ve stolici krev. S krví patří nemocný k lékaři."
+    ],
+    "vybaveni": [
+      "cukr a sůl",
+      "čajová lžička",
+      "litrová láhev",
+      "rehydratační sáčky",
+      "mýdlo",
+      "kbelík"
+    ],
+    "wiki": [
+      "Průjem",
+      "Dehydratace",
+      "Cholera",
+      "Salmonelóza"
+    ],
+    "zdroje": [
+      {
+        "nazev": "WHO: cholera a domácí rehydratační roztok (PDF)",
+        "url": "https://applications.emro.who.int/docs/WHOEMCSR594E-eng.pdf"
+      },
+      {
+        "nazev": "NHS: průjem a zvracení",
+        "url": "https://www.nhs.uk/symptoms/diarrhoea-and-vomiting/"
+      },
+      {
+        "nazev": "NHS: dehydratace",
+        "url": "https://www.nhs.uk/conditions/dehydration/"
+      },
+      {
+        "nazev": "WHO: průjmová onemocnění",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/diarrhoeal-disease"
+      }
+    ]
+  },
+  {
+    "id": "leky-pri-vypadku",
+    "skupina": "zdravi",
+    "nazev": "Léky a inzulin při výpadku",
+    "popis": "Udržíte inzulin použitelný bez lednice a rozvrhnete léky, které nejdou vysadit.",
+    "kdy": "Když nejede lednice, lékárny jsou zavřené nebo vám zbývá míň než dva týdny léků.",
+    "faze": [
+      {
+        "cas": "První hodina",
+        "kroky": [
+          "Inzulin vyndejte, až teplota v lednici začne stoupat. Dejte ho do boxu se studenou láhví, ne přímo na led.",
+          "Zmrzlý inzulin vyhoďte, i když rozmrzl a vypadá dobře.",
+          "Napište na každé balení datum, kdy opustilo chlad.",
+          "Opište nebo vyfoťte krabičky a recepty: název, síla, dávkování."
+        ]
+      },
+      {
+        "cas": "Inzulin bez lednice",
+        "kroky": [
+          "Uchovávejte ho pod 30 °C, raději chladněji. Hodí se sklep, stín u podlahy nebo hliněný květináč, který udržujete vlhký.",
+          "Otevřený i neotevřený spotřebujte do 28 dnů mimo chlad, neuvádí-li leták jinak.",
+          "Nenechávejte ho na okně ani v rozpáleném autě. V mrazu ho noste pod bundou, aby nezmrzl.",
+          "Mějte ho odděleně na dvou místech.",
+          "Nemáte-li jiný, použijte i ten, který byl v teple, a měřte častěji. Jakmile seženete čerstvý, vyměňte ho.",
+          "Druh inzulinu ani dávku neměňte bez lékaře."
+        ]
+      },
+      {
+        "cas": "Cukr mimo rozsah",
+        "kroky": [
+          "Pod 4 mmol/l nebo při třesu, potu a zmatku vypijte malou sklenici džusu nebo slazené limonády. Změřte znovu za 10–15 minut.",
+          "Potom snězte něco sytějšího, třeba chleba nebo sušenky.",
+          "Člověku v bezvědomí nic do úst nedávejte. Dýchá-li, položte ho na bok a volejte 155.",
+          "Žízeň, časté močení, hluboký dech a zápach po ovoci nebo odlakovači: hrozí ketoacidóza. Hned do nemocnice.",
+          "Inzulin u diabetu 1. typu úplně nevynechávejte, ani když nejíte. Dávku řešte s lékařem, kdykoli to jde."
+        ]
+      },
+      {
+        "cas": "Ostatní léky",
+        "kroky": [
+          "Seřaďte je do tří skupin: bez nich hrozí smrt nebo záchvat, bez nich se zhorší nemoc, na příznaky.",
+          "Kortikoidy, léky na epilepsii a antidepresiva nevysazujte naráz.",
+          "Nenatahujte zásobu půlením dávek. Zeptejte se lékaře nebo lékárníka, co jde bezpečně snížit.",
+          "Léky, které zmokly v povodňové vodě, vyhoďte.",
+          "Dochází-li životně důležitý lék, hledejte ho dva týdny předem: lékárna, nemocnice, obec."
+        ]
+      }
+    ],
+    "cisla": [
+      {
+        "hodnota": "28 dnů",
+        "popis": "obvyklá doba inzulinu mimo chlad; rozhoduje leták"
+      },
+      {
+        "hodnota": "≤ 30 °C",
+        "popis": "horní mez pro toto pravidlo"
+      },
+      {
+        "hodnota": "6 měsíců / 2 měsíce",
+        "popis": "některé neotevřené lidské inzuliny vydržely ve studiích při 25 °C / 37 °C"
+      },
+      {
+        "hodnota": "< 4 mmol/l",
+        "popis": "nízký cukr, jednejte hned"
+      }
+    ],
+    "chyby": [
+      "Lidé dají inzulin přímo na led nebo k mrazicím vložkám. Zmrznutím ho zničí.",
+      "Lidé inzulin po dni v teple vyhodí. Přijdou o lék, který by ještě fungoval.",
+      "Lidé si vymění léky podle stejné barvy tablet. Barva nic neříká, rozhoduje účinná látka a síla na krabičce."
+    ],
+    "vybaveni": [
+      "chladicí box",
+      "teploměr",
+      "glukometr, proužky a baterie",
+      "džus nebo hroznový cukr",
+      "seznam léků na papíře",
+      "hliněný květináč s miskou"
+    ],
+    "wiki": [
+      "Inzulin",
+      "Diabetes mellitus",
+      "Hypoglykemie",
+      "Léčivo"
+    ],
+    "zdroje": [
+      {
+        "nazev": "FDA: skladování a záměna inzulinu v nouzi",
+        "url": "https://www.fda.gov/drugs/emergency-preparedness-drugs/information-regarding-insulin-storage-and-switching-between-products-emergency"
+      },
+      {
+        "nazev": "Cochrane: stabilita lidského inzulinu bez lednice",
+        "url": "https://www.cochrane.org/about-us/news/human-insulin-less-temperature-sensitive-previously-thought"
+      },
+      {
+        "nazev": "NHS: nízký cukr v krvi",
+        "url": "https://www.nhs.uk/conditions/low-blood-sugar-hypoglycaemia/"
+      },
+      {
+        "nazev": "NHS: prednisolon a jeho vysazení",
+        "url": "https://www.nhs.uk/medicines/prednisolone-tablets-and-liquid/"
+      },
+      {
+        "nazev": "NHS: epilepsie",
+        "url": "https://www.nhs.uk/conditions/epilepsy/"
+      }
+    ]
+  },
+  {
+    "id": "psychika-a-deti",
+    "skupina": "zdravi",
+    "nazev": "Psychika a děti",
+    "popis": "Pomůžete člověku v panice a udržíte děti i sebe v provozu celé týdny.",
+    "kdy": "Když někdo ztuhne, panikaří, nespí nebo se dítě začne chovat jinak než dřív.",
+    "faze": [
+      {
+        "cas": "Prvních 5 minut paniky",
+        "kroky": [
+          "Mluvte krátce a klidně: jsem tady, tohle přejde, dýcháme spolu.",
+          "Dýchejte s ním: nádech na 4, pauza 1–2, výdech na 8.",
+          "Vraťte ho do místnosti. Ať pojmenuje, co vidí, slyší a cítí pod chodidly.",
+          "Nepomáhá-li sezení, ať běhá na místě nebo nosí věci. Pohyb napětí uvolní.",
+          "Zeptejte se, než se ho dotknete."
+        ]
+      },
+      {
+        "cas": "První den",
+        "kroky": [
+          "Dejte každému malý úkol s jasným koncem: naplnit láhve, spočítat baterie.",
+          "Zprávy poslouchejte třikrát denně, ne nepřetržitě.",
+          "Řekněte nahlas, co víte, co nevíte a kdy se dozvíte víc.",
+          "Nenuťte nikoho vyprávět, co zažil. Nabídněte, že budete poslouchat."
+        ]
+      },
+      {
+        "cas": "Děti",
+        "kroky": [
+          "Nejdřív se zeptejte, co už slyšely. Opravíte tím nesmysly a nepřidáte nové obrazy.",
+          "Odpovídejte pravdivě a krátce, podle věku. Nevíte-li, řekněte to a slibte, že to zjistíte.",
+          "Nemluvte o tom těsně před spaním. Skončete něčím konkrétním: kdo nás chrání a co uděláme ráno.",
+          "Dodržujte stejný čas jídla, spaní a pohádky. Obvyklý režim děti uklidní.",
+          "Přilnavost, noční můry, bolest břicha a vztek čekejte jako běžnou reakci. Netrestejte je.",
+          "Dejte dítěti možnost pomáhat: nakreslit mapu sklepa, hlídat baterku."
+        ]
+      },
+      {
+        "cas": "Po týdnu",
+        "kroky": [
+          "Hlídejte spánek. Rozdělte noc na směny, aby každý spal vcelku.",
+          "Všímejte si, kdo přestal jíst, mluvit, mýt se nebo začal hodně pít.",
+          "Mluví-li někdo o tom, že nechce žít, zeptejte se ho přímo, jestli myslí na sebevraždu. Nenechte ho samotného a odneste léky a ostré věci.",
+          "Volejte linky: 116 123 dospělí, 116 111 děti a mladí do 26 let, 800 157 157 senioři. Hrozí-li nebezpečí hned, 155.",
+          "Potřebujete-li pomoc vy, řekněte si o ni první. Ostatní se snáz přidají."
+        ]
+      }
+    ],
+    "cisla": [
+      {
+        "hodnota": "4 – 1 – 8",
+        "popis": "nádech, pauza, výdech v sekundách"
+      },
+      {
+        "hodnota": "116 123",
+        "popis": "linka první psychické pomoci pro dospělé"
+      },
+      {
+        "hodnota": "116 111",
+        "popis": "linka bezpečí do 26 let"
+      }
+    ],
+    "chyby": [
+      "Lidé říkají „uklidněte se“. Člověk v panice to neumí a přidá se mu stud.",
+      "Lidé dětem tvrdí, že se nic neděje. Dítě vidí strach rodičů a vymyslí si horší verzi.",
+      "Lidé utlumí stres alkoholem. Rozbije spánek a druhý den je úzkost silnější."
+    ],
+    "vybaveni": [
+      "karty nebo deskovka",
+      "papír a pastelky",
+      "oblíbená hračka",
+      "sešit s denním režimem",
+      "špunty do uší"
+    ],
+    "wiki": [
+      "Panická porucha",
+      "Akutní stresová reakce",
+      "Posttraumatická stresová porucha",
+      "Stres"
+    ],
+    "zdroje": [
+      {
+        "nazev": "Dovidka.info: psychická odolnost za války",
+        "url": "https://dovidka.info/psyhologichna-pidtrymka-v-umovah-vijny/"
+      },
+      {
+        "nazev": "UNICEF: jak s dětmi mluvit o válce",
+        "url": "https://www.unicef.org/parenting/how-talk-your-children-about-conflict-and-war"
+      },
+      {
+        "nazev": "72 hodin (MV ČR): děti",
+        "url": "https://www.72h.gov.cz/cs/deti"
+      },
+      {
+        "nazev": "72 hodin (MV ČR): psychická podpora",
+        "url": "https://www.72h.gov.cz/cs/podpora"
+      },
+      {
+        "nazev": "Resuscitation Council UK: první pomoc 2025",
+        "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines"
+      }
+    ]
+  },
+  {
+    "id": "zpravy-a-radio",
+    "skupina": "spojeni",
+    "nazev": "Zprávy a rádio",
+    "popis": "Najdete českou stanici bez internetu a budete vědět, na jakou vzdálenost dosáhne vysílačka.",
+    "kdy": "Když nefunguje internet, televize ani mobilní síť.",
+    "faze": [
+      {
+        "cas": "Prvních 10 minut",
+        "kroky": [
+          "Zapněte autorádio nebo tranzistor a nalaďte Radiožurnál. V krizi má převzít vysílání celého Českého rozhlasu.",
+          "Zkuste FM: Praha 94,6, Brno 95,1, Ostrava 101,4, Plzeň 89,1, Liberec 95,9, Ústí nad Labem 90,9, České Budějovice 91,1, Zlín 99,5.",
+          "Na DAB+ hledejte v Čechách blok 12C, na Moravě a ve Slezsku 12D.",
+          "Nenajdete-li svůj kmitočet, projeďte pásmo 87,5–108 MHz pomalu u okna.",
+          "Napište nalezený kmitočet fixem na rádio."
+        ]
+      },
+      {
+        "cas": "Do hodiny: lepší příjem",
+        "kroky": [
+          "Vytáhněte anténu celou a jděte k oknu. Železobeton signál tlumí.",
+          "Na krátkých vlnách připněte k anténě pár metrů drátu a veďte ho k oknu. Za bouřky ho odpojte.",
+          "V autě poslouchejte s vypnutým motorem a hlídejte baterii. Motor protočte jen venku.",
+          "Odpojte blízké nabíječky a LED zdroje. Ruší hlavně krátké vlny."
+        ]
+      },
+      {
+        "cas": "Když české vysílače mlčí",
+        "kroky": [
+          "Český rozhlas na dlouhých a středních vlnách nehledejte. Vysílání na nich skončilo koncem roku 2021.",
+          "Projeďte krátké vlny na přijímači s označením SW: ve dne 15–18 MHz, ráno a večer 6–10 MHz.",
+          "V pohraničí a na kopci zkuste na FM a DAB+ rakouské, německé, polské a slovenské stanice.",
+          "Zapište čas, kmitočet a jazyk. Krátkovlnné stanice se během dne stěhují."
+        ]
+      },
+      {
+        "cas": "Vysílačky",
+        "kroky": [
+          "PMR 446 smí používat každý bez povolení, má 16 kanálů a výkon 0,5 W. Anténu nesmíte měnit.",
+          "Ve městě počítejte se stovkami metrů, nejvýš asi kilometrem. V horách 5–10 km.",
+          "Domluvte si kanál a kód předem. Kód jen skrývá cizí hovor, vás slyší každý.",
+          "CB na 27 MHz má v ČR 80 kanálů a na FM smí vysílat s výkonem 4 W.",
+          "Mluvte krátce: komu, kdo volá, zpráva, přepínám. Adresu, zásoby ani polohu neříkejte.",
+          "Oficiální nouzový kanál na PMR není. Tísňovou linku přes vysílačku nedovoláte."
+        ]
+      }
+    ],
+    "cisla": [
+      {
+        "hodnota": "94,6 MHz",
+        "popis": "Radiožurnál v Praze"
+      },
+      {
+        "hodnota": "12C / 12D",
+        "popis": "DAB+ Čechy / Morava a Slezsko"
+      },
+      {
+        "hodnota": "20 m – 1 km",
+        "popis": "typický dosah PMR v zástavbě"
+      },
+      {
+        "hodnota": "0,5 W / 4 W",
+        "popis": "povolený výkon PMR / CB na FM"
+      }
+    ],
+    "chyby": [
+      "Lidé spoléhají na FM v mobilu. Většina dnešních telefonů ho nemá a ostatní potřebují drátová sluchátka jako anténu.",
+      "Lidé kupují PMR podle „10 km“ na krabici. Platí to z kopce na kopec, ne mezi paneláky.",
+      "Lidé nechají rádio hrát celý den. Stačí ho zapnout na pár minut v celou hodinu, baterie vydrží mnohem déle."
+    ],
+    "vybaveni": [
+      "rádio FM/DAB+ na tužkové baterie",
+      "přijímač s krátkými vlnami (SW)",
+      "pár PMR vysílaček",
+      "náhradní baterie",
+      "pár metrů drátu",
+      "sešit na kmitočty"
+    ],
+    "wiki": [
+      "Český rozhlas Radiožurnál",
+      "Digital Audio Broadcasting",
+      "Krátké vlny",
+      "PMR 446",
+      "Autorádio"
+    ],
+    "zdroje": [
+      {
+        "nazev": "Lupa.cz: krizový plán Českého rozhlasu (2026)",
+        "url": "https://www.lupa.cz/aktuality/cesky-rozhlas-ma-plan-pro-krizove-situace-radiozurnal-muze-prevzit-veskere-vysilani/"
+      },
+      {
+        "nazev": "Wikipedie: Radiožurnál a jeho kmitočty",
+        "url": "https://cs.wikipedia.org/wiki/%C4%8Cesk%C3%BD_rozhlas_Radio%C5%BEurn%C3%A1l"
+      },
+      {
+        "nazev": "Lupa.cz: konec středních a dlouhých vln v ČR",
+        "url": "https://www.lupa.cz/clanky/legendarni-vysilace-se-odmlci-konci-vysilani-rozhlasu-na-stredni-a-dlouhe-vlne/"
+      },
+      {
+        "nazev": "Wikipedie: PMR 446",
+        "url": "https://cs.wikipedia.org/wiki/PMR_446"
+      },
+      {
+        "nazev": "ČTÚ: všeobecné oprávnění pro CB, 27 MHz (PDF)",
+        "url": "https://ctu.gov.cz/sites/default/files/obsah/ctu-new/WEB_EN/vo-r-7-07.2023-4_en_fin.pdf"
+      }
+    ]
+  },
+  {
+    "id": "domluva-rodiny-bez-siti",
+    "skupina": "spojeni",
+    "nazev": "Domluva rodiny bez sítí",
+    "popis": "Sejdete se, i když se nikdo nikomu nedovolá.",
+    "kdy": "Hned teď, dokud sítě fungují, a podruhé ve chvíli, kdy přestanou.",
+    "faze": [
+      {
+        "cas": "Dnes večer: dohodněte to",
+        "kroky": [
+          "Vyberte tři místa: před domem, ve čtvrti, mimo město. Ke každému určete náhradní, kdyby bylo zavřené.",
+          "Určete hodiny, kdy tam někdo čeká, například 9, 13 a 18 hodin, vždy 15 minut.",
+          "Zvolte příbuzného v jiném kraji jako ústřednu. Všichni hlásí jemu, on předává dál.",
+          "Domluvte se se školou, kdo smí dítě vyzvednout. Napište to jménem.",
+          "Vymyslete rodinné heslo. Kdo ho nezná, s tím dítě nejde. Ověříte jím i podvržený hlas v telefonu."
+        ]
+      },
+      {
+        "cas": "Výpadek: prvních 30 minut",
+        "kroky": [
+          "Pošlete jednu SMS ústředně: jméno, místo, stav, kam jdete a kdy tam budete.",
+          "Nedaří-li se ji odeslat, zkuste to u okna nebo na vyšším místě. SMS stačí krátký okamžik signálu.",
+          "Zkuste volat přes Wi-Fi tam, kde mají agregát: nemocnice, úřad, hasiči.",
+          "Nečekejte u telefonu. V domluvenou hodinu vyrazte na místo."
+        ]
+      },
+      {
+        "cas": "Vzkazy na papíře",
+        "kroky": [
+          "Nechte vzkaz na jednom domluveném místě, třeba uvnitř schránky. Na dveře zvenčí nepište, že je byt prázdný.",
+          "Pište vždy: datum, hodina, kdo, odkud, kam, kdy další vzkaz.",
+          "Vložte papír do sáčku a pište tužkou, inkoust se rozpije.",
+          "Každý nalezený vzkaz podepište a připište čas. Další pozná, kdo už šel kolem."
+        ]
+      },
+      {
+        "cas": "Když se někdo neukáže",
+        "kroky": [
+          "Počkejte do dalšího domluveného času, potom jděte po jeho obvyklé trase. Jeden vždy zůstává na místě.",
+          "Zeptejte se v nemocnici, ve škole, v krytu a na obecním úřadě. Mějte jeho fotku a popis oblečení na papíře.",
+          "Nahlaste ho policii a řekněte poslední známé místo a čas. U dítěte nečekejte vůbec.",
+          "Zapište, kde jste už hledali, a nechte to v rodinném vzkazu."
+        ]
+      }
+    ],
+    "cisla": [
+      {
+        "hodnota": "3 místa",
+        "popis": "dům, čtvrť, mimo město"
+      },
+      {
+        "hodnota": "3× denně",
+        "popis": "pevné časy setkání"
+      }
+    ],
+    "chyby": [
+      "Lidé se domluví „u školy“. Škola má víc vchodů, určete konkrétní lampu nebo lavičku.",
+      "Lidé mají všechna čísla jen v telefonu. Po vybití neznají ani čísla vlastní rodiny.",
+      "Lidé se vydají hledat všichni naráz. Pohřešovaný přijde domů k zamčeným dveřím."
+    ],
+    "vybaveni": [
+      "kartička s čísly pro každého",
+      "papírová mapa s místy",
+      "tužka a sáčky",
+      "fotky rodiny na papíře",
+      "píšťalka"
+    ],
+    "wiki": [
+      "SMS",
+      "Mapa",
+      "Tísňové volání",
+      "Evakuace"
+    ],
+    "zdroje": [
+      {
+        "nazev": "72 hodin (MV ČR): informace a komunikace",
+        "url": "https://www.72h.gov.cz/cs/informace-komunikace"
+      },
+      {
+        "nazev": "72 hodin (MV ČR): evakuace",
+        "url": "https://www.72h.gov.cz/cs/evakuace"
+      },
+      {
+        "nazev": "72 hodin (MV ČR): děti",
+        "url": "https://www.72h.gov.cz/cs/deti"
+      },
+      {
+        "nazev": "Dovidka.info: spojení a ověřování informací",
+        "url": "https://dovidka.info/zvyazok-ta-poshuk-informatsiyi-v-nadzvychajnyh-sytuatsiyah/"
+      }
+    ]
+  },
+  {
+    "id": "mesh-site-a-messengery",
+    "skupina": "spojeni",
+    "nazev": "Zprávy bez internetu",
+    "popis": "Pošlete text sousedovi nebo přes půl města bez operátora a internetu.",
+    "kdy": "Když je síť mrtvá, ale máte nabité telefony nebo LoRa vysílač.",
+    "faze": [
+      {
+        "cas": "Dokud jde internet",
+        "kroky": [
+          "Stáhněte si do všech telefonů stejnou aplikaci: Briar pro Android, Bitchat pro Android i iPhone.",
+          "V Briaru si kontakty přidejte předem, nejlépe naživo přes QR kód.",
+          "Vyzkoušejte aplikaci v režimu Letadlo se zapnutým Bluetooth ve dvou bytech.",
+          "Máte-li LoRa vysílač, uložte si do telefonu i aplikaci Meshtastic a offline mapu."
+        ]
+      },
+      {
+        "cas": "Telefon s telefonem",
+        "kroky": [
+          "Zapněte Bluetooth a nechte aplikaci běžet. Zákaz běhu na pozadí ji umlčí.",
+          "Přímý dosah je nejvýš asi 100 metrů, přes zdi a stropy mnohem méně.",
+          "Bitchat předává zprávy přes telefony ostatních. Čím víc lidí v domě ho má, tím dál dojdou.",
+          "Briar umí předat zprávy přes Bluetooth, Wi-Fi i na paměťové kartě."
+        ]
+      },
+      {
+        "cas": "Meshtastic: kilometry",
+        "kroky": [
+          "Nastavte na všech stejně: region EU_868, předvolbu LongFast a kanál. Při jediném rozdílu se neuslyšíte.",
+          "Anténu našroubujte před zapnutím. Bez ní můžete vysílač zničit.",
+          "Dejte jeden uzel co nejvýš, k oknu, na půdu nebo střechu. Volný výhled prodlouží dosah.",
+          "Vytvořte rodinný kanál s vlastním klíčem a sdílejte ho QR kódem. Výchozí kanál čte každý.",
+          "Pište krátce a polohu posílejte zřídka. V tomto pásmu smíte vysílat nejvýš 10 % času."
+        ]
+      },
+      {
+        "cas": "Provoz v domě",
+        "kroky": [
+          "Určete jeden uzel, který běží stále z powerbanky. Ostatní zapínejte v domluvené časy.",
+          "Důležitou zprávu potvrďte odpovědí. Odesláno neznamená přečteno.",
+          "Cizí zprávy ověřujte jako každou jinou. V otevřené síti si jméno může zvolit kdokoli.",
+          "Mějte zálohu: PMR vysílačku a papírový vzkaz."
+        ]
+      }
+    ],
+    "cisla": [
+      {
+        "hodnota": "do 100 m",
+        "popis": "Bluetooth nebo Wi-Fi přímo mezi telefony"
+      },
+      {
+        "hodnota": "869,40–869,65 MHz",
+        "popis": "pásmo Meshtastic v EU"
+      },
+      {
+        "hodnota": "10 %",
+        "popis": "nejvyšší podíl vysílacího času"
+      }
+    ],
+    "chyby": [
+      "Lidé si aplikaci chtějí stáhnout až po výpadku. Bez internetu ji nemají odkud vzít.",
+      "Lidé koupí LoRa vysílač na 915 MHz pro USA. V Česku na něm nikoho neuslyšíte a vysílat s ním nesmíte.",
+      "Lidé čekají běžný chat. Mesh přenese krátký text, ne fotky a hovory."
+    ],
+    "vybaveni": [
+      "LoRa vysílač na 868 MHz s anténou",
+      "powerbanka",
+      "kabel USB-C",
+      "vytištěný QR kód kanálu"
+    ],
+    "wiki": [
+      "LoRa",
+      "Bluetooth",
+      "Lithium-iontový akumulátor"
+    ],
+    "zdroje": [
+      {
+        "nazev": "Meshtastic: regiony podle zemí",
+        "url": "https://meshtastic.org/docs/configuration/region-by-country/"
+      },
+      {
+        "nazev": "Meshtastic: první kroky",
+        "url": "https://meshtastic.org/docs/getting-started/"
+      },
+      {
+        "nazev": "Briar: jak funguje",
+        "url": "https://briarproject.org/how-it-works/"
+      },
+      {
+        "nazev": "Bitchat",
+        "url": "https://bitchat.free/"
+      },
+      {
+        "nazev": "Dovidka.info: zima a výpadky proudu za války",
+        "url": "https://dovidka.info/pidgotovka-do-zymy-v-umovah-vijny/"
+      }
+    ]
+  }
+]

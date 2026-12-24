@@ -1,0 +1,62 @@
+{
+  "verze": 1,
+  "vytvoreno": "2026-12-24T00:10:00Z",
+  "polozky": [
+    {
+      "id": "rodinny-plan",
+      "sekce": "komunikace",
+      "nazev": "Rodinný komunikační plán (šablona k vyplnění)",
+      "popis": "Prázdná šablona pro domácnost. Doplňte místo setkání a kontakty, vytiskněte a dejte na viditelné místo.",
+      "jazyk": "cs",
+      "zdroj": "Vlastní šablona ARCHA",
+      "url": null,
+      "vydano": null,
+      "ulozeno": "2026-12-24T00:10:00Z",
+      "soubor": "data/plan.txt",
+      "licence": "Vlastní obsah ARCHA (CC0)",
+      "demo": false
+    },
+    {
+      "id": "checklist-offline",
+      "sekce": "prirucky",
+      "nazev": "Jak zprovoznit Archu na počítači a mobilu",
+      "popis": "Kontrolní seznam krok za krokem: nabití, spuštění, připojení mobilu a zkouška bez internetu.",
+      "jazyk": "cs",
+      "zdroj": "Vlastní obsah ARCHA",
+      "url": null,
+      "vydano": null,
+      "ulozeno": "2026-12-24T00:10:00Z",
+      "soubor": "data/checklist.txt",
+      "licence": "Vlastní obsah ARCHA (CC0)",
+      "demo": false
+    },
+    {
+      "id": "mapa-cr-schema",
+      "sekce": "mapy",
+      "nazev": "Orientační schéma ČR (bez měřítka)",
+      "popis": "Vlastní schematický obrázek. Území: celá Česká republika. Měřítko: žádné, jen schéma.",
+      "jazyk": "cs",
+      "zdroj": "Vlastní obsah ARCHA",
+      "url": null,
+      "vydano": null,
+      "ulozeno": "2026-12-24T00:10:00Z",
+      "soubor": "data/mapa-cr-schema.png",
+      "licence": "Vlastní obsah ARCHA (CC0)",
+      "demo": false
+    },
+    {
+      "id": "demo-rodina",
+      "sekce": "komunikace",
+      "nazev": "UKÁZKA rodinného plánu",
+      "popis": "Prázdná šablona pro domácnost (ukázka pro test integrace).",
+      "jazyk": "cs",
+      "zdroj": "Vlastní šablona ARCHA",
+      "url": null,
+      "vydano": null,
+      "ulozeno": "2026-12-24T00:10:00Z",
+      "soubor": "data/plan.txt",
+      "licence": "Vlastní obsah",
+      "demo": true
+    }
+  ]
+}

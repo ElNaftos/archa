@@ -1,0 +1,48 @@
+{
+  "verze": 1,
+  "vytvoreno": "2026-12-21T07:42:39Z",
+  "polozky": [
+    {
+      "id": "archa-72",
+      "sekce": "prirucky",
+      "nazev": "72 hodin • příručka",
+      "popis": "Jak se připravit na krizové situace a společně je zvládnout. Česká příručka, 20 stran.",
+      "jazyk": "cs",
+      "zdroj": "Ministerstvo vnitra ČR · 72 hodin",
+      "url": "https://www.72h.gov.cz/cs/ke-stazeni",
+      "vydano": null,
+      "ulozeno": "2026-12-21T07:42:39Z",
+      "soubor": "data/72.pdf",
+      "licence": "Oficiální materiál pro občany ke stažení pro osobní potřebu. Další šíření neověřeno.",
+      "demo": false
+    },
+    {
+      "id": "archa-seznam",
+      "sekce": "prirucky",
+      "nazev": "Kontrolní seznamy na 72 hodin",
+      "popis": "Nouzové zásoby a evakuační zavazadlo. Jedna strana k vytištění.",
+      "jazyk": "cs",
+      "zdroj": "Ministerstvo vnitra ČR · 72 hodin",
+      "url": "https://www.72h.gov.cz/cs/ke-stazeni",
+      "vydano": null,
+      "ulozeno": "2026-12-21T07:42:39Z",
+      "soubor": "data/seznam.pdf",
+      "licence": "Oficiální materiál pro občany ke stažení pro osobní potřebu. Další šíření neověřeno.",
+      "demo": false
+    },
+    {
+      "id": "archa-cr",
+      "sekce": "mapy",
+      "nazev": "Česko • mapa krajů",
+      "popis": "Celá ČR, krajská města a okolní státy. Anglická legenda a grafické měřítko. Přehledová mapa bez navigace.",
+      "jazyk": "en",
+      "zdroj": "CIA · Czechia",
+      "url": "https://www.cia.gov/resources/map/czechia/",
+      "vydano": null,
+      "ulozeno": "2026-12-21T07:42:39Z",
+      "soubor": "data/cr.jpg",
+      "licence": "Public domain",
+      "demo": false
+    }
+  ]
+}

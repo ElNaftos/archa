@@ -1,0 +1,721 @@
+[
+ {
+  "nazev": "iPhone",
+  "polozky": [
+   [
+    "iPhone 18 Pro Max",
+    "Device/iPhone_18_Pro_Max"
+   ],
+   [
+    "iPhone 18 Pro",
+    "Device/iPhone_18_Pro"
+   ],
+   [
+    "iPhone 17e",
+    "Device/iPhone_17e"
+   ],
+   [
+    "iPhone Air",
+    "Device/iPhone_Air"
+   ],
+   [
+    "iPhone 17 Pro Max",
+    "Device/iPhone_17_Pro_Max"
+   ],
+   [
+    "iPhone 17 Pro",
+    "Device/iPhone_17_Pro"
+   ],
+   [
+    "iPhone 17",
+    "Device/iPhone_17"
+   ],
+   [
+    "iPhone 16e",
+    "Device/iPhone_16e"
+   ],
+   [
+    "iPhone 16 Pro Max",
+    "Device/iPhone_16_Pro_Max"
+   ],
+   [
+    "iPhone 16 Pro",
+    "Device/iPhone_16_Pro"
+   ],
+   [
+    "iPhone 16 Plus",
+    "Device/iPhone_16_Plus"
+   ],
+   [
+    "iPhone 16",
+    "Device/iPhone_16"
+   ],
+   [
+    "iPhone 15 Pro Max",
+    "Device/iPhone_15_Pro_Max"
+   ],
+   [
+    "iPhone 15 Pro",
+    "Device/iPhone_15_Pro"
+   ],
+   [
+    "iPhone 15 Plus",
+    "Device/iPhone_15_Plus"
+   ],
+   [
+    "iPhone 15",
+    "Device/iPhone_15"
+   ],
+   [
+    "iPhone 14 Pro Max",
+    "Device/iPhone_14_Pro_Max"
+   ],
+   [
+    "iPhone 14 Pro",
+    "Device/iPhone_14_Pro"
+   ],
+   [
+    "iPhone 14 Plus",
+    "Device/iPhone_14_Plus"
+   ],
+   [
+    "iPhone 14",
+    "Device/iPhone_14"
+   ],
+   [
+    "iPhone 13 Pro Max",
+    "Device/iPhone_13_Pro_Max"
+   ],
+   [
+    "iPhone 13 Pro",
+    "Device/iPhone_13_Pro"
+   ],
+   [
+    "iPhone 13 mini",
+    "Device/iPhone_13_mini"
+   ],
+   [
+    "iPhone 13",
+    "Device/iPhone_13"
+   ],
+   [
+    "iPhone 12 Pro",
+    "Device/iPhone_12_Pro"
+   ],
+   [
+    "iPhone 12 mini",
+    "Device/iPhone_12_mini"
+   ],
+   [
+    "iPhone 12",
+    "Device/iPhone_12"
+   ],
+   [
+    "iPhone 11 Pro",
+    "Device/iPhone_11_Pro"
+   ],
+   [
+    "iPhone 11",
+    "Device/iPhone_11"
+   ],
+   [
+    "iPhone SE 2022",
+    "Device/iPhone_SE_2022"
+   ],
+   [
+    "iPhone SE 2020",
+    "Device/iPhone_SE_2020"
+   ],
+   [
+    "iPhone XR",
+    "Device/iPhone_XR"
+   ],
+   [
+    "iPhone XS",
+    "Device/iPhone_XS"
+   ],
+   [
+    "iPhone X",
+    "Device/iPhone_X"
+   ],
+   [
+    "iPhone 8",
+    "Device/iPhone_8"
+   ],
+   [
+    "iPhone 7",
+    "Device/iPhone_7"
+   ]
+  ]
+ },
+ {
+  "nazev": "Mac, iPad, hodinky a sluchátka",
+  "polozky": [
+   [
+    "MacBook Neo",
+    "Device/MacBook_Neo"
+   ],
+   [
+    "MacBook Air 13\"",
+    "Device/MacBook_Air_13\""
+   ],
+   [
+    "MacBook Air 15\"",
+    "Device/MacBook_Air_15\""
+   ],
+   [
+    "MacBook Pro 13\"",
+    "Device/MacBook_Pro_13\""
+   ],
+   [
+    "MacBook Pro 14\"",
+    "Device/MacBook_Pro_14\""
+   ],
+   [
+    "MacBook Pro 16\"",
+    "Device/MacBook_Pro_16\""
+   ],
+   [
+    "iMac",
+    "Device/iMac"
+   ],
+   [
+    "Mac mini",
+    "Device/Mac_Mini"
+   ],
+   [
+    "iPad",
+    "Device/Standard_iPad"
+   ],
+   [
+    "iPad Air",
+    "Device/iPad_Air_Device"
+   ],
+   [
+    "iPad Pro",
+    "Device/iPad_Pro"
+   ],
+   [
+    "iPad mini",
+    "Device/iPad_Mini_Device"
+   ],
+   [
+    "Apple Watch",
+    "Device/Apple_Watch"
+   ],
+   [
+    "AirPods Pro 3",
+    "Device/AirPods_Pro_3"
+   ],
+   [
+    "AirPods Pro 2",
+    "Device/AirPods_Pro_2"
+   ],
+   [
+    "AirPods 3",
+    "Device/AirPods_3"
+   ],
+   [
+    "AirPods Max",
+    "Device/AirPods_Max"
+   ]
+  ]
+ },
+ {
+  "nazev": "Samsung, Xiaomi, Motorola a další",
+  "polozky": [
+   [
+    "Samsung Galaxy S25 Ultra",
+    "Device/Samsung_Galaxy_S25_Ultra"
+   ],
+   [
+    "Samsung Galaxy S25",
+    "Device/Samsung_Galaxy_S25"
+   ],
+   [
+    "Samsung Galaxy S24 Ultra",
+    "Device/Samsung_Galaxy_S24_Ultra"
+   ],
+   [
+    "Samsung Galaxy S24",
+    "Device/Samsung_Galaxy_S24"
+   ],
+   [
+    "Samsung Galaxy S23",
+    "Device/Samsung_Galaxy_S23"
+   ],
+   [
+    "Samsung Galaxy S22",
+    "Device/Samsung_Galaxy_S22"
+   ],
+   [
+    "Samsung Galaxy S21",
+    "Device/Samsung_Galaxy_S21"
+   ],
+   [
+    "Samsung Galaxy S20 FE",
+    "Device/Samsung_Galaxy_S20_FE"
+   ],
+   [
+    "Samsung Galaxy A56 5G",
+    "Device/Samsung_Galaxy_A56_5G"
+   ],
+   [
+    "Samsung Galaxy A55",
+    "Device/Samsung_Galaxy_A55"
+   ],
+   [
+    "Samsung Galaxy A54 5G",
+    "Device/Samsung_Galaxy_A54_5G"
+   ],
+   [
+    "Samsung Galaxy A53 5G",
+    "Device/Samsung_Galaxy_A53_5G"
+   ],
+   [
+    "Samsung Galaxy A52",
+    "Device/Samsung_Galaxy_A52"
+   ],
+   [
+    "Samsung Galaxy A52s",
+    "Device/Samsung_Galaxy_A52s"
+   ],
+   [
+    "Samsung Galaxy A51",
+    "Device/Samsung_Galaxy_A51"
+   ],
+   [
+    "Samsung Galaxy A34",
+    "Device/Samsung_Galaxy_A34"
+   ],
+   [
+    "Samsung Galaxy A26 5G",
+    "Device/Samsung_Galaxy_A26_5G"
+   ],
+   [
+    "Samsung Galaxy A15",
+    "Device/Samsung_Galaxy_A15"
+   ],
+   [
+    "Samsung Galaxy A14",
+    "Device/Samsung_Galaxy_A14"
+   ],
+   [
+    "Samsung Galaxy A12",
+    "Device/Samsung_Galaxy_A12"
+   ],
+   [
+    "Xiaomi Redmi Note 13 4G",
+    "Device/Xiaomi_Redmi_Note_13_4G"
+   ],
+   [
+    "Xiaomi Redmi Note 10 Pro",
+    "Device/Xiaomi_Redmi_Note_10_Pro"
+   ],
+   [
+    "Xiaomi Redmi Note 9",
+    "Device/Xiaomi_Redmi_Note_9"
+   ],
+   [
+    "Xiaomi Redmi 10",
+    "Device/Xiaomi_Redmi_10"
+   ],
+   [
+    "Xiaomi Redmi 9A",
+    "Device/Xiaomi_Redmi_9A"
+   ],
+   [
+    "Ostatní Xiaomi Redmi",
+    "Device/Xiaomi_Redmi"
+   ],
+   [
+    "Xiaomi Poco",
+    "Device/Poco_by_Xiaomi"
+   ],
+   [
+    "Motorola Moto G",
+    "Device/Motorola_Moto_G"
+   ],
+   [
+    "Google Pixel 10",
+    "Device/Google_Pixel_10"
+   ],
+   [
+    "Google Pixel 9",
+    "Device/Google_Pixel_9"
+   ],
+   [
+    "Google Pixel 8",
+    "Device/Google_Pixel_8"
+   ],
+   [
+    "Google Pixel 7",
+    "Device/Google_Pixel_7"
+   ],
+   [
+    "Fairphone 6",
+    "Device/Fairphone_6"
+   ],
+   [
+    "Fairphone 5",
+    "Device/Fairphone_5"
+   ],
+   [
+    "Nokia",
+    "Device/Nokia_Phone"
+   ],
+   [
+    "Huawei",
+    "Device/Huawei_Phone"
+   ],
+   [
+    "Honor",
+    "Device/Honor_Phone"
+   ],
+   [
+    "OnePlus",
+    "Device/OnePlus_Phone"
+   ]
+  ]
+ },
+ {
+  "nazev": "Notebooky a konzole",
+  "polozky": [
+   [
+    "Notebooky Lenovo",
+    "Device/Lenovo_Laptop"
+   ],
+   [
+    "Notebooky HP",
+    "Device/HP_Laptop"
+   ],
+   [
+    "Notebooky Dell",
+    "Device/Dell_Laptop"
+   ],
+   [
+    "Notebooky Asus",
+    "Device/Asus_Laptop"
+   ],
+   [
+    "Notebooky Acer",
+    "Device/Acer_Laptop"
+   ],
+   [
+    "Notebooky MSI",
+    "Device/MSI_Laptop"
+   ],
+   [
+    "Microsoft Surface",
+    "Device/Microsoft_Laptop"
+   ],
+   [
+    "PlayStation 5",
+    "Device/PlayStation_5"
+   ],
+   [
+    "PlayStation 4",
+    "Device/PlayStation_4"
+   ],
+   [
+    "Xbox Series X",
+    "Device/Xbox_Series_X"
+   ],
+   [
+    "Xbox Series S",
+    "Device/Xbox_Series_S"
+   ],
+   [
+    "Nintendo Switch 2",
+    "Device/Nintendo_Switch_2"
+   ],
+   [
+    "Nintendo Switch",
+    "Device/Nintendo_Switch"
+   ],
+   [
+    "Steam Deck",
+    "Device/Steam_Deck"
+   ],
+   [
+    "Tiskárny",
+    "Device/Printer"
+   ],
+   [
+    "Routery",
+    "Device/Router"
+   ]
+  ]
+ },
+ {
+  "nazev": "Spotřebiče",
+  "polozky": [
+   [
+    "Pračky",
+    "Device/Washing_Machine"
+   ],
+   [
+    "Myčky",
+    "Device/Dishwasher"
+   ],
+   [
+    "Lednice",
+    "Device/Refrigerator"
+   ],
+   [
+    "Mrazáky",
+    "Device/Freezer"
+   ],
+   [
+    "Sušičky",
+    "Device/Dryer"
+   ],
+   [
+    "Sporáky a trouby",
+    "Device/Stove"
+   ],
+   [
+    "Mikrovlnky",
+    "Device/Microwave"
+   ],
+   [
+    "Kávovary",
+    "Device/Coffee_Maker"
+   ],
+   [
+    "Vysavače",
+    "Device/Vacuum_Cleaner"
+   ],
+   [
+    "Robotické vysavače",
+    "Device/Robotic_Vacuum_Cleaner"
+   ],
+   [
+    "Konvice",
+    "Device/Tea_Kettle"
+   ],
+   [
+    "Mixéry",
+    "Device/Blender"
+   ],
+   [
+    "Kuchyňské roboty",
+    "Device/Food_Processor"
+   ],
+   [
+    "Toustovače",
+    "Device/Toaster"
+   ],
+   [
+    "Žehličky",
+    "Device/Clothes_Iron"
+   ],
+   [
+    "Televize",
+    "Device/Television"
+   ],
+   [
+    "Pračky Bosch",
+    "Device/Bosch_Washing_Machine"
+   ],
+   [
+    "Pračky Whirlpool",
+    "Device/Whirlpool_Washing_Machine"
+   ],
+   [
+    "Pračky Beko",
+    "Device/BEKO_Washing_Machine"
+   ],
+   [
+    "Pračky Electrolux",
+    "Device/Electrolux_Washing_Machine"
+   ],
+   [
+    "Pračky Samsung",
+    "Device/Samsung_Washing_Machine"
+   ],
+   [
+    "Pračky Candy",
+    "Device/Candy_Washing_Machine"
+   ],
+   [
+    "Pračky Indesit",
+    "Device/Indesit_Washing_Machine"
+   ],
+   [
+    "Myčky Bosch",
+    "Device/Bosch_Dishwasher"
+   ],
+   [
+    "Myčky Electrolux",
+    "Device/Electrolux_Dishwasher"
+   ],
+   [
+    "Kávovary DeLonghi",
+    "Device/DeLonghi_Coffee_Maker"
+   ],
+   [
+    "Nespresso",
+    "Device/Nespresso"
+   ],
+   [
+    "Kávovary Philips",
+    "Device/Philips_Coffee_Machine"
+   ]
+  ]
+ },
+ {
+  "nazev": "Auto, kolo a stroje",
+  "polozky": [
+   [
+    "Škoda",
+    "Device/Skoda"
+   ],
+   [
+    "Volkswagen",
+    "Device/Volkswagen"
+   ],
+   [
+    "Ford",
+    "Device/Ford"
+   ],
+   [
+    "Renault",
+    "Device/Renault"
+   ],
+   [
+    "Peugeot",
+    "Device/Peugeot"
+   ],
+   [
+    "Hyundai",
+    "Device/Hyundai"
+   ],
+   [
+    "Kia",
+    "Device/Kia"
+   ],
+   [
+    "Toyota",
+    "Device/Toyota"
+   ],
+   [
+    "Seat",
+    "Device/Seat"
+   ],
+   [
+    "Audi",
+    "Device/Audi"
+   ],
+   [
+    "BMW",
+    "Device/BMW"
+   ],
+   [
+    "Citroën",
+    "Device/Citroen"
+   ],
+   [
+    "Opel",
+    "Device/Opel"
+   ],
+   [
+    "Mercedes-Benz",
+    "Device/Mercedes-Benz"
+   ],
+   [
+    "Jízdní kola",
+    "Device/Bicycle"
+   ],
+   [
+    "Elektrokoloběžky a elektrokola",
+    "Device/Personal_Electric_Vehicle"
+   ],
+   [
+    "Motocykly",
+    "Device/Motorcycle"
+   ],
+   [
+    "Motorové pily",
+    "Device/Chainsaw"
+   ],
+   [
+    "Sekačky",
+    "Device/Lawn_Mower"
+   ],
+   [
+    "Elektrocentrály",
+    "Device/Generator"
+   ],
+   [
+    "Vrtačky",
+    "Device/Drill"
+   ],
+   [
+    "Pily",
+    "Device/Saw"
+   ]
+  ]
+ },
+ {
+  "nazev": "Dům, světlo a energie",
+  "polozky": [
+   [
+    "Rádia",
+    "Device/Radio"
+   ],
+   [
+    "Svítilny",
+    "Device/Flashlight"
+   ],
+   [
+    "Svítidla",
+    "Device/Lighting"
+   ],
+   [
+    "Baterie",
+    "Device/Battery"
+   ],
+   [
+    "Přenosné bateriové stanice",
+    "Device/Portable_Power_Station"
+   ],
+   [
+    "Voda a odpady",
+    "Device/Plumbing"
+   ],
+   [
+    "Záchody",
+    "Device/Toilet"
+   ],
+   [
+    "Kohoutky a baterie",
+    "Device/Faucet"
+   ],
+   [
+    "Topení a větrání",
+    "Device/HVAC"
+   ],
+   [
+    "Kotle a topidla",
+    "Device/Furnace"
+   ],
+   [
+    "Ventilátory",
+    "Device/Fan"
+   ],
+   [
+    "Šicí stroje",
+    "Device/Sewing_Machine"
+   ],
+   [
+    "Stavba a dům",
+    "Device/Home_Construction"
+   ],
+   [
+    "Hodiny",
+    "Device/Clock"
+   ]
+  ]
+ }
+]

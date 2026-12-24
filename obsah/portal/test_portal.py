@@ -1,0 +1,112 @@
+#!/usr/bin/env python3
+"""Zkoušky portálu. Spuštění: python3 -B test_portal.py  (samostatný server na náhodném portu)"""
+import http.client,json,re,sys,threading,unittest
+from pathlib import Path
+from urllib.parse import quote,unquote
+import knihovna,mapy,portal
+Z=Path(__file__).resolve().parent
+def server():
+    s=portal.spust('127.0.0.1',0); threading.Thread(target=s.serve_forever,daemon=True).start(); return s
+class Portal(unittest.TestCase):
+    @classmethod
+    def setUpClass(c): c.s=server(); c.port=c.s.server_address[1]
+    @classmethod
+    def tearDownClass(c): c.s.shutdown(); c.s.server_close()
+    def g(self,p,metoda='GET',**h):
+        k=http.client.HTTPConnection('127.0.0.1',self.port,timeout=30); k.request(metoda,p,headers=h); r=k.getresponse(); t=r.read(); k.close(); return r.status,r.headers,t
+    def j(self,p): s,_,t=self.g(p); self.assertEqual(s,200,p); return json.loads(t)
+    def test_stranka_a_soubory(self):
+        for p in('/','/web/app.js','/web/mapa.js','/web/style.css','/web/clanek.css','/web/ikony.svg','/web/vendor/maplibre-gl.mjs','/web/vendor/maplibre-gl-worker.mjs','/web/vendor/basemaps.js'):
+            s,h,t=self.g(p); self.assertEqual(s,200,p); self.assertTrue(t)
+    def test_bez_ciziho_obsahu(self):
+        for f in('index.html','app.js','mapa.js','style.css','clanek.css','vzhled.js'):
+            t=(Z/'web'/f).read_text()
+            self.assertEqual(set(re.findall(r'https?://[\w.]+',t))-{'https://rozhlas.stream'},set(),f)
+    def test_ikony_existuji(self):
+        mam=set(re.findall(r'id="([\w-]+)"',(Z/'web/ikony.svg').read_text()))
+        t=(Z/'web/app.js').read_text()+(Z/'web/mapa.js').read_text()+(Z/'web/index.html').read_text()
+        self.assertEqual({x for x in re.findall(r"ik\('([\w-]+)'\)|ikony\.svg#([\w-]+)\"",t) for x in x if x}-mam,set())
+    def test_utoky(self):
+        for p in('/../portal.py','/web/../portal.py','/web/%2e%2e/portal.py','/data/../portal.py','/web/%2e%2e%2f%2e%2e%2fSTAV.md','/kniha/wiki/../../x','/soubor/../../etc/passwd','/web/','/data'): self.assertIn(self.g(p)[0],(400,404),p)
+        self.assertEqual(self.g('/',Host='evil.cz')[0],403)
+        self.assertEqual(self.g('/api/zpravy','POST',Origin='http://evil.cz')[0],403)
+        self.assertEqual(self.g('/api/zpravy','POST')[0],403)
+    def test_spatne_vstupy(self):
+        for p in('/api/nejblizsi?x=999&y=1&k=8','/api/nejblizsi?x=nan&y=50&k=8','/api/trasa?x1=a&y1=50&x2=14&y2=50&rezim=auto','/api/trasa?x1=14&y1=50&x2=14&y2=50&rezim=letadlo','/api/body?zeme=xx&k=8','/dlazdice/jine/1/0/0'):
+            s=self.g(p)[0]; self.assertTrue(400<=s<500,(p,s))
+        self.assertEqual(self.g('/api/hledat?q=')[0],422)
+        for q in('"','*','a OR','(((','🙂',"x'--",'NEAR('): self.assertEqual(self.g('/api/hledat?q='+quote(q))[0],200,q)
+    def test_nestazena_zeme_je_prazdna(self):
+        import mapy
+        puvodni=mapy.zeme; mapy.zeme=lambda:['cz']
+        try: self.assertEqual(self.j('/api/body?zeme=pl&k=8')['features'],[])
+        finally: mapy.zeme=puvodni
+    def test_vic_telefonu_najednou(self):
+        # Fronta spojení musí pojmout nával; s výchozími pěti místy se prohlížeče zasekly na 30 s.
+        self.assertGreaterEqual(portal.Server.request_queue_size,64)
+    def test_cteni_bez_pread(self):
+        # Windows nemá os.pread, náhradní cesta musí číst totéž.
+        import os,zim
+        fd=zim.otevri(Z/'web/app.js'); a=zim.cti(fd,5000,777); p=getattr(os,"pread",None)
+        if p: del os.pread
+        try: b=zim.cti(fd,5000,777)
+        finally:
+            if p: os.pread=p
+            os.close(fd)
+        self.assertEqual(a,b)
+    def test_nemocnice_jsou_akutni(self):
+        import mapy
+        for n in('Nemocnice Mariánské Lázně','Úrazová nemocnice v Brně','FN u sv. Anny','Krankenhaus Grafenau',''): self.assertTrue(mapy.akutni(8,n),n)
+        for n in('Psychiatrická nemocnice','LDN','Hospic v Mostě','Dr. Gerd Pöschl - Zahnheilkunde Grafenau','Nemocnice následné péče'): self.assertFalse(mapy.akutni(8,n),n)
+    def test_wikipedie(self):
+        if not knihovna.kniha('wiki') or not knihovna.index('wiki').is_file(): self.skipTest('Archiv Wikipedie není stažený')
+        r=self.g('/kniha/wiki/'+quote('Podchlazení')); telo=next(x for x in r if isinstance(x,bytes)); self.assertNotIn(b'skin-theme-clientpref-os',telo)
+        for q,cil in(('jak vyčistit vodu','Čištění vody'),('krvácení','Krvácení'),('rozdělat oheň','Rozdělávání ohně'),('otrava oxidem uhelnatým','Otrava oxidem uhelnatým')): self.assertEqual(knihovna.hledej('wiki',q,3)[0]['titul'],cil)
+    def test_ifixit_cesky(self):
+        if not knihovna.kniha('ifixit') or not knihovna.index('ifixit').is_file(): self.skipTest('Archiv iFixit není stažený')
+        for q,cil in(('iPhone 13 displej','iPhone 13 '),('iPhone 15 baterie','iPhone 15 Battery'),('myčka nevypouští','Dishwasher'),('pračka čerpadlo','Washing Machine'),('kávovar','Coffee'),('brzdové destičky','Brake Pad'),('Samsung Galaxy S23 baterie','Samsung Galaxy S23 Battery')):
+            r=knihovna.hledej('ifixit',q,3); self.assertTrue(r,q); self.assertIn(cil,r[0]['titul'],q); self.assertNotIn('Go to step',r[0]['uryvek'])
+    def test_trasa(self):
+        r=self.j('/api/trasa?x1=14.42139&y1=50.08747&x2=14.41948&y2=50.07599&rezim=pesky')
+        self.assertTrue(900<r['metry']<2500); self.assertGreater(len(r['cara']),5); self.assertTrue(r['kroky'])
+        r=self.j('/api/trasa?x1=14.42139&y1=50.08747&x2=16.608&y2=49.195&rezim=auto'); self.assertTrue(190e3<r['metry']<240e3)
+    def test_nejblizsi_serazene(self):
+        for v in self.j('/api/nejblizsi?x=15.8&y=49.4&k=8,9,6,13').values(): self.assertEqual([b['m'] for b in v],sorted(b['m'] for b in v))
+    def test_radio(self):
+        for x,y,m in((14.42,50.09,'94,6'),(16.6,49.2,None),(18.26,49.83,None),(14.47,48.97,None)):
+            r=self.j(f'/api/radio?x={x}&y={y}'); a=[v for v in r if v['stanice']=='Radiožurnál']; self.assertTrue(a)
+            self.assertLess(a[0]['km'],80)
+            if m: self.assertEqual(a[0]['f'],m)
+    def test_mista(self):
+        self.assertEqual(self.j('/api/mista?q='+quote('Tábor'))[0]['n'],'Tábor')
+        self.assertTrue(self.j('/api/mista?q='+quote('Karlovo náměstí Praha')))
+    def test_dlazdice(self):
+        for p in('/dlazdice/evropa/6/34/21','/dlazdice/cesko/14/8849/5550'):
+            s,h,t=self.g(p); self.assertEqual(s,200,p); self.assertEqual(h.get('Content-Encoding'),'gzip')
+        self.assertEqual(self.g('/dlazdice/cesko/14/0/0')[0],204)
+class Obsah(unittest.TestCase):
+    @classmethod
+    def setUpClass(c):
+        c.p=json.loads((Z/'data/plany.json').read_text()); c.o=json.loads((Z/'data/opravy.json').read_text()); c.z=json.loads((Z/'data/zarizeni.json').read_text())
+    def test_plany(self):
+        self.assertEqual(len({p['id'] for p in self.p}),len(self.p))
+        for p in self.p:
+            with self.subTest(p['id']):
+                self.assertIn(p['skupina'],('valka','blackout','preziti','zdravi','spojeni')); self.assertTrue(p['zdroje'] and p['faze'] and p['kdy'])
+                for z in p['zdroje']: self.assertTrue(z['url'].startswith('https://'),z)
+                for f in p['faze']: self.assertTrue(f['cas'] and f['kroky'])
+    def test_opravy(self):
+        for o in self.o:
+            with self.subTest(o['id']):
+                self.assertTrue(o['autor'] and o['url'].startswith('https://www.ifixit.com/') and 'BY-NC-SA' in o['licence'])
+                for k in o['kroky']:
+                    self.assertTrue(k['nadpis'])
+                    for s in k['obrazky']: self.assertGreater((Z/'data/opravy'/s).stat().st_size,1500,s)
+    def test_odkazy_do_knih(self):
+        w=knihovna.kniha('wiki'); f=knihovna.kniha('ifixit')
+        if not w or not f: self.skipTest('Archiv Wikipedie nebo iFixit ještě není stažený')
+        js=(Z/'web/app.js').read_text(); t=[x for b in re.findall(r"',\[((?:'[^']+',?)+)\]\]",js) for x in re.findall(r"'([^']+)'",b)]
+        self.assertGreater(len(t),25)
+        chybi=[x for x in t+[x for p in self.p for x in p['wiki']] if not w.get(x.replace(' ','_'))]
+        self.assertEqual(chybi,[]); self.assertEqual([c for s in self.z for _,c in s['polozky'] if not f.get(c)],[])
+if __name__=='__main__': unittest.main()

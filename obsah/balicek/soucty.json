@@ -1,0 +1,8 @@
+{
+ "algoritmus": "sha256",
+ "soubory": {
+  "data/plan.txt": "dfe78f22d8afe8ede01108000252d8e077426d70c9213eec29f2399343e53200",
+  "data/checklist.txt": "3f7dc524ac373add0c44157ee686c3ed749de7225788aadb1101d6909343e2af",
+  "data/mapa-cr-schema.png": "adad177b2d4f15e4100322b28eb2892de6d417a8105c3918f3e2c173b413a967"
+ }
+}

@@ -1,0 +1,13 @@
+JAK ZPROVOZNIT ARCHU NA POČÍTAČI A MOBILU
+=========================================
+
+[ ] Nabijte notebook a mobil, připravte powerbanku.
+[ ] Na počítači otevřete složku ARCHA, potom složku aplikace
+    a dvakrát klikněte na soubor „Spustit ARCHU“.
+[ ] V prohlížeči se otevře Archa. Pokud ne, napište do adresního
+    řádku: 127.0.0.1:8765 (tato adresa funguje jen na tomto počítači).
+[ ] Mobil: připojte ho ke stejné domácí Wi-Fi jako počítač. Sdílení
+    do mobilu zapíná zkušenější člen rodiny podle aplikace/README.md.
+[ ] Vyzkoušejte, že Archa funguje i po restartu počítače a bez internetu.
+[ ] Vytiskněte rodinný plán, kontakty, mapu a tento seznam pro případ
+    vybití baterií.

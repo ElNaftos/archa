@@ -1,0 +1,31 @@
+name: Zkouška na Windows, Macu a Linuxu
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md', 'docs/**']
+permissions:
+  contents: read
+jobs:
+  zkouska:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    env:
+      ARCHA_SADA: zaklad
+      ARCHA_JEN_PRIPRAV: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - if: runner.os == 'Windows'
+        shell: cmd
+        run: call "Spustit Archu - Windows.bat"
+      - if: runner.os == 'Windows'
+        shell: cmd
+        run: .python\python\python.exe -X utf8 -B obsah\portal\test_portal.py
+      - if: runner.os != 'Windows'
+        run: ./spustit.sh
+      - if: runner.os != 'Windows'
+        run: .python/python/bin/python3 -B obsah/portal/test_portal.py

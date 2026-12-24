@@ -1,0 +1,17 @@
+/* Úprava uložených článků pro čtení */
+@font-face{font-family:Geist;font-weight:100 900;src:url(/web/pisma/geist-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F}
+@font-face{font-family:Geist;font-weight:100 900;src:url(/web/pisma/geist-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+html{font-size:17px!important;background:#ecefeb!important}html[data-velke]{zoom:1.22}
+body{font-family:Geist,Arial,sans-serif!important;color:#171a18!important;background:#ecefeb!important}
+html:not([data-kniha=ifixit]) body{max-width:52rem!important;margin:0 auto!important;padding:1.5rem 1.1rem 5rem!important;font-size:1.05rem!important;line-height:1.6!important}
+html:not([data-kniha=ifixit]) :is(h1,h2,h3,h4){font-family:inherit!important;letter-spacing:-.015em;line-height:1.2!important;border:0!important}
+html:not([data-kniha=ifixit]) :is(#content,.mw-body,.mw-page-container,.mw-content-container,.vector-body){margin:0!important;padding:0!important;max-width:none!important;border:0!important;background:none!important;color:inherit!important;font-size:inherit!important;line-height:inherit!important;display:block!important}
+html:not([data-kniha=ifixit]) a{color:#1d5a46!important}.mw-editsection,.navbox,.noprint,.mw-jump-link,#toc,.toc,.vector-toc{display:none!important}
+html:not([data-kniha=ifixit]) table{max-width:100%;display:block;overflow-x:auto;float:none!important;font-size:.95em}html:not([data-kniha=ifixit]) table.infobox{float:right!important;display:table;max-width:20rem;margin:0 0 1rem 1.5rem;background:#f7f8f5!important}
+img{max-width:100%;height:auto}
+@media(max-width:700px){html:not([data-kniha=ifixit]) table.infobox{float:none!important;max-width:100%;width:100%!important;margin:0 0 1rem}}
+html[data-tema=tma]:not([data-kniha=ifixit]),html[data-tema=tma]:not([data-kniha=ifixit]) body{background:#0e1411!important;color:#e8ede8!important}
+html[data-tema=tma]:not([data-kniha=ifixit]) :is(table,td,th,tr,div,h1,h2,h3,h4,p,li,span){background-color:transparent!important;color:inherit!important;border-color:#dcebe033!important}html[data-tema=tma]:not([data-kniha=ifixit]) a,html[data-tema=tma]:not([data-kniha=ifixit]) a span{color:#8fcfb4!important}
+/* iFixit: seznam dílů a nářadí celý (na webu ho rozbaluje skript), bublina štítku zakrývala text */
+[data-guide-products]{max-height:none!important;overflow:visible!important}
+[data-guide-flag]>.flagText{display:none!important}

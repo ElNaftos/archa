@@ -1,0 +1,21 @@
+
+{
+  "verze": 1,
+  "vytvoreno": "2026-01-01T10:00:00Z",
+  "polozky": [
+    {
+      "id": "demo-rodina",
+      "sekce": "komunikace",
+      "nazev": "Ukázka rodinného plánu",
+      "popis": "Prázdná šablona pro domácnost.",
+      "jazyk": "cs",
+      "zdroj": "Vlastní šablona ARCHA",
+      "url": null,
+      "vydano": null,
+      "ulozeno": "2026-01-01T10:00:00Z",
+      "soubor": "data/plan.txt",
+      "licence": "Vlastní obsah",
+      "demo": true
+    }
+  ]
+}

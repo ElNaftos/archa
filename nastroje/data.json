@@ -1,0 +1,126 @@
+{
+ "soubory": [
+  {
+   "nazev": "Místa a silnice Česka",
+   "kam": "aplikace/atlas/czech-republic.db",
+   "url": "https://github.com/ElNaftos/archa/releases/download/data-2026-12/czech-republic.db",
+   "velikost": 154873856,
+   "sha256": "8a84bb8f9f495a11bce6fd16a96ad6657c025303e4b6b43409236469f63be878",
+   "sada": "zaklad"
+  },
+  {
+   "nazev": "Úkryty",
+   "kam": "aplikace/atlas/public.db",
+   "url": "https://github.com/ElNaftos/archa/releases/download/data-2026-12/public.db",
+   "velikost": 10133504,
+   "sha256": "339525fd3003b659f2da745d1887da24fd3fd36469e8916baf7efeb956b59cb3",
+   "sada": "zaklad"
+  },
+  {
+   "nazev": "Rejstřík ulic",
+   "kam": "obsah/mapy.nosync/ulice.idx",
+   "url": "https://github.com/ElNaftos/archa/releases/download/data-2026-12/ulice.idx",
+   "velikost": 6291456,
+   "sha256": "f69eff12df1afa1e4a453be282f6779c96423d6f3ad64a2ef685e6a5b244d140",
+   "sada": "zaklad"
+  },
+  {
+   "nazev": "WikiSkripta",
+   "kam": "obsah/knihovna.nosync/wikiskripta_cs_all_maxi_2026-11.zim",
+   "url": "https://download.kiwix.org/zim/other/wikiskripta_cs_all_maxi_2026-11.zim",
+   "velikost": 280277186,
+   "sha256": "1431694e4282c296b276a56d0fe7de6b1d5d25e602bdf904cc61c271ba825ed8",
+   "sada": "zaklad"
+  },
+  {
+   "nazev": "Wikiknihy",
+   "kam": "obsah/knihovna.nosync/wikibooks_cs_all_maxi_2026-10.zim",
+   "url": "https://download.kiwix.org/zim/wikibooks/wikibooks_cs_all_maxi_2026-10.zim",
+   "velikost": 47152489,
+   "sha256": "ec968f69c3a48223a03da7ffc8048c88cf6c031c095fe97859771a190f3f1285",
+   "sada": "zaklad"
+  },
+  {
+   "nazev": "Mapa Česka",
+   "kam": "obsah/mapy.nosync/cesko.pmtiles",
+   "url": "https://github.com/ElNaftos/archa/releases/download/data-2026-12/cesko.pmtiles",
+   "velikost": 1837103745,
+   "sha256": "1a1701d7c1a19a631a05b2f821a624e638eee8c8568d66a0fb6d18a6ac1e938f",
+   "sada": "zaklad"
+  },
+  {
+   "nazev": "Mapa Evropy",
+   "kam": "obsah/mapy.nosync/evropa.pmtiles",
+   "url": "https://github.com/ElNaftos/archa/releases/download/data-2026-12/evropa.pmtiles",
+   "velikost": 369067856,
+   "sha256": "5cb5c957aa4a769142125936399208d743fe1bbfe21961709fcde13ab3f1424b",
+   "sada": "zaklad"
+  },
+  {
+   "nazev": "Wikipedie",
+   "kam": "obsah/knihovna.nosync/wikipedia_cs_all_nopic_2026-09.zim",
+   "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_cs_all_nopic_2026-09.zim",
+   "velikost": 3430401584,
+   "sha256": "263f9c5fcded418b42e3f357b7082946c62045b5b156a32bf46ed47d0cc32b03",
+   "sada": "doporucene"
+  },
+  {
+   "nazev": "Místa a silnice: Slovensko",
+   "kam": "aplikace/atlas/slovakia.db",
+   "url": "https://github.com/ElNaftos/archa/releases/download/data-2026-12/slovakia.db",
+   "velikost": 104108032,
+   "sha256": "4cd1888187bbb1a77e61b5e3e6d492cff5e05a3666b07ad76e15ff9c5a849ecb",
+   "sada": "vse"
+  },
+  {
+   "nazev": "Místa a silnice: Rakousko",
+   "kam": "aplikace/atlas/austria.db",
+   "url": "https://github.com/ElNaftos/archa/releases/download/data-2026-12/austria.db",
+   "velikost": 239181824,
+   "sha256": "272f4e43f943d7dc60974db833a47b4654c21c0ef52d38fc316c3e4c417b0b07",
+   "sada": "vse"
+  },
+  {
+   "nazev": "Místa a silnice: Polsko",
+   "kam": "aplikace/atlas/poland.db",
+   "url": "https://github.com/ElNaftos/archa/releases/download/data-2026-12/poland.db",
+   "velikost": 431026176,
+   "sha256": "64975175c247262a7e027f808585a9f112ca66bb805609d8581cfef2f4abab49",
+   "sada": "vse"
+  },
+  {
+   "nazev": "Místa a silnice: Německo",
+   "kam": "aplikace/atlas/germany.db",
+   "url": "https://github.com/ElNaftos/archa/releases/download/data-2026-12/germany.db",
+   "velikost": 851136512,
+   "sha256": "7957919a8537a4fe6629b4b7c0c542203e4555cf5e040b0d9fa84778539ca207",
+   "sada": "vse"
+  },
+  {
+   "nazev": "iFixit",
+   "kam": "obsah/knihovna.nosync/ifixit_en_all_2026-12.zim",
+   "url": "https://download.kiwix.org/zim/ifixit/ifixit_en_all_2026-12.zim",
+   "velikost": 4261438116,
+   "sha256": "42a7940cd71c44468055fd7d40837d45e51f2762a4e7da33a28f7ee3e2e6e003",
+   "sada": "vse"
+  }
+ ],
+ "knihy": {
+  "zdravi": "wikiskripta_cs_*.zim",
+  "knihy": "wikibooks_cs_*.zim",
+  "wiki": "wikipedia_cs_all_*.zim",
+  "ifixit": "ifixit_en_*.zim"
+ },
+ "prirucky": [
+  {
+   "nazev": "Příručka 72 hodin",
+   "kam": "aplikace/zaklad/data/72.pdf",
+   "url": "https://www.72h.gov.cz/public/files/2025-09/72-hodin-Jak-se-pripravit-na-krizove-situace-a-spolecne-je-zvladnout_.pdf"
+  },
+  {
+   "nazev": "Kontrolní seznam na 72 hodin",
+   "kam": "aplikace/zaklad/data/seznam.pdf",
+   "url": "https://www.72h.gov.cz/public/files/2025-09/Co-si-pripravit-na-72-hodin-krizove-situace_.pdf"
+  }
+ ]
+}

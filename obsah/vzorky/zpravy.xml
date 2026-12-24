@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- UKAZKOVY vzorek pro test importu. NENI soucasti ostreho balicku. Smyslene testovaci zaznamy. -->
+<rss version="2.0">
+  <channel>
+    <title>ARCHA vzorek</title>
+    <item>
+      <title>TEST: Cviceni varovneho systemu probehne v poledne</title>
+      <link>https://example.org/archa-vzorek/1</link>
+      <description>Testovaci zaznam pro overeni importu. &lt;b&gt;Neni skutecne hlaseni.&lt;/b&gt;</description>
+      <pubDate>Mon, 15 Dec 2025 11:00:00 +0100</pubDate>
+    </item>
+    <item>
+      <title>TEST: Pokyny pro odber pitne vody</title>
+      <link>https://example.org/archa-vzorek/2</link>
+      <description>Testovaci shrnuti. Neni skutecne hlaseni.</description>
+      <pubDate>Mon, 15 Dec 2025 09:30:00 +0100</pubDate>
+    </item>
+  </channel>
+</rss>

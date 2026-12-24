@@ -1,0 +1,9 @@
+{
+  "poznamka": "Overene ceske verejne zdroje RSS/Atom. Aktualizace je rucni (python3 obsah/archa.py aktualizace). Stahuji se jen metadata a kratke shrnuti, original zustava u zdroje.",
+  "zdroje": [
+    {
+      "nazev": "iROZHLAS – zprávy (Český rozhlas, veřejnoprávní)",
+      "url": "https://www.irozhlas.cz/rss/irozhlas/zpravy-domov"
+    }
+  ]
+}
