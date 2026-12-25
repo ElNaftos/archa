@@ -1,0 +1,124 @@
+{
+ "casti": [
+  {
+   "cast": "Krizové plány",
+   "autor": "projekt Archa, zdroje u každého plánu",
+   "licence": "CC BY-SA 4.0",
+   "odkazy": [
+    "https://creativecommons.org/licenses/by-sa/4.0/deed.cs"
+   ]
+  },
+  {
+   "cast": "Domácí návody",
+   "autor": "projekt Archa, zdroj uveden u každého návodu",
+   "licence": "CC BY-SA 4.0",
+   "odkazy": []
+  },
+  {
+   "cast": "České návody na opravy",
+   "autor": "překlad návodů iFixit, autor a odkaz u každého",
+   "licence": "CC BY-NC-SA 3.0",
+   "odkazy": [
+    "https://www.ifixit.com/",
+    "https://creativecommons.org/licenses/by-nc-sa/3.0/"
+   ]
+  },
+  {
+   "cast": "iFixit anglicky",
+   "autor": "iFixit přes Kiwix",
+   "licence": "CC BY-NC-SA 3.0",
+   "odkazy": [
+    "https://www.ifixit.com/",
+    "https://kiwix.org/"
+   ]
+  },
+  {
+   "cast": "Wikipedie",
+   "autor": "přispěvatelé Wikipedie přes Kiwix",
+   "licence": "CC BY-SA 4.0",
+   "odkazy": [
+    "https://cs.wikipedia.org/"
+   ]
+  },
+  {
+   "cast": "WikiSkripta",
+   "autor": "WikiSkripta přes Kiwix",
+   "licence": "CC BY 4.0",
+   "odkazy": [
+    "https://www.wikiskripta.eu/"
+   ]
+  },
+  {
+   "cast": "Wikiknihy",
+   "autor": "Wikiknihy přes Kiwix",
+   "licence": "CC BY-SA 4.0",
+   "odkazy": [
+    "https://cs.wikibooks.org/"
+   ]
+  },
+  {
+   "cast": "Průvodce Co se děje",
+   "autor": "projekt Archa, zdroje u každé obrazovky",
+   "licence": "CC BY-SA 4.0",
+   "odkazy": []
+  },
+  {
+   "cast": "Namluvené návody",
+   "autor": "projekt Archa, umělý hlas Piper cs_CZ-jirka-medium, nahrávky hlasu CC0, základní model podle Hi-Fi TTS (CC BY 4.0, E. Bakhturina a kol.)",
+   "licence": "CC BY-SA 4.0",
+   "odkazy": [
+    "https://github.com/OHF-Voice/piper1-gpl",
+    "https://www.openslr.org/109/"
+   ]
+  },
+  {
+   "cast": "Mapy",
+   "autor": "© přispěvatelé OpenStreetMap, Protomaps",
+   "licence": "ODbL 1.0",
+   "odkazy": [
+    "https://www.openstreetmap.org/copyright",
+    "https://protomaps.com/",
+    "https://opendatacommons.org/licenses/odbl/1-0/"
+   ]
+  },
+  {
+   "cast": "Místa, silnice a ulice",
+   "autor": "© přispěvatelé OpenStreetMap, výřezy Geofabrik",
+   "licence": "ODbL 1.0",
+   "odkazy": [
+    "https://download.geofabrik.de/"
+   ]
+  },
+  {
+   "cast": "Úkryty",
+   "autor": "městské části Praha 6 a 7, Bratislava, KG PSP, polohy z OpenStreetMap",
+   "licence": "podrobnosti v aplikace/atlas/ZDROJE.md",
+   "odkazy": [
+    "https://dane.gov.pl/pl/dataset/28058"
+   ]
+  },
+  {
+   "cast": "Vysílače",
+   "autor": "Český rozhlas",
+   "licence": "veřejný přehled kmitočtů",
+   "odkazy": [
+    "https://portal.rozhlas.cz/vysilace"
+   ]
+  },
+  {
+   "cast": "Mapa krajů",
+   "autor": "CIA",
+   "licence": "volné dílo",
+   "odkazy": []
+  },
+  {
+   "cast": "Příručky 72 hodin",
+   "autor": "Ministerstvo vnitra ČR",
+   "licence": "nepřikládají se, stahují se z oficiálního webu",
+   "odkazy": [
+    "https://www.72h.gov.cz/cs/ke-stazeni"
+   ]
+  }
+ ],
+ "programy": "Použité programy: MapLibre GL JS (BSD-3-Clause), Protomaps Basemaps (BSD-3-Clause), Segno (BSD-3-Clause), ikony Lucide (ISC), písma Geist a Noto Sans (OFL 1.1). Texty licencí jsou u jednotlivých souborů. Python stahuje spouštěč z python-build-standalone. Archa není spojená s Wikimedia, iFixitem, Kiwixem, Českým rozhlasem ani se státními úřady."
+}

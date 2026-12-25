@@ -11,17 +11,21 @@ case "$(uname -s)-$(uname -m)" in
   *) konec "Tenhle typ počítače Archa zatím neumí.";;
 esac
 PY=.python/python/bin/python3
-if [ ! -x "$PY" ]; then
-  echo "Připravuji Archu (jen poprvé, asi 30 MB)…"; mkdir -p .python; A=.python/python.tar.gz
+if ! "$PY" -c "import ssl, sqlite3" 2>/dev/null; then
+  echo "Připravuji Archu (jen poprvé, asi 30 MB)…"; rm -rf .python; mkdir -p .python/nove; A=.python/python.tar.gz
   curl -fL --progress-bar -o "$A" "https://github.com/astral-sh/python-build-standalone/releases/download/$D/cpython-$V%2B$D-$T-install_only_stripped.tar.gz" || konec "Nejde stáhnout Python. Zkontrolujte internet a zkuste to znovu."
   M=$( (shasum -a 256 "$A" 2>/dev/null || sha256sum "$A") | cut -d' ' -f1)
   [ "$M" = "$S" ] || { rm -f "$A"; konec "Stažený soubor je poškozený. Spusťte Archu znovu."; }
-  tar -xzf "$A" -C .python && rm -f "$A" || konec "Nejde rozbalit Python."
+  # Teprve celý rozbalený Python se dá na místo. Přerušené rozbalení tak Archu nerozbije.
+  tar -xzf "$A" -C .python/nove && mv .python/nove/python .python/python && rm -rf "$A" .python/nove || konec "Nejde rozbalit Python. Možná je plný disk."
 fi
 VOLBA=""; SDILENI=""; for a in "$@"; do [ "$a" = data ] && VOLBA="--volba"; [ "$a" = telefony ] && SDILENI="--lan"; done
 [ -n "$ARCHA_SADA" ] && VOLBA="$ARCHA_SADA"
 SPI=""; command -v caffeinate >/dev/null && SPI="caffeinate -i"
-$SPI "$PY" -X utf8 -B nastroje/instalace.py $VOLBA || konec "Příprava dat neskončila. Spusťte Archu znovu, stahování naváže."
-[ -n "$ARCHA_JEN_PRIPRAV" ] && exit 0
+trap : INT          # Ctrl+C zastaví jen stahování, Archa se otevře s tím, co má
+$SPI "$PY" -X utf8 -B nastroje/instalace.py $VOLBA; R=$?
+trap - INT
+[ -n "$ARCHA_JEN_PRIPRAV" ] && exit $R
+[ $R = 0 ] || echo "Data nejsou úplná. Archa se otevře s tím, co už má. Stahování naváže, až ji příště spustíte."
 if [ -z "$SDILENI" ] && curl -s -m 2 http://127.0.0.1:8765/api/stav | grep -q '"archa":2'; then "$PY" -m webbrowser http://127.0.0.1:8765/ >/dev/null; exit 0; fi
 $SPI "$PY" -X utf8 -B obsah/portal/portal.py --otevri $SDILENI || konec "Archa skončila."

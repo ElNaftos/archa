@@ -12,7 +12,7 @@ Pro iPhone, Android i počítač. Zdarma, bez přihlášení a bez instalace z o
 
 Stáhne se asi 150 MB, nejlépe přes Wi-Fi. **Potom zapněte režim Letadlo a zkuste ji otevřít.** Jen tak budete vědět, že je připravená.
 
-Vytiskněte si i [Archu na papír](https://elnaftos.github.io/archa/archa-na-papir.pdf) (asi 16 stran). Vybitý telefon nepomůže.
+Vytiskněte si i [Archu na papír](https://elnaftos.github.io/archa/archa-na-papir.pdf) (asi 17 stran). Vybitý telefon nepomůže.
 
 ![Úvodní stránka Archy](docs/domu.jpg)
 
@@ -23,7 +23,7 @@ Vytiskněte si i [Archu na papír](https://elnaftos.github.io/archa/archa-na-pap
 - **Čtení nahlas:** česky a bez internetu, i pomaleji.
 - **Krizové plány:** 32 postupů krok za krokem, například výpadek proudu, voda, těžké krvácení, radiace nebo ukrytí.
 - **Mapa Česka bez signálu:** ulice, nemocnice, lékárny, studny a úkryty. Trasu a místa z Wikipedie umí jen velká Archa.
-- **Knihy a návody:** 17 českých návodů na opravy a 140 vybraných článků z Wikipedie. Velká Archa má Wikipedii celou.
+- **Knihy a návody:** 17 českých návodů na opravy a 139 vybraných článků z Wikipedie. Velká Archa má Wikipedii celou.
 - **Moje rodina:** rodinné kontakty a místo setkání. Zůstávají jen ve vašem prohlížeči, nikam se neposílají.
 
 ## Velká Archa do počítače

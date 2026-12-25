@@ -224,7 +224,12 @@ def postav(k):
             r+=1; d.execute('insert into a values(?,?,?,?,?,?,?)',(r,cil,t,'→',0,'',fold(t))); d.execute('insert into f(rowid,titul,uvod) values(?,?,?)',(r,t,''))
     d.executescript("create index ak on a(klic);create table m(k,v);insert into f(f) values('optimize');")
     d.executemany('insert into m values(?,?)',[('clanku',clanku),('chyb',chyb),('soubor',f.name),('datum',z.meta('Date'))]); d.commit(); d.close()
-    os.replace(tmp,index(k)); print(k,'HOTOVO článků',clanku,'názvů',r,'chyb',chyb,round(time.time()-t0),'s',index(k).stat().st_size>>20,'MB')
+    na_misto(tmp,index(k)); print(k,'HOTOVO článků',clanku,'názvů',r,'chyb',chyb,round(time.time()-t0),'s',index(k).stat().st_size>>20,'MB')
+
+def na_misto(tmp,cil):
+    """Nejdřív opravdu zapsat na disk, potom přejmenovat. Výpadek proudu pak nenechá poloviční soubor."""
+    with open(tmp,'rb+') as f: os.fsync(f.fileno())
+    os.replace(tmp,cil)
 
 # ---------- články na mapě ----------
 _geo=re.compile(rb'<meta name="geo\.position" content="(-?[\d.]+);(-?[\d.]+)"')
@@ -256,13 +261,15 @@ def postav_polohu():
             for p,y,x in davka:
                 if p in info and 4<=x<=26 and 45<=y<=57:
                     t,u,l=info[p]; k+=1; d.execute('insert into b values(?,?,?,?,?,?,?)',(k,p,t,u,l,x,y)); d.execute('insert into r values(?,?,?,?,?)',(k,x,x,y,y))
-    d.commit(); d.close(); os.replace(tmp,cil); print('poloha HOTOVO',k,'článků',round(time.time()-t0),'s',cil.stat().st_size>>20,'MB')
+    d.commit(); d.close(); na_misto(tmp,cil); print('poloha HOTOVO',k,'článků',round(time.time()-t0),'s',cil.stat().st_size>>20,'MB')
 def na_mape(x0,y0,x1,y1,limit=60):
     f=SLOZKA/'wiki-poloha.db'
     if not f.is_file(): return []
     s=_db.__dict__.setdefault('s',{})
     if 'poloha' not in s: s['poloha']=sqlite3.connect(f.as_uri()+'?mode=ro&immutable=1',uri=True)
-    return [dict(zip(('cesta','titul','uryvek','x','y'),r)) for r in s['poloha'].execute('select b.cesta,b.titul,b.uryvek,b.x,b.y from r join b on b.id=r.id where r.x0>=? and r.x1<=? and r.y0>=? and r.y1<=? order by b.delka desc limit ?',(x0,x1,y0,y1,limit))]
+    try: rady=s['poloha'].execute('select b.cesta,b.titul,b.uryvek,b.x,b.y from r join b on b.id=r.id where r.x0>=? and r.x1<=? and r.y0>=? and r.y1<=? order by b.delka desc limit ?',(x0,x1,y0,y1,limit)).fetchall()
+    except sqlite3.Error: return []
+    return [dict(zip(('cesta','titul','uryvek','x','y'),r)) for r in rady]
 
 # ---------- hledání ----------
 _db=threading.local()
@@ -279,6 +286,10 @@ STOP=set('a i o u v ve z ze k ke s se na do od po za pro pri jak co je jsou si t
 NESDILNA=set('nejde nefunguje rozbity rozbita rozbite porucha oprava opravit nefungujici moje muj'.split())
 def kmen(w): return w if len(w)<5 or w[-1].isdigit() else w[:-1] if len(w)<8 else w[:-2]
 def hledej(k,q,limit=8):
+    """Vadný index jedné knihy nesmí vypnout hledání v ostatních."""
+    try: return _hledej(k,q,limit)
+    except sqlite3.Error: return []
+def _hledej(k,q,limit):
     d=spoj(k)
     if d is None: return []
     q=fold(q).strip(); slova=re.findall(r'\w+',q)[:8]; hlavni=[w for w in slova if w not in STOP] or slova
@@ -322,7 +333,8 @@ def hledej(k,q,limit=8):
 def stav():
     out=[]
     for k,v in KNIHY.items():
-        d=spoj(k); m=dict(d.execute('select k,v from m')) if d else {}
+        try: d=spoj(k); m=dict(d.execute('select k,v from m')) if d else {}
+        except sqlite3.Error: m={}
         out.append(dict(id=k,nazev=v['nazev'],popis=v['popis']+({True:' s obrázky',False:' bez obrázků'}['_maxi_' in soubor(k).name] if k=='wiki' and soubor(k) else ''),licence=v['licence'],web=v['web'],je=bool(soubor(k)),clanku=m.get('clanku',0),datum=m.get('datum')))
     return out
 

@@ -6,8 +6,10 @@ import {roztrid,takePise} from '/web/zpravy.js'
 export const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)]
 export const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
 export const ik=n=>`<svg aria-hidden="true"><use href="/web/ikony.svg#${n}"/></svg>`
-export const cti=(k,d)=>{try{return JSON.parse(localStorage.getItem('archa:'+k))??d}catch{return d}}
-export const uloz=(k,v)=>{try{localStorage.setItem('archa:'+k,JSON.stringify(v));return true}catch{rekni('Prohlížeč nepovolil uložení. Změna se po zavření ztratí.');return false}}
+/** Uložená hodnota. Když má jiný tvar, než čekáme (poškozené úložiště), platí výchozí. */
+export const cti=(k,d)=>{try{const v=JSON.parse(localStorage.getItem('archa:'+k))??d;return d==null||Array.isArray(v)===Array.isArray(d)&&typeof v===typeof d?v:d}catch{return d}}
+let receno=false
+export const uloz=(k,v)=>{try{localStorage.setItem('archa:'+k,JSON.stringify(v));return true}catch{if(!receno&&k!=='rozdelano'){receno=true;rekni('Prohlížeč nepovolil uložení. Změna se po zavření ztratí.')}return false}}
 export const api=async(p,o)=>{const r=await fetch(p,o);if(!r.ok)throw Error(p+' '+r.status);return r.json()}
 const cislo=n=>Number(n).toLocaleString('cs-CZ'), datum=s=>new Date(s).toLocaleDateString('cs-CZ',{day:'numeric',month:'numeric',year:'numeric'})
 export const delka=m=>m<950?Math.round(m/10)*10+' m':(m/1000).toLocaleString('cs-CZ',{maximumFractionDigits:m<20000?1:0})+' km'
@@ -54,7 +56,7 @@ const titulek=r=>r.cs&&r.cs!=='→'?r.cs:r.titul
 const zkrat=t=>!t||/[.!?]$/.test(t)?t:t.replace(/\s+\S*$/,'')+'…'
 const vysledek=r=>`<a class="radek" href="${clanek(r.kniha,r.cesta)}">${ik(KNIHA[r.kniha][1])}<span><b>${esc(titulek(r))}</b><small>${esc(zkrat(r.uryvek)||(r.cs?r.titul:''))}</small></span>${ik('chevron-right')}</a>`
 function hledani(kam,{knihy,kde,text='Co potřebujete zjistit?',ph='Napište vlastními slovy, třeba: nejde proud'}={}){
- kam.innerHTML=`<div class="hledani">${ik('search')}<input class="pole" type="search" autocomplete="off" aria-label="${esc(text)}" placeholder="${esc(ph)}"></div><div class="vysledky" aria-live="polite"></div>`
+ kam.innerHTML=`<div class="hledani">${ik('search')}<input class="pole" type="search" autocomplete="off" aria-label="${esc(text)}" placeholder="${esc(ph)}"></div><p class="skryty" role="status"></p><div class="vysledky"></div>`
  const i=$('input',kam),v=$('.vysledky',kam);let t,poradi=0
  const hledej=async()=>{
   const q=i.value.trim(),ja=++poradi;if(q.length<2){v.innerHTML='';return}
@@ -64,7 +66,7 @@ function hledani(kam,{knihy,kde,text='Co potřebujete zjistit?',ph='Napište vla
    const d=await api('/api/hledat?q='+encodeURIComponent(knihy?q:proKnihovnu(q))+(knihy?knihy.map(k=>'&k='+k).join('')+'&n=20':'&n=5'));if(ja!==poradi)return;if(!knihy&&proKnihovnu(q)!==q)d.mista=await api('/api/mista?q='+encodeURIComponent(q)).catch(()=>[])
    if(!knihy&&d.mista.length)h+=`<h3>Na mapě</h3>${seznam(d.mista.map(m=>radek('map-pin',m.n,m.o,`href="#mapa/${m.y.toFixed(5)},${m.x.toFixed(5)},${m.z}"`)))}`
    for(const k of Object.keys(d.knihy))if(d.knihy[k].length)h+=`<h3>${KNIHA[k][0]}</h3>${seznam((k==='knihy'&&!knihy?d.knihy[k].slice(0,2):d.knihy[k]).map(vysledek))}`
-   v.innerHTML=h||'<p class="prazdno">Nic jsme nenašli. Zkuste jedno slovo.</p>'
+   v.innerHTML=h||'<p class="prazdno">Nic jsme nenašli. Zkuste jedno slovo.</p>';const n=$$('.radek',v).length;$('[role=status]',kam).textContent=h&&n?'Nalezeno: '+n:'Nic jsme nenašli.'
   }catch{v.innerHTML=h+'<p class="prazdno">'+(MOBIL?'Hledání míst teď nejde.':'Hledání v knihovně neodpovídá. Zkontrolujte, že je na počítači otevřené okno Archy.')+'</p>'}
  }
  i.oninput=()=>{clearTimeout(t);t=setTimeout(hledej,350)}
@@ -81,7 +83,7 @@ export function naseptavac(kam,vyber,{ph='Obec nebo ulice, obec',hodnota='',popi
   else if(q.length<2)s.innerHTML='';else t=setTimeout(async()=>{data=await api('/api/mista?q='+encodeURIComponent(q)).catch(()=>[]);if(i.value.trim()===q)s.innerHTML=polozky()||'<p class="poz" style="padding:.2rem .9rem">Takové místo v mapě není.</p>'},140)}
  const polozky=()=>data.map((m,j)=>`<button class="radek" type="button" data-j="${j}">${ik('map-pin')}<span><b>${esc(m.n)}</b><small>${esc(m.o)}</small></span></button>`).join('')
  s.onclick=e=>zvol(data[e.target.closest('button')?.dataset.j]);i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();zvol(data[0])}if(e.key==='Escape')s.innerHTML=''}
- i.onblur=()=>setTimeout(()=>s.innerHTML='',250);return i
+ s.onpointerdown=e=>e.preventDefault();kam.addEventListener('focusout',e=>{if(!kam.contains(e.relatedTarget))setTimeout(()=>{if(!kam.contains(document.activeElement))s.innerHTML=''},250)});return i
 }
 
 // ---------- rádio ----------
@@ -156,7 +158,7 @@ function postup(id){
 }
 
 // ---------- znalosti ----------
-const RUBRIKY=[['Voda a hygiena',['Pitná voda','Studna','Čištění vody','Chlorování vody','Latrína','Úplavice','Cholera']],['Jídlo',['Konzervace potravin','Zavařování','Uzení','Kvašení','Brambor','Jedlé houby','Muchomůrka zelená']],['Energie',['Elektrocentrála','Fotovoltaický článek','Olověný akumulátor','Lithium-iontový akumulátor','Střídač','Kamna','Dřevoplyn']],['Ochrana',['Úkryt','Ionizující záření','Jaderný výbuch','Sarin','Yperit','Chlor','Ochranná maska']],['Orientace a spojení',['Azimut','Buzola','Polárka','Univerzální transverzální Mercatorův systém souřadnic','Morseova abeceda','Hláskovací abeceda','Krátké vlny']],['Řemeslo',['Uzel','Pájení','Svařování','Truhlářství','Elektrický obvod','Mýdlo','Dřevěné uhlí']]]
+const RUBRIKY=[['Voda a hygiena',['Pitná voda','Studna','Čištění vody','Chlorování vody','Latrína','Úplavice','Cholera']],['Jídlo',['Konzervace potravin','Zavařování','Uzení','Kvašení','Brambor','Jedlé houby','Muchomůrka zelená']],['Energie',['Elektrocentrála','Fotovoltaický článek','Olověný akumulátor','Lithium-iontový akumulátor','Střídač','Kamna','Dřevoplyn']],['Ochrana',['Improvizovaný úkryt','Ionizující záření','Jaderný výbuch','Sarin','Yperit','Chlor','Ochranná maska']],['Orientace a spojení',['Azimut','Buzola','Polárka','Univerzální transverzální Mercatorův systém souřadnic','Morseova abeceda','Hláskovací abeceda','Krátké vlny']],['Řemeslo',['Uzel','Pájení','Svařování','Truhlářství','Elektrický obvod','Mýdlo','Dřevěné uhlí']]]
 function znalosti(){
  const s=Object.fromEntries(stav.knihy.map(k=>[k.id,k]))
  koren.innerHTML=hlava('Knihy a návody',MOBIL?'Opravy s fotkami a vybrané články z Wikipedie.':'Encyklopedie, lékařské učebnice a návody na opravy uložené v tomto počítači.')+`<div id="h"></div>
@@ -177,7 +179,7 @@ async function ctecka(k,cesta){
  const [c,kotva]=cesta.split('\u0001');koren.className='cela'
  koren.innerHTML=`<div class="ctecka"><div class="pruh"><button class="tl" id="zpet">${ik('arrow-left')}Zpět</button><h1>Otevírám…</h1>${k==='ifixit'?'<button class="tl" id="slov" aria-expanded="false">Slovníček</button>':''}<a class="tl" id="namapu" hidden>${ik('map-pin')}Na mapě</a><button class="ikona" id="tiskni" aria-label="Vytisknout článek">${ik('printer')}</button></div><div id="slovnik" hidden style="padding:1rem var(--px);max-height:40dvh;overflow:auto"><dl style="columns:15rem">${SLOVNICEK.map(([a,b])=>`<div style="break-inside:avoid;padding:.15rem 0"><dt style="display:inline"><b>${a}</b></dt> <dd style="display:inline">${b}</dd></div>`).join('')}</dl></div><iframe title="Článek" sandbox="allow-same-origin allow-modals"></iframe></div>`
  const f=$('iframe'),h=$('.pruh h1'),zdroj=`/kniha/${k}/${c.split('/').map(encodeURIComponent).join('/')}`,baze=new URL(zdroj,location.href)
- $('#zpet').onclick=()=>history.length>1?history.back():location.hash='znalosti';$('#tiskni').onclick=()=>f.contentWindow.print()
+ $('#zpet').onclick=()=>zpet('#znalosti');$('#tiskni').onclick=()=>f.contentWindow.print()
  if($('#slov'))$('#slov').onclick=e=>{const s=$('#slovnik');s.hidden=!s.hidden;e.currentTarget.setAttribute('aria-expanded',!s.hidden)}
  const neni=()=>{h.textContent='Článek tu není';f.replaceWith(Object.assign(document.createElement('p'),{className:'prazdno',style:'padding:2rem var(--px)',textContent:'Tenhle odkaz vede mimo uložený archiv nebo článek ještě není stažený.'}))}
  f.onload=()=>{
@@ -264,6 +266,12 @@ function list(id){
 }
 const nenalezeno=()=>{koren.innerHTML=hlava('Tahle stránka tu není','Zkuste hledání na úvodní stránce.')+'<a class="tl hlavni" href="#domu">Na úvod</a>'}
 
+const verze=()=>stav?.verze?`Archa ${esc(stav.verze.cislo)} z ${esc(stav.verze.datum)}${stav.verze.otisk?' ('+esc(stav.verze.otisk)+')':''}. `:''
+async function licence(){
+ const L=await api('/data/licence.json')
+ koren.innerHTML=hlava('Zdroje a licence','Odkud Archa čerpá a za jakých podmínek se smí šířit dál. Odkazy potřebují internet.')+`<p>${verze()}</p>${seznam(L.casti.map(c=>`<div style="padding:.8rem .35rem"><b>${esc(c.cast)}</b><p>${esc(c.autor)}. Licence: ${esc(c.licence)}.</p>${c.odkazy.map(o=>`<a class="mono" style="font-size:.85rem;overflow-wrap:anywhere;margin-right:1rem" href="${esc(o)}" target="_blank" rel="noopener">${esc(o.replace(/^https?:\/\//,''))}</a>`).join(' ')}</div>`))}<p class="uvod">${esc(L.programy)}</p>`
+}
+
 // ---------- domů ----------
 async function domu(){
  const d=domov(),mam=!!cti('domov',null),vyber=k=>plany.filter(p=>p.skupina===k).slice(0,4)
@@ -274,9 +282,9 @@ async function domu(){
  <div class="trojice">
  <section class="panel radio"><header><h2>Rádio</h2><a href="#radio">Všechny stanice</a></header><div id="r"><p class="kde">Hledám nejbližší vysílač…</p></div></section>
  <section class="panel"><header><h2>Krizové plány</h2><a href="#plany">Všechny plány</a></header><div class="dvoje">${['blackout','valka'].map(k=>`<div><h3>${SKUPINY[k]}</h3>${seznam(vyber(k).map(p=>radek(IKONY[k],p.nazev,'',`href="#plan/${p.id}"`)))}</div>`).join('')}</div><div class="rada" style="margin-top:1rem">${['preziti','zdravi','spojeni'].map(k=>`<a class="tl" href="#plany/${k}">${ik(IKONY[k])}${SKUPINY[k]}</a>`).join('')}</div></section>
- <section class="panel mapka"><div class="vyrez"><div id="mini" style="position:absolute;inset:0"></div><a href="#mapa/${d.y},${d.x},14" aria-label="Otevřít offline mapu"></a></div><div class="vedle"><header style="display:flex;justify-content:space-between;align-items:baseline;gap:1rem"><h2>Mapa bez internetu</h2><a href="#mapa">Otevřít mapu</a></header><p style="color:var(--ink2)">${mam?'Nejblíž od místa '+esc(d.n):'Zatím počítáme od centra Prahy. Zadejte svou obec a uvidíte, co je nejblíž vám.'}</p>${mam?'':'<div id="obec"></div>'}<div id="bliz"></div><div class="rada">${MOBIL?'':`<a class="tl hlavni" href="#mapa/trasa">${ik('route')}Naplánovat trasu</a>`}<a class="tl" href="#mapa/nejblizsi">${ik('crosshair')}Nejbližší pomoc</a></div></div></section>
+ <section class="panel mapka"><div class="vyrez"><div id="mini" style="position:absolute;inset:0"></div><a href="#mapa/${d.y},${d.x},14" aria-label="Otevřít offline mapu"></a></div><div class="vedle"><header style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.2rem 1rem"><h2>Mapa bez internetu</h2><a href="#mapa">Otevřít mapu</a></header><p style="color:var(--ink2)">${mam?'Nejblíž od místa '+esc(d.n):'Zatím počítáme od centra Prahy. Zadejte svou obec a uvidíte, co je nejblíž vám.'}</p>${mam?'':'<div id="obec"></div>'}<div id="bliz"></div><div class="rada">${MOBIL?'':`<a class="tl hlavni" href="#mapa/trasa">${ik('route')}Naplánovat trasu</a>`}<a class="tl" href="#mapa/nejblizsi">${ik('crosshair')}Nejbližší pomoc</a></div></div></section>
  </div>
- <section class="oddil"><h2>${MOBIL?'Opravy a články':'Knihy a návody v počítači'}</h2><div class="znalosti">${[['#opravy','wrench','Opravy',MOBIL?'Telefony a spotřebiče, česky krok za krokem.':'Telefony, počítače, spotřebiče, auto. Fotonávody iFixit.'],['#kniha/wiki','book-open','Wikipedie',MOBIL?'Vybrané články pro těžké časy.':stav?.knihy.find(k=>k.id==='wiki')?.clanku?'Celá česká encyklopedie bez internetu.':'Ještě není stažená. Přidáte ji přes „Stahnout dalsi data“ ve složce Archy.'],['#kniha/zdravi','heart-pulse','Zdraví','Učebnice lékařských fakult, když není po ruce lékař.']].filter(x=>!MOBIL||x[0]!=='#kniha/zdravi').map(([h,i,n,p])=>`<a href="${h}">${ik(i)}<h3>${n}</h3><p>${p}</p></a>`).join('')}</div></section></div>`
+ <section class="oddil"><h2>${MOBIL?'Opravy a články':'Knihy a návody v počítači'}</h2><div class="znalosti">${[['#opravy','wrench','Opravy',MOBIL?'Telefony a spotřebiče, česky krok za krokem.':'Telefony, počítače, spotřebiče, auto. Fotonávody iFixit.'],['#kniha/wiki','book-open','Wikipedie',MOBIL?'Vybrané články pro těžké časy.':stav?.knihy.find(k=>k.id==='wiki')?.clanku?'Celá česká encyklopedie bez internetu.':'Ještě není stažená. Přidáte ji přes „Stahnout dalsi data“ ve složce Archy.'],['#kniha/zdravi','heart-pulse','Zdraví','Učebnice lékařských fakult, když není po ruce lékař.']].filter(x=>!MOBIL||x[0]!=='#kniha/zdravi').map(([h,i,n,p])=>`<a href="${h}">${ik(i)}<h3>${n}</h3><p>${p}</p></a>`).join('')}</div></section><p class="paticka">${verze()}<a href="#licence">Zdroje a licence</a></p></div>`
  if(MOBIL)ulozeni().then(U=>{U.karta($('#karta'));U.tise().then(()=>$('#karta')&&U.karta($('#karta')))}).catch(()=>{})
  hledani($('#h'));if(!mam)nastavDomov($('#obec'),domu)
  let zive=true,m;uklid=()=>{zive=false;m?.remove()}
@@ -288,32 +296,41 @@ async function domu(){
 }
 
 // ---------- směrování ----------
-const nadpisy={domu:'Archa',radio:'Rádio',plany:'Krizové plány',mapa:'Mapa',znalosti:'Knihy a návody',opravy:'Opravy',moje:'Moje rodina',cisla:'Tísňová čísla',ulozit:'Uložit Archu'}
+const nadpisy={domu:'Archa',radio:'Rádio',plany:'Krizové plány',mapa:'Mapa',znalosti:'Knihy a návody',opravy:'Opravy',licence:'Zdroje a licence',moje:'Moje rodina',cisla:'Tísňová čísla',ulozit:'Uložit Archu'}
 const rodic={pomoc:'domu',list:'plany',plan:'plany',postup:'plany',kniha:'znalosti',clanek:'znalosti',opravy:'znalosti',oprava:'znalosti',dokument:'znalosti'}
 // Stránky se kreslí jedna po druhé. Při rychlém klikání se přeskočí na poslední zvolenou.
-let radaKresleni=Promise.resolve(),posledni=0
-function kresli(){const ja=++posledni;return radaKresleni=radaKresleni.then(()=>ja===posledni?kresliTed():null)}
+let radaKresleni=Promise.resolve(),posledni=0,odejdi=()=>{};const ODCHOD=Symbol()
+/** Čeká na něco, co se může zaseknout. Když člověk mezitím klepne jinam, čekání skončí. */
+const nebo=p=>Promise.race([p,new Promise((_,ne)=>{odejdi=()=>ne(ODCHOD)})])
+function kresli(){const ja=++posledni;odejdi();return radaKresleni=radaKresleni.then(()=>ja===posledni?kresliTed():null)}
 async function kresliTed(){
  uklid();uklid=()=>{};koren.className='';koren.removeAttribute('data-str')
  const h=location.hash.slice(1)||'domu',i=h.indexOf('/'),s=i<0?h:h.slice(0,i),z=i<0?'':h.slice(i+1)
  document.body.dataset.kde=s;$$('#nav a').forEach(a=>a.hash.slice(1)===(rodic[s]||s)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))
  document.title=(nadpisy[s]||'Archa')+(s==='domu'?'':' | Archa')
  try{
-  if(s==='domu')await domu();else if(s==='radio')await radio();else if(s==='plany')planyStranka(SKUPINY[z]?z:'');else if(s==='plan')planDetail(z);else if(s==='postup')postup(z);else if(s==='list')list(z)
+  // Na náhled mapy se nečeká: návody se musí otevřít i na pomalém nebo visícím spojení.
+  if(s==='domu')domu().catch(e=>{console.error(e);const b=$('#mini');if(b)b.innerHTML='<p style="padding:1.2rem">Náhled mapy teď není k dispozici.</p>'});else if(s==='radio')await radio();else if(s==='plany')planyStranka(SKUPINY[z]?z:'');else if(s==='plan')planDetail(z);else if(s==='postup')postup(z);else if(s==='list')list(z)
   else if(s==='pomoc'){if(!await pomoc(koren,z))nenalezeno()}
-  else if(s==='mapa'){koren.className='cela';const M=await import('/web/mapa.js');uklid=M.mapa(koren,z)||(()=>{})}
+  else if(s==='mapa'){koren.className='cela';koren.innerHTML='<p class="nacitam" style="padding:2rem">Otevírám mapu…</p>';const M=await nebo(import('/web/mapa.js'));uklid=M.mapa(koren,z)||(()=>{})}
   else if(s==='znalosti')znalosti();else if(s==='kniha')knihaStranka(z);else if(s==='clanek'){const j=z.indexOf('/');await ctecka(z.slice(0,j),decodeURIComponent(z.slice(j+1)))}
-  else if(s==='opravy')opravyStranka();else if(s==='oprava')oprava(z);else if(s==='moje')moje();else if(s==='cisla')cisla();else if(s==='ulozit'&&MOBIL)await(await ulozeni()).stranka(koren);else if(s==='dokument')await dokument(decodeURIComponent(z));else nenalezeno()
- }catch(e){console.error(e);koren.className='';koren.innerHTML=hlava('Tohle se nepodařilo načíst',MOBIL?'Tahle část ještě není uložená. Až půjde internet, otevřete Archu a stáhněte ji celou.':'Zkontrolujte, že je na počítači otevřené okno „Archa běží“. Pokud ne, spusťte Archu znovu.')+'<div class="rada"><button class="tl hlavni" id="znovu">Zkusit znovu</button><a class="tl" href="#domu">Začátek</a><a class="tl" href="#cisla">Tísňová čísla</a></div>';$('#znovu').onclick=()=>location.reload()}
+  else if(s==='opravy')opravyStranka();else if(s==='oprava')oprava(z);else if(s==='moje')moje();else if(s==='cisla')cisla();else if(s==='ulozit'&&MOBIL)await(await nebo(ulozeni())).stranka(koren);else if(s==='licence')await licence();else if(s==='dokument')await dokument(decodeURIComponent(z));else nenalezeno()
+ }catch(e){if(e===ODCHOD)return;console.error(e);koren.className='';koren.innerHTML=hlava('Tohle se nepodařilo načíst',MOBIL?'Tahle část ještě není uložená. Až půjde internet, otevřete Archu a stáhněte ji celou.':'Zkontrolujte, že je na počítači otevřené okno „Archa běží“. Pokud ne, spusťte Archu znovu.')+'<div class="rada"><button class="tl hlavni" id="znovu">Zkusit znovu</button><a class="tl" href="#domu">Začátek</a><a class="tl" href="#cisla">Tísňová čísla</a></div>';$('#znovu').onclick=()=>location.reload()}
  const n=$('h1',koren);if(n&&!nadpisy[s]&&s!=='clanek')document.title=n.textContent+' | Archa'
- if(n&&kresli.podruhe&&!koren.classList.contains('cela')){n.tabIndex=-1;n.focus({preventScroll:true})}kresli.podruhe=true;kresli.kolik=(kresli.kolik||0)+1
+ if(n&&kresli.podruhe){n.tabIndex=-1;n.focus({preventScroll:true})}kresli.podruhe=true
 }
 const mista=new Map;let minule=location.hash
 addEventListener('scroll',()=>mista.set(minule,scrollY),{passive:true})
-let zpetne=false;addEventListener('popstate',()=>zpetne=true)
-addEventListener('hashchange',async()=>{const kam=mista.get(location.hash)||0;minule=location.hash;scrollTo(0,0);await kresli();if(zpetne&&kam)scrollTo(0,kam);zpetne=false})
+// Každá stránka v historii má číslo. Nové číslo nemá = člověk klepnul na odkaz a začíná nahoře, jinak se vrací.
+let hloubka=history.state?.a;if(hloubka==null)history.replaceState({a:hloubka=0},'')
+addEventListener('hashchange',async()=>{
+ const zpet=history.state?.a!=null;if(zpet)hloubka=history.state.a;else history.replaceState({a:++hloubka},'')
+ const kam=zpet&&mista.get(location.hash)||0;minule=location.hash;scrollTo(0,0);await kresli();if(kam&&location.hash===minule)scrollTo(0,kam)
+})
+/** Zpět o jednu stránku. Kdo přišel přímo odkazem, skončí na stránce `kam`, nikdy mimo Archu. */
+export function zpet(kam='#domu'){if(hloubka>0)return history.back();mista.delete(kam);history.replaceState({a:0},'',kam);dispatchEvent(new HashChangeEvent('hashchange'))}
 $('#nav').innerHTML=NAV.map(([k,n,i])=>`<a href="#${k}">${ik(i)}${n}</a>`).join('')
-$('#zpet-vse').onclick=()=>{if(history.length>1&&kresli.kolik>1)history.back();else location.hash='domu'}
+$('#zpet-vse').onclick=()=>zpet()
 $('#preskoc').onclick=e=>{e.preventDefault();koren.focus()}
 $('#hledej').onclick=()=>{const f=()=>$('.hledani input')?.focus();if(location.hash&&location.hash!=='#domu'){addEventListener('hashchange',()=>setTimeout(f,60),{once:true});location.hash='domu'}else f()}
 const R=document.documentElement
@@ -326,6 +343,6 @@ const nic=()=>[]
 ;[fraze,,stav,plany,navody,opravy,zarizeni]=await Promise.all([api('/data/fraze.json').catch(nic),nacti(),api('/api/stav').catch(()=>null),api('/data/plany.json').catch(nic),api('/api/navody').catch(nic),api('/data/opravy.json').catch(nic),api('/data/zarizeni.json').catch(nic)])
 if(!stav)koren.innerHTML=MOBIL?hlava('Archu se nepodařilo načíst','Zapněte internet a otevřete ji znovu. V nouzi volejte 112 nebo 155.'):hlava('Archa neběží','Na počítači otevřete soubor „Spustit ARCHU“ a stránku načtěte znovu.')
 else{
- if(MOBIL&&!location.hash&&navigator.onLine&&!cti('uvitani',false)&&(navigator.standalone||matchMedia('(display-mode: standalone)').matches)){uloz('uvitani',true);history.replaceState(null,'','#ulozit')}
+ if(MOBIL&&!location.hash&&navigator.onLine&&!cti('uvitani',false)&&(navigator.standalone||matchMedia('(display-mode: standalone)').matches)){uloz('uvitani',true);history.replaceState({a:0},'','#ulozit');minule='#ulozit'}
  kresli()
 }

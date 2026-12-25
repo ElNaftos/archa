@@ -21,7 +21,7 @@ function styl(){
  const pre=L('evropa',l=>true).map(l=>({...l,id:l.id==='background'?l.id:'e-'+l.id,...(l.type==='symbol'?{maxzoom:Math.min(l.maxzoom||24,11)}:{})})).filter(l=>!(l.minzoom>=11&&l.type==='symbol'))
  const det=L('cesko',l=>l.type!=='background'&&!(l.maxzoom<=11)).map(l=>({...l,id:'c-'+l.id,minzoom:Math.max(l.minzoom||0,11)}))
  const v=[...pre.filter(l=>l.type!=='symbol'),...det.filter(l=>l.type!=='symbol'),...pre.filter(l=>l.type==='symbol'),...det.filter(l=>l.type==='symbol')]
- const zdroj=(n,a,b,bounds)=>({type:'vector',tiles:[u+'/dlazdice/'+n+'/{z}/{x}/{y}'],minzoom:a,maxzoom:b,bounds,attribution:'© OpenStreetMap, Protomaps'})
+ const zdroj=(n,a,b,bounds)=>({type:'vector',tiles:[u+'/dlazdice/'+n+'/{z}/{x}/{y}'],minzoom:a,maxzoom:b,bounds,attribution:'<a href="#licence">© přispěvatelé OpenStreetMap (ODbL), Protomaps</a>'})
  return{version:8,glyphs:u+'/web/vendor/fonts/{fontstack}/{range}.pbf',sprite:u+'/web/vendor/sprites/'+(tma?'dark':'light'),sources:{evropa:zdroj('evropa',0,10,[5.5,45.5,25,55.5]),cesko:zdroj('cesko',11,MOBIL?14:15,[12.05,48.5,18.9,51.1])},layers:v}
 }
 const CS={'NavigationControl.ZoomIn':'Přiblížit','NavigationControl.ZoomOut':'Oddálit','NavigationControl.ResetBearing':'Natočit na sever','Popup.Close':'Zavřít','ScaleControl.Meters':'m','ScaleControl.Kilometers':'km','Map.Title':'Mapa','AttributionControl.ToggleAttribution':'Zdroje mapy','GeolocateControl.FindMyLocation':'Kde jsem','GeolocateControl.LocationNotAvailable':'Poloha není dostupná'}
@@ -40,8 +40,8 @@ export function mapa(koren,par){
  const cis=par.split(',').map(Number),bodP=cis.length>=3&&cis.slice(0,3).every(isFinite)?cis:null,d=domov(),pohled=cti('pohled',null)
  let zal=par==='trasa'&&!MOBIL?'trasa':par==='nejblizsi'||!bodP?'nejblizsi':'nejblizsi'
  const od={misto:{n:d.n,x:d.x,y:d.y},kam:null},vrstvy=new Set(cti('vrstvy2',[8]).map(Number)),body=cti('pins',[])
- koren.innerHTML=`<div class="mapa"><aside class="bok" aria-label="Ovládání mapy"><h1 class="jenTisk">Mapa a trasa</h1><div id="najdi" class="bezTisku"></div>
- <div class="zalozky" role="tablist">${[['nejblizsi','Nejbližší'],['trasa','Trasa'],['vrstvy','Vrstvy'],['body','Body']].filter(x=>!MOBIL||x[0]!=='trasa').map(([k,n])=>`<button role="tab" data-z="${k}">${n}</button>`).join('')}</div><div id="obsahBoku"></div></aside>
+ koren.innerHTML=`<div class="mapa"><aside class="bok" aria-label="Ovládání mapy"><h1 class="skryty">Mapa</h1><div id="najdi" class="bezTisku"></div>
+ <div class="zalozky" role="group" aria-label="Co ukázat">${[['nejblizsi','Nejbližší'],['trasa','Trasa'],['vrstvy','Vrstvy'],['body','Body']].filter(x=>!MOBIL||x[0]!=='trasa').map(([k,n])=>`<button type="button" data-z="${k}">${n}</button>`).join('')}</div><div id="obsahBoku"></div></aside>
  <div class="plocha"><div id="mapa"></div><div class="naMape"><button class="tl" id="kde">${ik('locate-fixed')}Kde jsem</button><button class="tl" data-tisk aria-label="Vytisknout mapu">${ik('printer')}</button></div></div></div>`
  let m;try{m=nova('mapa',{center:bodP?[bodP[1],bodP[0]]:pohled?.slice(0,2)||[d.x,d.y],zoom:bodP?.[2]||pohled?.[2]||13,canvasContextAttributes:{preserveDrawingBuffer:true}})}
  catch{$('#mapa').innerHTML='<p style="padding:2rem;max-width:34rem">Tento prohlížeč neumí vykreslit mapu (chybí WebGL). Trasy a nejbližší místa vlevo fungují i bez ní. Zkuste novější Chrome, Safari nebo Firefox.</p>';m=null}
@@ -150,7 +150,7 @@ export function mapa(koren,par){
    bok.innerHTML=body.length?seznam(body.map(([n,x,y],i)=>`<div class="radek"><button class="radek" data-b="${i}" style="padding:0;min-height:44px">${ik('map-pin')}<span><b>${esc(n)}</b><small class="mono">${(y/1e5).toFixed(5)}, ${(x/1e5).toFixed(5)}</small></span></button><button class="ikona" data-s="${i}" aria-label="Smazat ${esc(n)}">${ik('trash-2')}</button></div>`)):'<p class="poz">Klepněte do mapy a zvolte „Uložit bod“. Hodí se místo setkání, studna nebo chata příbuzných.</p>'
    bok.onclick=e=>{const b=e.target.closest('[data-b]')?.dataset.b,s=e.target.closest('[data-s]')?.dataset.s;if(b&&zal==='body')m?.jumpTo({center:[body[b][1]/1e5,body[b][2]/1e5],zoom:15.5});if(s&&confirm('Smazat bod?')){body.splice(+s,1);uloz('pins',body);prepni('body')}}
   }}
- let zb=[];function prepni(z){zal=z;bok.onclick=bok.onchange=null;$$('.zalozky button').forEach(b=>b.setAttribute('aria-selected',b.dataset.z===z));Z[z]();zb.forEach(x=>x.remove());zb=[];if(m)zb=body.map(([n,x,y])=>{const e=znacka('#171a18');e.title=n;return new ML.Marker({element:e}).setLngLat([x/1e5,y/1e5]).addTo(m)})}
+ let zb=[];function prepni(z){zal=z;bok.onclick=bok.onchange=null;$$('.zalozky button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.z===z));Z[z]();zb.forEach(x=>x.remove());zb=[];if(m)zb=body.map(([n,x,y])=>{const e=znacka('#171a18');e.title=n;return new ML.Marker({element:e}).setLngLat([x/1e5,y/1e5]).addTo(m)})}
  $('.zalozky').onclick=e=>{const z=e.target.closest('[data-z]')?.dataset.z;if(z)prepni(z)}
  naseptavac($('#najdi'),p=>{stred=[p.x,p.y];stredN=p.n;if(m){m.jumpTo({center:stred,zoom:p.z||15});otevri({lng:p.x,lat:p.y},{n:p.n})}if(zal==='nejblizsi')Z.nejblizsi()},{ph:'Obec, ulice nebo 50.087, 14.421',popis:'Hledat v mapě'})
  let ja;$('#kde').onclick=()=>{

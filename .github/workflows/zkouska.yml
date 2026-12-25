@@ -6,6 +6,9 @@ on:
     paths-ignore: ['**.md', 'docs/**']
 permissions:
   contents: read
+concurrency:
+  group: zkouska-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   zkouska:
     strategy:
@@ -17,15 +20,24 @@ jobs:
     env:
       ARCHA_SADA: zaklad
       ARCHA_JEN_PRIPRAV: '1'
+      ARCHA_PLNE: '1'                 # s touhle proměnnou se testy mapy ani prohlížeče nesmí přeskočit
+      PYTHONUTF8: '1'
     steps:
       - uses: actions/checkout@v4
+      # Stejná cesta jako u člověka: dvojklik na spouštěcí soubor. Selže, když se nestáhnou základní data.
       - if: runner.os == 'Windows'
         shell: cmd
         run: call "Spustit Archu - Windows.bat"
-      - if: runner.os == 'Windows'
-        shell: cmd
-        run: .python\python\python.exe -X utf8 -B obsah\portal\test_portal.py
       - if: runner.os != 'Windows'
         run: ./spustit.sh
-      - if: runner.os != 'Windows'
-        run: .python/python/bin/python3 -B obsah/portal/test_portal.py
+      - name: Všechny testy najednou
+        shell: bash
+        run: |
+          P="$PWD/.python/python/bin/python3"; [ -f "$P" ] || P="$PWD/.python/python/python.exe"
+          cd obsah/portal; pocet=0
+          for t in test_portal.py test_odolnost.py test_pomoc.py ../test_archa.py; do ( cd "$(dirname "$t")"; "$P" -B "$(basename "$t")" ) > "/tmp/$(basename "$t").txt" 2>&1 & eval "p$pocet=$!; n$pocet=$t"; pocet=$((pocet+1)); done
+          node test_hledani.mjs > /tmp/hledani.txt 2>&1 || { cat /tmp/hledani.txt; vada=1; }
+          for f in web/*.js ../mobil/web/ulozeni.js ../mobil/web/start.js; do node --input-type=module --check < "$f" || { echo "vadný skript $f"; vada=1; }; done
+          for i in 0 1 2 3; do eval "p=\$p$i; n=\$n$i"; if wait "$p"; then echo "OK $n"; else echo "VADA $n"; vada=1; fi; tail -40 "/tmp/$(basename "$n").txt"; done
+          "$P" -B test_prohlizec.py || vada=1
+          exit ${vada:-0}

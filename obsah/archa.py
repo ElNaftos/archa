@@ -6,7 +6,7 @@
 #   python3 obsah/archa.py aktualizace  # rucni stazeni zprav z RSS/Atom
 #   python3 obsah/archa.py aktualizace --vzorek obsah/vzorky/zpravy.xml  # import mimo ostry balicek
 import sys, os, json, re, html, zlib, struct, hashlib, tempfile, datetime
-import urllib.request, urllib.error, xml.etree.ElementTree as ET
+import urllib.request, urllib.error, urllib.parse, xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
 from email.utils import parsedate_to_datetime
 
@@ -102,6 +102,8 @@ def overit(index, base):
                 chyby.append(f"{p}: zprava musi mit cas vydani")
             if not it.get("url"):
                 chyby.append(f"{p}: zprava musi mit odkaz na original")
+            elif not _webovy(it.get("url")):
+                chyby.append(f"{p}: odkaz neni webova adresa")
             if vyd is not None and vyd == ul and not it.get("demo"):
                 chyby.append(f"{p}: cas ulozeni vydavan za cas vydani")
         # soubor a bezpecnost cesty
@@ -362,14 +364,14 @@ def _cas_rss(s):
             if d.tzinfo is None:
                 d = d.replace(tzinfo=datetime.timezone.utc)
             return d.astimezone(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-        except ValueError:
+        except (ValueError, OverflowError):
             continue
     try:                                    # napr. "Thu, 24 Dec 2026 14:39:34 GMT"
         d = parsedate_to_datetime(s)
         if d.tzinfo is None:
             d = d.replace(tzinfo=datetime.timezone.utc)
         return d.astimezone(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    except (ValueError, TypeError, IndexError):
+    except (ValueError, TypeError, IndexError, OverflowError):
         return None
 
 
@@ -394,6 +396,15 @@ def _parse_cap(xml_bytes, zdroj, web):
             for n, ((jev, od, do), s) in enumerate(skup.items())]
 
 
+def _webovy(u):
+    """Jen plny odkaz http(s) s domenou. Portal by kvuli jedinemu jinemu odmitl cely seznam."""
+    try:
+        c = urllib.parse.urlsplit(str(u or ""))
+        return c.scheme in ("http", "https") and bool(c.hostname)
+    except ValueError:
+        return False
+
+
 def _parse_feed(xml_bytes, zdroj):
     koren = ET.fromstring(xml_bytes)
     tag = koren.tag.split("}")[-1]
@@ -412,7 +423,7 @@ def _parse_feed(xml_bytes, zdroj):
         popis = _text(e, "description", "{http://www.w3.org/2005/Atom}summary")
         datum = _cas_rss(_text(e, "pubDate", "{http://www.w3.org/2005/Atom}updated",
                                "{http://www.w3.org/2005/Atom}published"))
-        if nazev and link and datum:
+        if nazev and _webovy(link) and datum:
             polozky.append({"nazev": nazev, "url": link, "popis": popis, "vydano": datum,
                             "zdroj": zdroj})
     return polozky

@@ -24,15 +24,33 @@ const ulozene=async()=>new Set((await(await caches.open('archa-data')).keys()).m
 const chybi=async co=>{const [S,U]=await Promise.all([seznamBalicku(co),ulozene()]);return S.filter(x=>!U.has(x[0]))}
 const mb=S=>Math.max(1,Math.round(S.reduce((a,x)=>a+x[1],0)/1e6))
 async function zbytek(){
- const M=await balicky(),c=await caches.open('archa-slupka-'+M.verze),ch=[];for(const u of M.zbytek)if(!await c.match(encodeURI('__ZAKLAD__'+u)))ch.push(u);return ch
+ const M=await balicky(),S=new Set((await(await caches.open('archa-slupka-'+M.verze)).keys()).map(r=>new URL(r.url).pathname));return[...M.jadro,...M.zbytek].filter(u=>!S.has('__ZAKLAD__'+u))
 }
 /** Texty, čísla, rádio a seznam míst se uloží samy hned po otevření, bez ptaní. */
-let zb;export const tise=()=>zb??=(async()=>{for(const u of await zbytek()){const r=await fetch(encodeURI('__ZAKLAD__'+u));if(!r.ok)throw Error(u)}return true})().catch(()=>{zb=null;return false})
+let zb;const texty=()=>zb??=(async()=>{for(const u of await zbytek()){const r=await fetch('__ZAKLAD__'+u);if(!r.ok)throw Error('sit');await r.arrayBuffer()}if((await zbytek()).length)throw Error('misto')})().catch(e=>{zb=null;throw e})
+export const tise=async()=>{
+ try{await texty()}catch{return false}
+ const s=await stav().catch(()=>null);if(!s)return false
+ // Uložená Archa: požádat prohlížeč, ať ji nemaže. Firefox by se na to ptal okénkem, tam jen po klepnutí.
+ if(s.vse&&!FIREFOX&&!await navigator.storage?.persisted?.().catch(()=>true))navigator.storage?.persist?.().catch(()=>{})
+ // Po aktualizaci se malý kousek dotáhne sám, velký nabídne tlačítko.
+ if(s.stara&&!s.vse&&s.zbyva<=8&&navigator.onLine&&!navigator.connection?.saveData)await stahni(ZAKLAD,()=>{}).catch(()=>{})
+ return true
+}
 export async function stav(){
  const [z,ch]=await Promise.all([zbytek(),chybi(ZAKLAD)]),U=await ulozene(),M=await balicky(),mapa=!!doma()&&okoli(M,doma()).every(k=>U.has(`__ZAKLAD__/mapa/${k}.${M.mapa[k][0]}.bin`))
- return{texty:!z.length,vse:!z.length&&!ch.length,zbyva:mb(ch),mapa,cokoli:U.size>0}
+ return{texty:!z.length,vse:!z.length&&!ch.length,zbyva:mb(ch),mapa,stara:U.has('__ZAKLAD__/stare.json')}
 }
 const otisk=async b=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',b))].map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,10)
+/** Stáhne balíček. Když 30 s nepřijde ani bajt, spojení ukončí a zkusí se to znovu. */
+async function bajty(u){
+ const a=new AbortController;let t;const hlidej=()=>{clearTimeout(t);t=setTimeout(()=>a.abort(),30000)};hlidej()
+ try{
+  const r=await fetch(u,{cache:'no-store',signal:a.signal});if(r.status===404)throw Error('verze');if(!r.ok)throw Error('sit')
+  const c=r.body.getReader(),k=[];for(;;){const {done,value}=await c.read();if(done)break;k.push(value);hlidej()}
+  return await new Blob(k).arrayBuffer()
+ }finally{clearTimeout(t)}
+}
 let bezi=null
 async function stahni(co,hlas){
  if(bezi)return bezi
@@ -40,16 +58,16 @@ async function stahni(co,hlas){
   let zamek=null;const drz=async()=>{try{if(document.visibilityState==='visible')zamek=await navigator.wakeLock?.request('screen')}catch{}};drz();document.addEventListener('visibilitychange',drz)
   navigator.storage?.persist?.().catch(()=>{})
   try{
-   hlas(0,'Ukládám návody…');if(!await tise())throw Error('sit')
+   hlas(0,'Ukládám návody…');await texty()
    const S=await chybi(co),c=await caches.open('archa-data'),celkem=S.reduce((a,x)=>a+x[1],0)||1,m=await navigator.storage?.estimate?.().catch(()=>null)
    if(m?.quota&&m.quota-m.usage<celkem*1.1)throw Error('misto')
    let hot=0,i=0,chyba=null
    const pracuj=async()=>{while(i<S.length&&!chyba){const [u,n,h]=S[i++]
     for(let p=0;;p++)try{
-     const r=await fetch(u,{cache:'no-store'});if(!r.ok)throw Error('sit');const b=await r.arrayBuffer()
+     const b=await bajty(u)
      if(b.byteLength!==n||await otisk(b)!==h)throw Error('sit')
      await c.put(u,new Response(b,{headers:{'Content-Type':'application/octet-stream'}}));hot+=n;hlas(hot/celkem,`Uloženo ${Math.round(hot/1e6)} z ${Math.round(celkem/1e6)} MB`);break
-    }catch(e){if(e.name==='QuotaExceededError'){chyba=Error('misto');break}if(p>=4||chyba){chyba??=Error('sit');break}hlas(hot/celkem,'Spojení vypadlo, zkouším to znovu…');await new Promise(o=>setTimeout(o,800*2**p))}}}
+    }catch(e){if(e.name==='QuotaExceededError'){chyba=Error('misto');break}if(e.message==='verze'){chyba=e;break}if(p>=4||chyba){chyba??=Error('sit');break}hlas(hot/celkem,'Spojení vypadlo, zkouším to znovu…');await new Promise(o=>setTimeout(o,800*2**p))}}}
    await Promise.all([1,2,3,4].map(pracuj));if(chyba)throw chyba
    // Staré balíčky z minulé verze se smažou, až když je nová celá.
    const M=await balicky(),dobre=new Set([...Object.entries(M.mapa).map(([k,v])=>`__ZAKLAD__/mapa/${k}.${v[0]}.bin`),...Object.entries(M.balik).map(([k,v])=>`__ZAKLAD__/balik/${k}.${v[0]}.bin`)])
@@ -59,11 +77,13 @@ async function stahni(co,hlas){
  })()
 }
 /** Proužek na úvodní stránce: jednou větou, jestli je Archa opravdu uložená. */
-const NEJDE='neulozi' in document.documentElement.dataset
+const NEJDE=document.documentElement.dataset.neulozi
 export async function karta(el){
+ if(NEJDE==='ted'){el.innerHTML=`<a class="ulozeno" href="#ulozit">${ik('info')}<span><b>Archa se teď neuložila.</b> Zatím funguje jen s internetem. Zkusit znovu</span></a>`;return}
  if(NEJDE){el.innerHTML=`<a class="ulozeno" href="#ulozit">${ik('info')}<span><b>Tady se Archa uložit nedá.</b> Funguje jen s internetem. Co s tím?</span></a>`;return}
- const s=await stav().catch(()=>null);if(!s||!el.isConnected)return
+ const s=await stav().catch(()=>null);if(!s||!el?.isConnected)return
  el.innerHTML=s.vse?`<a class="ulozeno ano" href="#ulozit">${ik('shield-check')}<span><b>Archa je uložená.</b> Funguje i bez internetu.</span></a>`
+  :s.stara?`<a class="ulozeno ano" href="#ulozit">${ik('download')}<span><b>Archa je uložená, máte novou verzi.</b><small>Až budete na Wi-Fi, dotáhněte ${s.zbyva} MB. Do té doby platí to, co máte.</small></span>${ik('chevron-right')}</a>`
   :!navigator.onLine?`<a class="ulozeno" href="#ulozit">${ik('info')}<span><b>Jste bez internetu.</b> Návody fungují. Podrobná mapa nebo hlas mohou chybět.</span></a>`
   :`<a class="ulozeno ne" href="#ulozit">${ik('download')}<span><b>${ikona()?'Ještě jeden krok: stáhněte si obsah Archy':'Uložte si Archu do '+kde}</b><small>Pak ji otevřete i bez internetu. Zdarma, bez přihlášení.</small></span>${ik('chevron-right')}</a>`
 }
@@ -77,12 +97,13 @@ function navodIkona(){
  return kroky(['Vpravo nahoře v prohlížeči otevřete nabídku <b>tři tečky</b>.','Vyberte <b>Instalovat Archu</b>. Někdy je to pod položkou <b>Aplikace</b> nebo <b>Odeslat, uložit a sdílet</b>.','Potvrďte. Na ploše nebo v nabídce Start se objeví ikona Archa.'])
 }
 export async function stranka(koren){
+ if(NEJDE==='ted'){koren.innerHTML=`<div class="hlava"><h1>Archa se teď neuložila</h1><p class="uvod">Nejspíš vypadlo spojení, nebo v ${vcem} není místo. Návody zatím fungují s internetem.</p></div><div class="rada"><button class="tl hlavni obri" id="znovu">Zkusit znovu</button><a class="tl" href="__ZAKLAD__/archa-na-papir.pdf">Archa na papír (PDF)</a></div>`;$('#znovu').onclick=()=>{sessionStorage.removeItem('znovu');location.reload()};return}
  if(NEJDE){koren.innerHTML=`<div class="hlava"><h1>Otevřete Archu v běžném okně</h1><p class="uvod">Tohle okno ukládání nedovolí. Nejspíš je soukromé (anonymní), uvnitř jiné aplikace, nebo je prohlížeč starý.</p></div>`+kroky([`Zkopírujte si odkaz.`,`Otevřete ${IOS?'<b>Safari</b>':'<b>Chrome</b>'} a běžné okno.`,'Vložte odkaz nahoru do řádku s adresou a otevřete ho.'])+`<div class="rada"><button class="tl hlavni obri" id="kopie">Zkopírovat odkaz</button><a class="tl" href="__ZAKLAD__/archa-na-papir.pdf">Archa na papír (PDF)</a></div>`;$('#kopie').onclick=kopie;return}
  if(ikona())uloz('uvitani',true)
  const vic=ikona(),s=await stav().catch(()=>({})),maIkonu=vic||cti('ikona',false),jinde=!vic&&(IOS||SAFARI)
  const hl=(h,p)=>`<div class="hlava"><h1>${h}</h1><p class="uvod">${p}</p></div>`
  const dalsi=`<section class="oddil"><h2>Pošlete ji rodině</h2><p class="uvod">Každý si ji uloží sám do svého telefonu.</p><div class="rada" style="margin:.9rem 0"><button class="tl hlavni" id="poslat">${ik('users')}Poslat odkaz</button></div><p class="mono odkaz">${esc(ADRESA.replace(/^https?:\/\//,''))}</p><img class="qr" src="/web/qr.png" width="190" height="190" alt="QR kód s odkazem na Archu"><p class="poz">Druhý telefon stačí namířit fotoaparátem na tento kód.</p></section>
- <section class="oddil"><h2>Pojistka: Archa na papír</h2><p class="uvod">Vybitý telefon nepomůže. Nejdůležitější návody si vytiskněte, je to asi 16 stran.</p><a class="tl" style="margin-top:.8rem" href="__ZAKLAD__/archa-na-papir.pdf" target="_blank" rel="noopener">${ik('printer')}Otevřít k tisku (PDF)</a> <a class="tl" style="margin-top:.8rem" href="__ZAKLAD__/archa-cela-na-papir.pdf" target="_blank" rel="noopener">Všechny návody (62 stran)</a></section>
+ <section class="oddil"><h2>Pojistka: Archa na papír</h2><p class="uvod">Vybitý telefon nepomůže. Nejdůležitější návody si vytiskněte, je to asi 17 stran.</p><a class="tl" style="margin-top:.8rem" href="__ZAKLAD__/archa-na-papir.pdf" target="_blank" rel="noopener">${ik('printer')}Otevřít k tisku (PDF)</a> <a class="tl" style="margin-top:.8rem" href="__ZAKLAD__/archa-cela-na-papir.pdf" target="_blank" rel="noopener">Všechny návody (62 stran)</a></section>
  <section class="oddil"><h2>Chcete i celou Wikipedii?</h2><p class="uvod">Do telefonu se s Archou nevejde. Existuje na ni bezplatná aplikace <b>Kiwix</b> z App Storu nebo Google Play: v ní si stáhněte českou Wikipedii. Velká Archa s Wikipedií je i <a href="https://github.com/ElNaftos/archa/releases" target="_blank" rel="noopener">pro počítač</a>, její spuštění je ale složitější.</p></section>`
  if(VAPCE&&!vic){
   koren.innerHTML=hl('Nejdřív otevřete Archu v prohlížeči','Teď jste uvnitř jiné aplikace, třeba Messengeru. Odtud se Archa uložit nedá.')+kroky([`Klepněte na <b>tři tečky</b> nebo ${SDILET} v rohu obrazovky.`,`Vyberte <b>Otevřít v ${IOS?'Safari':'prohlížeči'}</b>.`])+`<div class="rada"><button class="tl hlavni obri" id="kopie">Zkopírovat odkaz</button></div><p class="poz">Nejde to? Zkopírujte odkaz, otevřete ${IOS?'Safari':'Chrome'} a vložte ho nahoru do řádku s adresou.</p>`
@@ -100,11 +121,12 @@ export async function stranka(koren){
   ${maIkonu||!s.vse?'':`<section class="oddil"><h2>Ikona na ploše</h2><p class="uvod">Ať Archu najdete i ve stresu.</p><div id="instal"></div></section>`}
   <section class="oddil"><h2>Přidat další</h2><div class="rada"><button class="tl" id="dalsi-misto">${ik('map-pin')}Mapa dalšího místa</button><button class="tl" data-co="opravy" hidden></button><button class="tl" data-co="cesko" hidden></button></div><div id="chata" hidden style="margin-top:.8rem"></div></section>${dalsi}`
   const inst=()=>{const e=$('#instal');if(!e)return;e.innerHTML=globalThis.__instal?`<button class="tl hlavni obri" id="ikonka" style="margin-top:.8rem">Přidat ikonu Archa</button>`:navodIkona();if($('#ikonka'))$('#ikonka').onclick=async()=>{const p=globalThis.__instal;if(!p)return;p.prompt();const v=await p.userChoice.catch(()=>null);globalThis.__instal=null;if(v?.outcome==='accepted'){uloz('ikona',true);rekni('Ikona Archa je na ploše.');e.closest('section').remove()}else inst()}}
-  inst();addEventListener('archa-instal',inst)
+  inst();removeEventListener('archa-instal',stranka.inst);addEventListener('archa-instal',stranka.inst=inst)
   const spust=async co=>{
    $('#prubeh').hidden=false;$$('.stahovani button,[data-co]').forEach(b=>b.disabled=true);$('#prubeh').scrollIntoView({block:'center'})
-   try{await stahni(co,(p,t)=>{const g=$('#prubeh progress');if(g){g.value=p;$('#kolik').textContent=t}});if($('#prubeh')){rekni('Hotovo. Archa je uložená.');stranka(koren)}}
-   catch(e){if(!$('#kolik'))return;$$('.stahovani button,[data-co]').forEach(b=>b.disabled=false);$('#kolik').innerHTML=e.message==='misto'?`<b>V ${vcem} není dost místa.</b> Smažte třeba stará videa a zkuste to znovu. Co se už uložilo, zůstává.`:'<b>Stahování se přerušilo.</b> Zkontrolujte Wi-Fi a stiskněte tlačítko znovu. Naváže to tam, kde to skončilo.'}
+   try{await stahni(co,(p,t)=>{const g=$('#prubeh progress');if(g){g.value=p;$('#kolik').textContent=t}});if($('#prubeh')){await stranka(koren);scrollTo(0,0);rekni('Hotovo. Archa je uložená.')}}
+   catch(e){if(!$('#kolik'))return;$$('.stahovani button,[data-co]').forEach(b=>b.disabled=false);$('#kolik').innerHTML=e.message==='misto'?`<b>V ${vcem} není dost místa.</b> Smažte třeba stará videa a zkuste to znovu. Co se už uložilo, zůstává.`:e.message==='verze'?'<b>Mezitím vyšla nová verze Archy.</b> Co se už uložilo, zůstává. <button class="tl hlavni" id="nova" style="margin-top:.6rem">Pokračovat s novou verzí</button>':'<b>Stahování se přerušilo.</b> Zkontrolujte Wi-Fi a stiskněte tlačítko znovu. Naváže to tam, kde to skončilo.'
+    if($('#nova'))$('#nova').onclick=async()=>{const r=await navigator.serviceWorker.getRegistration();await r?.update().catch(()=>{});const w=r?.installing;if(w){$('#kolik').textContent='Připravuji novou verzi…';await new Promise(o=>{w.addEventListener('statechange',()=>w.state!=='installing'&&o());setTimeout(o,60000)})}location.reload()}}
   }
   naseptavac($('#obec'),m=>{uloz('domov',{n:m.n+(m.o.startsWith('ulice')?', '+m.o.slice(8):''),x:m.x,y:m.y});if(s.vse)spust(ZAKLAD);else stranka(koren)},{ph:doma()?'Změnit obec':'Napište svou obec',popis:'Vaše obec'})
   if($('#stahnout'))$('#stahnout').onclick=async()=>{

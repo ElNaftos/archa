@@ -1,6 +1,6 @@
 name: Zveřejnit Archu pro telefon
-# Hotový web se sestaví na počítači (vydej_mobil.py) a nahraje k vydání: archa-web.tar (vše) a archa-web-texty.tar
-# (jen program a texty, bez mapy a hlasu). Tady se rozbalí přes sebe a vystaví.
+# Hotový web se sestaví na počítači (vydej_mobil.py) a nahraje k vydání: archa-web.tar (odtud jen mapa)
+# a archa-web-texty.tar (všechno ostatní). Tady se složí, zkontroluje a vystaví.
 on:
   workflow_dispatch:
 permissions:
@@ -17,12 +17,14 @@ jobs:
       name: github-pages
       url: ${{ steps.nasazeni.outputs.page_url }}
     steps:
+      - uses: actions/checkout@v4
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release download data-2026-12 -R "$GITHUB_REPOSITORY" -p 'archa-web*.tar'
-          mkdir web && tar -xf archa-web.tar -C web && tar -xf archa-web-texty.tar -C web && rm archa-web*.tar
-          test -f web/sw.js && test -f web/index.html
+          mkdir web && tar -xf archa-web.tar -C web ./mapa && tar -xf archa-web-texty.tar -C web && rm archa-web*.tar
+          # Zastaví vydání, když cokoli chybí nebo nesedí otisk. Smaže části mapy, které už nová verze nepoužívá.
+          python3 -B obsah/mobil/over_web.py web --uklid
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

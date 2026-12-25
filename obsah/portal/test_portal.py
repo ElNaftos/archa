@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Zkoušky portálu. Spuštění: python3 -B test_portal.py  (samostatný server na náhodném portu)"""
-import http.client,json,re,sys,threading,unittest
+import http.client,json,os,re,sys,threading,unittest
 from pathlib import Path
 from urllib.parse import quote,unquote
 import knihovna,mapy,portal
 Z=Path(__file__).resolve().parent
+# Automatická zkouška má mapu mít. Kdyby se nestáhla, testy se nesmí tiše přeskočit.
+PLNE=bool(os.environ.get('ARCHA_PLNE'))
 def server():
     s=portal.spust('127.0.0.1',0); threading.Thread(target=s.serve_forever,daemon=True).start(); return s
 class Portal(unittest.TestCase):
@@ -88,7 +90,7 @@ class Portal(unittest.TestCase):
         if not knihovna.kniha('ifixit') or not knihovna.index('ifixit').is_file(): self.skipTest('Archiv iFixit není stažený')
         for q,cil in(('iPhone 13 displej','iPhone 13 '),('iPhone 15 baterie','iPhone 15 Battery'),('myčka nevypouští','Dishwasher'),('pračka čerpadlo','Washing Machine'),('kávovar','Coffee'),('brzdové destičky','Brake Pad'),('Samsung Galaxy S23 baterie','Samsung Galaxy S23 Battery')):
             r=knihovna.hledej('ifixit',q,3); self.assertTrue(r,q); self.assertIn(cil,r[0]['titul'],q); self.assertNotIn('Go to step',r[0]['uryvek'])
-    @unittest.skipUnless('cz' in mapy.zeme(),'mapa není stažená')
+    @unittest.skipUnless(PLNE or 'cz' in mapy.zeme(),'mapa není stažená')
     def test_trasa(self):
         r=self.j('/api/trasa?x1=14.42139&y1=50.08747&x2=14.41948&y2=50.07599&rezim=pesky')
         self.assertTrue(900<r['metry']<2500); self.assertGreater(len(r['cara']),5); self.assertTrue(r['kroky'])
@@ -103,7 +105,7 @@ class Portal(unittest.TestCase):
     def test_mista(self):
         self.assertEqual(self.j('/api/mista?q='+quote('Tábor'))[0]['n'],'Tábor')
         if 'cz' in mapy.zeme(): self.assertTrue(self.j('/api/mista?q='+quote('Karlovo náměstí Praha')))
-    @unittest.skipUnless((mapy.KOREN/'mapy.nosync/cesko.pmtiles').is_file(),'mapa není stažená')
+    @unittest.skipUnless(PLNE or (mapy.KOREN/'mapy.nosync/cesko.pmtiles').is_file(),'mapa není stažená')
     def test_dlazdice(self):
         for p in('/dlazdice/evropa/6/34/21','/dlazdice/cesko/14/8849/5550'):
             s,h,t=self.g(p); self.assertEqual(s,200,p); self.assertEqual(h.get('Content-Encoding'),'gzip')
@@ -141,4 +143,33 @@ class Obsah(unittest.TestCase):
         self.assertGreater(len(t),25)
         chybi=[x for x in t+[x for p in self.p for x in p['wiki']] if not w.get(x.replace(' ','_'))]
         self.assertEqual(chybi,[]); self.assertEqual([c for s in self.z for _,c in s['polozky'] if not f.get(c)],[])
+class Cisla(unittest.TestCase):
+    """Změněné tísňové číslo může stát život. Povolená čísla jsou vyjmenovaná, nic jiného neprojde."""
+    def test_tisnova_cisla(self):
+        SLUZBY={'112':'tísň','155':'záchran','150':'hasič','158':'polic','1239':'plyn'}
+        app=(Z/'web/app.js').read_text('utf8'); C=dict(re.findall(r"\['([+\d ]+)','([^']+)'\]",app.split('const CISLA=',1)[1].split('\n',1)[0]))
+        for c,s in SLUZBY.items(): self.assertIn(s,C[c].lower())
+        self.assertEqual(set(C),{*SLUZBY,'156','+420 1210'})
+        volat=set(); texty=[]
+        def projdi(x,k=''):
+            if isinstance(x,dict): [projdi(v,q) for q,v in x.items()]
+            elif isinstance(x,list): [projdi(v,k) for v in x]
+            elif isinstance(x,str) and k not in('nazev','url','datum','zdroj','id','kam'): (volat.add(x) if k=='volat' else texty.append(x))
+        for f in [*(Z/'data/pomoc').glob('*.json'),Z/'data/plany.json',portal.APP/'guides.json']: projdi(json.loads(f.read_text('utf8')))
+        POVOLENA=POVOLENA_CISLA; self.assertEqual({v.replace(' ','') for v in volat}-POVOLENA,set())
+        # Každé číslo hned za „volejte, linka, záchranka …“ musí být ze seznamu.
+        nalez=set()
+        for t in texty: nalez|={m.replace(' ','').replace('\xa0','') for m in re.findall(r'(?:[Vv]ol\w*|[Ll]ink\w*|[Zz]áchran\w*|[Hh]asič\w*|[Pp]olici\w*|[Tt]ísňov\w*|[Vv]ytoč\w*|čísl\w*)[^\d.!?]{0,25}(\d{3,4}(?:[ \xa0]\d{3}){0,3})(?![ \xa0]?\d)(?!\s*(?:m\b|km|Kč|let|MHz|litr))',t)}
+        self.assertEqual(nalez-POVOLENA,set())
+        spatne=[t for t in texty for s,c in(('záchrank|záchrann','155'),('hasič','150'),('polici','158')) for m in re.findall(r'(?:'+s+r')\w*\s*\(?(\d{3})\b',t.lower()) if m!=c]
+        self.assertEqual(spatne,[])
+        self.assertGreater(sum('155' in t for t in texty),40)
+    def test_data_nejsou_prazdna(self):
+        self.assertEqual([p.name for p in (Z/'web/zvuk').glob('*.m4a') if p.stat().st_size<700],[])
+        self.assertEqual([o['id'] for o in json.loads((Z/'data/opravy.json').read_text('utf8')) if len(o['kroky'])<2],[])
+        self.assertGreater((Z/'web/style.css').stat().st_size,20000)
+        d=json.loads(next(p for p in(Z.parent/'verejne/nastroje/data.json',Z.parent.parent/'nastroje/data.json') if p.is_file()).read_text('utf8'))
+        for s in d['soubory']: self.assertRegex(s['sha256'],r'^[0-9a-f]{64}$'); self.assertTrue(s['url'].startswith('https://')); self.assertGreater(s['velikost'],1000)
+# Linky pomoci: toxikologie, oběti trestných činů, psychická pomoc, děti, senioři, pečující. Ověřeno na webech linek 25. 12. 2026.
+POVOLENA_CISLA={'112','155','150','158','156','1239','1210','224919293','224915402','116006','116123','116111','800157157','800022833'}
 if __name__=='__main__': unittest.main()

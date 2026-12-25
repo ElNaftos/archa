@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Sestaví Archu pro telefon i počítač, kterou si člověk uloží z jednoho odkazu: mobil.nosync/web a archa-web.tar.
 Použití: python3 -B vydej_mobil.py [--zaklad /archa]. Mapu připraví mobil/mapa_mobil.py (jen když se změní mapová data)."""
-import argparse, hashlib, html, json, os, re, shutil, subprocess, sys, tarfile
+import argparse, base64, hashlib, html, json, os, re, shutil, subprocess, sys, tarfile
 from html.parser import HTMLParser
 from pathlib import Path
 O=Path(__file__).resolve().parent; sys.dont_write_bytecode=True; sys.path[:0]=[str(O/'portal'),str(O.parent/'aplikace'/'vendor')]
@@ -60,6 +60,7 @@ def clanky():
         for _ in range(4): t=re.sub(r'<(\w+)[^>]*>\s*</\1>','',t)
         t=re.sub(r'\s+',' ',t).strip(); u=html.unescape(re.sub(r'<[^>]+>','',' '.join(re.findall(r'<p>(.*?)</p>',t)[:2]))).strip()
         if len(u)<40: nenalezeno.append(c+' (prázdný)'); continue
+        if len(t)<200: sys.exit('NELZE VYDAT, článek je po vyčištění prázdný: '+c)
         out[c]={'t':c.replace('_',' '),'u':u[:170].rsplit(' ',1)[0]+'…','h':t}
     if nenalezeno: print('články, které nejsou:',nenalezeno)
     return out
@@ -95,19 +96,14 @@ def baliky():
             elif isinstance(x,list): [projdi(v) for v in x]
         projdi(json.loads(f.read_text('utf8')))
     sys.path.insert(0,str(O/'hlas')); from cteni import klic
-    nej={klic(t) for t in pr}
-    zv=sorted((P/'web/zvuk').glob('*.m4a'),key=lambda p:(p.stem not in nej,p.stem)); fo=sorted(p for p in(P/'data/opravy').rglob('*') if p.is_file())
-    def uloz(pis_,seznam,jm):
-        i=0; b=bytearray()
-        def zavri():
-            nonlocal b,i
-            if b: h=hashlib.sha256(b).hexdigest()[:10]; k=f'{pis_}{i:03}'; (slozka/f'{k}.{h}.bin').write_bytes(b); B[k]=[h,len(b)]; i+=1; b=bytearray()
-        for p in seznam:
-            d=p.read_bytes()
-            if len(b)+len(d)>1_500_000: zavri()
-            S[jm(p)]=[f'{pis_}{i:03}',len(b),len(d)]; b+=d
-        zavri()
-    uloz('z',zv,lambda p:'z/'+p.stem); uloz('o',fo,lambda p:'o/'+p.relative_to(P/'data/opravy').as_posix())
+    nej={klic(t) for t in pr}; prih={}
+    # Balíček určuje otisk věty (nebo číslo opravy), ne pořadí. Nová věta tak změní jeden balíček, ne všechny za ním.
+    for p in sorted((P/'web/zvuk').glob('*.m4a')): n=p.stem in nej; prih.setdefault(f"z{'a' if n else 'b'}{int(p.stem,16)%(36 if n else 28):02}",[]).append(('z/'+p.stem,p))
+    for p in sorted(x for x in(P/'data/opravy').rglob('*') if x.is_file()): r=p.relative_to(P/'data/opravy'); prih.setdefault('o'+r.parts[0],[]).append(('o/'+r.as_posix(),p))
+    for k,L in sorted(prih.items()):
+        b=bytearray()
+        for jm,p in L: d=p.read_bytes(); assert d,p; S[jm]=[k,len(b),len(d)]; b+=d
+        h=hashlib.sha256(b).hexdigest()[:10]; (slozka/f'{k}.{h}.bin').write_bytes(b); B[k]=[h,len(b)]
     return B,S
 
 # ---------- papír ----------
@@ -128,6 +124,8 @@ body{{font:11pt/1.35 Helvetica,Arial,sans-serif;color:#000;margin:0}}h1{{font-si
 <h3 style="margin-top:7mm">Naše adresa, patro a jméno na zvonku</h3><div class="l"></div><div class="l"></div><h3 style="margin-top:7mm">Důležité telefony</h3>{'<div class="l"></div>'*5}<h3 style="margin-top:7mm">Kde se sejdeme</h3><div class="l"></div>
 <h2>Co se děje? Krok za krokem</h2>{K}{'<h2>Krizové plány</h2>'+L if L else ''}<p style="margin-top:8mm">Projekt Archa, {e(A.adresa)}. Texty CC BY-SA 4.0. Prosinec 2026.</p></html>'''
     (N/'papir.html').write_text(h,'utf8'); chrome('--no-pdf-header-footer','--print-to-pdf='+str(C/soubor),(N/'papir.html').as_uri())
+    # Bez času vytvoření, ať dvě sestavení ze stejných textů dají stejný soubor.
+    d=(C/soubor).read_bytes(); (C/soubor).write_bytes(re.sub(rb'/(CreationDate|ModDate) \(D:[^)]*\)',lambda m:b'/'+m[1]+b' (D:'+b'20260101000000'.ljust(len(m[0])-len(m[1])-6,b'0')+b')',d))
 
 def ikony():
     s=(P/'web/znak.svg').read_text('utf8')
@@ -152,7 +150,7 @@ if __name__=='__main__':
     pis('data/mobil/archiv.json',J({'polozky':dok}))
     for p in dok: pis('soubor/'+p['id'],Path(soub[p['id']]).read_bytes())
     kn=[{'id':k['id'],'nazev':k['nazev'],'popis':'Vybrané články české Wikipedie, zkrácené a bez obrázků' if k['id']=='wiki' else k['popis'],'clanku':len(W) if k['id']=='wiki' else 0,'datum':k['datum']} for k in knihovna.stav()]
-    pis('data/mobil/stav.json',J({'archa':2,'mobil':True,'knihy':kn,'mapy':{'cesko':True,'evropa':True},'zeme':['cz','ochrana'],'sdileni':None}))
+    pis('data/mobil/stav.json',J({'archa':2,'mobil':True,'knihy':kn,'mapy':{'cesko':True,'evropa':True},'zeme':['cz','ochrana'],'sdileni':None,'verze':json.loads((P/'data/verze.json').read_text('utf8'))}))
     B,S=baliky(); ikony(); papir('archa-cela-na-papir.pdf'); papir('archa-na-papir.pdf',KRATCE)
     pis('manifest.webmanifest',J({'name':'Archa','short_name':'Archa','description':'Co dělat v nouzi. Funguje i bez internetu.','lang':'cs','start_url':Z+'/','scope':Z+'/','id':Z+'/','display':'standalone','background_color':'#ecefeb','theme_color':'#18372e',
         'icons':[{'src':f'{Z}/web/ikona-{n}.png','sizes':f'{n}x{n}','type':'image/png'} for n in(192,512)]+[{'src':Z+'/web/ikona-maska.png','sizes':'512x512','type':'image/png','purpose':'maskable'}],
@@ -170,17 +168,22 @@ if __name__=='__main__':
     mapa=json.loads((N/'mapa.json').read_text()); (C/'mapa').mkdir()
     for k,(h_,n) in mapa.items(): os.link(N/'mapa'/f'{k}.{h_}.bin',C/'mapa'/f'{k}.{h_}.bin')
     # Jádro se uloží hned při prvním otevření, zbytek na pozadí.
-    vse=sorted('/'+p.relative_to(C).as_posix() for p in C.rglob('*') if p.is_file() and p.relative_to(C).parts[0] in('web','data','soubor') and p.suffix not in('.txt',) and '@2x' not in p.name)
+    vse=sorted('/'+p.relative_to(C).as_posix() for p in C.rglob('*') if p.is_file() and p.relative_to(C).parts[0] in('web','data','soubor') and p.suffix not in('.txt',) and '@2x' not in p.name and p.name!='balicky.json')
     vse+=['/web/vendor/sprites/'+p.name for p in(C/'web/vendor/sprites').iterdir() if '@2x' in p.name]
-    pozdeji=re.compile(r'^/(web/vendor/|soubor/|web/mapa\.js|web/qr|web/ikona-|data/mobil/(clanky|ulice|mista|archiv)|data/opravy)')
+    pozdeji=re.compile(r'^/(web/vendor/|soubor/|web/mapa\.js|web/qr|web/ikona-|web/pisma/geist-mono|data/licence|data/mobil/(clanky|ulice|mista|archiv)|data/opravy/)')
     ot=hashlib.sha256()
-    for u in vse+['/index.html']: ot.update(u.encode()+(C/u[1:]).read_bytes())
+    for u in vse+['/index.html','/manifest.webmanifest','/archa-na-papir.pdf','/archa-cela-na-papir.pdf']: ot.update(u.encode()+(C/u[1:]).read_bytes())
     for x in(B,S,mapa): ot.update(J(x).encode())
     ot.update((M/'web/sw.js').read_bytes()); V=ot.hexdigest()[:12]
-    jadro=['/','/manifest.webmanifest','/data/mobil/balicky.json','/web/vendor/maplibre-gl.css']+[u for u in vse if not pozdeji.match(u)]; zb=[u for u in vse if u not in jadro]
-    pis('data/mobil/balicky.json',J({'verze':V,'zbytek':zb,'mapa':mapa,'balik':B,'soubory':S}))
-    q=lambda L:J([re.sub(' ','%20',u) for u in L]); pis('sw.js',(M/'web/sw.js').read_text('utf8').replace('__VERZE__',V).replace("'__ZAKLAD__'",J(Z)).replace('__JADRO__',q(jadro)).replace('__ZBYTEK__',q(zb))); pis('.nojekyll','')
+    jadro=['/','/manifest.webmanifest','/web/vendor/maplibre-gl.css']+[u for u in vse if not pozdeji.match(u)]; zb=['/data/mobil/balicky.json']+[u for u in vse if u not in jadro]+['/archa-na-papir.pdf']
+    q=lambda L:[u.replace(' ','%20') for u in L]
+    pis('data/mobil/balicky.json',J({'verze':V,'jadro':q(jadro),'zbytek':q(zb),'mapa':mapa,'balik':B,'soubory':S}))
+    otisky={q([u])[0]:base64.b64encode(hashlib.sha256((C/(u[1:] or 'index.html')).read_bytes()).digest()).decode() for u in jadro+zb}
+    pis('sw.js',(M/'web/sw.js').read_text('utf8').replace('__VERZE__',V).replace("'__ZAKLAD__'",J(Z)).replace('__JADRO__',J(q(jadro))).replace('__ZBYTEK__',J(q(zb))).replace('__OTISKY__',J(otisky))); pis('.nojekyll','')
     for f in C.rglob('*'):
         if f.is_file() and f.suffix in('.js','.json','.html','.css','.webmanifest') and re.search(str(Path.home()).encode()+rb'|[\w.+-]+@(?:gmail|seznam|email|icloud|outlook)\.\w+|gh[pousr]_\w{20}',f.read_bytes()): sys.exit('NELZE VYDAT, osobní údaj: '+str(f))
+    sys.path.insert(0,str(M)); import over_web; over_web.over(C)
+    # Balík pro GitHub: všechno kromě mapy, ta je zvlášť v archa-web.tar a mění se jen s mapovými daty.
+    subprocess.run(['tar','--exclude','./mapa','-cf',str(N/'archa-web-texty.tar'),'-C',str(C),'.'],check=True,env={**os.environ,'COPYFILE_DISABLE':'1'})
     vel=lambda L:round(sum((C/(u[1:] or 'index.html')).stat().st_size for u in L)/1e6,2)
     print('verze',V,'jádro',len(jadro),vel(jadro),'MB, zbytek',len(zb),vel(zb),'MB, hlas',round(sum(v[1] for k,v in B.items() if k[0]=='z')/1e6),'fotky',round(sum(v[1] for k,v in B.items() if k[0]=='o')/1e6),'celkem MB',round(sum(f.stat().st_size for f in C.rglob('*') if f.is_file())/1e6),'souborů',sum(f.is_file() for f in C.rglob('*')),'PDF',round((C/'archa-na-papir.pdf').stat().st_size/1e6,1))

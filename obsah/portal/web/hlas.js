@@ -19,7 +19,7 @@ const uklid=()=>{
 export function ticho(){beh++;zv.pause();if(mluvi)speechSynthesis.cancel();mluvi=false;cil=null;uklid()}
 /** iPhone neumí zvuk z uloženého balíčku pustit přímo, proto se nahrávka nejdřív načte celá. */
 let minuly='';const adresa=async u=>{if(!('mobil' in document.documentElement.dataset))return u;const r=await fetch(u);if(!r.ok)throw 0;if(minuly)URL.revokeObjectURL(minuly);return minuly=URL.createObjectURL(await r.blob())}
-const nahravka=async t=>{const u=await adresa('/web/zvuk/'+klic(t)+'.m4a');return new Promise((ok,ne)=>{
+const nahravka=async t=>{const ja=beh,u=await adresa('/web/zvuk/'+klic(t)+'.m4a');if(ja!==beh)return;return new Promise((ok,ne)=>{
  zv.onended=ok;zv.onerror=ne;zv.onpause=()=>{if(!zv.ended)ok()}
  zv.src=u;zv.preservesPitch=true;zv.defaultPlaybackRate=zv.playbackRate=cti('tempo',1);zv.play().catch(ne)
 })}
@@ -28,9 +28,17 @@ const rec=t=>new Promise((ok,ne)=>{
  const u=new SpeechSynthesisUtterance(t);u.voice=h;u.lang='cs-CZ';u.rate=.88*cti('tempo',1);u.onend=ok;u.onerror=ok;mluvi=true;speechSynthesis.speak(u)
 })
 /** Přečte postupně všechny viditelné prvky s atributem data-hlas uvnitř zadaného místa. */
+/** iPhone pustí zvuk jen hned po klepnutí. Kousek ticha přehrávač odemkne, než se nahrávka načte. */
+let odemceno=false
+function odemkni(){
+ if(odemceno||!('mobil' in document.documentElement.dataset))return;odemceno=true
+ const d=new DataView(new ArrayBuffer(46)),p=(o,t)=>[...t].forEach((c,i)=>d.setUint8(o+i,c.charCodeAt(0)))
+ p(0,'RIFF');d.setUint32(4,38,true);p(8,'WAVEfmt ');d.setUint32(16,16,true);d.setUint16(20,1,true);d.setUint16(22,1,true);d.setUint32(24,8000,true);d.setUint32(28,16000,true);d.setUint16(32,2,true);d.setUint16(34,16,true);p(36,'data');d.setUint32(40,2,true)
+ zv.onended=zv.onerror=zv.onpause=null;zv.src=URL.createObjectURL(new Blob([d.buffer],{type:'audio/wav'}));zv.play().catch(()=>{odemceno=false})
+}
 export async function precti(kde,tl){
  if(tl&&cil===tl){ticho();return}
- ticho();const ja=beh;cil=tl
+ ticho();odemkni();const ja=beh;cil=tl
  const E=$$('[data-hlas]',kde).filter(e=>e.offsetParent!==null)
  if(tl){tl.innerHTML=ik('square')+'Zastavit čtení';tl.setAttribute('aria-pressed','true')}
  let bez=0

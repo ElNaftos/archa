@@ -1,5 +1,5 @@
 """Offline mapa: dlaždice z PMTiles, body, nejbližší pomoc a orientační trasy."""
-import gzip, heapq, math, os, re, sqlite3, struct, threading, zlib
+import gzip, heapq, math, os, re, sqlite3, struct, threading, time, zlib
 from contextlib import closing
 from functools import lru_cache
 from pathlib import Path
@@ -124,7 +124,14 @@ def bunka(z,c):
                 a=b
     return g
 
+CAS_TRASY=20; _trasy=threading.BoundedSemaphore(2)
 def trasa(x1,y1,x2,y2,rezim='pesky'):
+    """Nejvýš dvě trasy naráz a každá s časovým stropem, jinak dálková trasa zahltí starší počítač."""
+    if not _trasy.acquire(timeout=CAS_TRASY): return {'chyba':'Počítají se jiné trasy. Zkuste to za chvíli.'}
+    try: return _trasa(x1,y1,x2,y2,rezim)
+    finally: _trasy.release()
+def _trasa(x1,y1,x2,y2,rezim):
+    konec=time.monotonic()+CAS_TRASY
     rych,maxd=REZIMY[rezim]; primo=vzdal(x1,y1,x2,y2)
     if primo>maxd: return {'chyba':'Cíl je moc daleko pro tento způsob (nejvýš %d km vzdušnou čarou).'%(maxd//1000)}
     zs=[z for z in zeme() if z!='ochrana']; vmax=max(rych.values())/3.6
@@ -167,6 +174,7 @@ def trasa(x1,y1,x2,y2,rezim='pesky'):
         if n in hotovo: continue
         if n==cil: break
         hotovo.add(n)
+        if not len(hotovo)&1023 and time.monotonic()>konec: return {'chyba':'Výpočet trasy trvá moc dlouho. Zkuste bližší cíl.'}
         if len(hotovo)>1500000: return {'chyba':'Trasa je příliš složitá. Zkuste bližší cíl.'}
         dn=dist[n]
         for b,m,k,pop in useky(n,okoli(n)):

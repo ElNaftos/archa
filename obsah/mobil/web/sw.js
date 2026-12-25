@@ -1,25 +1,41 @@
 // Archa bez internetu: odpovídá místo serveru z dat uložených v telefonu nebo počítači.
 const V='__VERZE__',B='__ZAKLAD__',JADRO=__JADRO__,ZBYTEK=__ZBYTEK__
-const SC='archa-slupka-'+V,DC='archa-data',VSE=new Set([...JADRO,...ZBYTEK])
+// Otisk každého souboru. Kdyby web při výměně verze poslal směs starých a nových souborů, nová verze se neuloží a stará běží dál.
+const OTISKY=__OTISKY__
+const SC='archa-slupka-'+V,DC='archa-data',STARE=B+'/stare.json',VSE=new Set([...JADRO,...ZBYTEK])
 // Vlastní odkaz na síť: v nouzovém režimu běží tenhle soubor přímo ve stránce a fetch vede sem.
 const sit=self.fetch.bind(self),sklad=async n=>{try{return await caches.open(n)}catch{return{match:async()=>undefined,put:async()=>{}}}}
-const cerstve=u=>new Request(B+u,{cache:'no-cache'})
+const cerstve=u=>new Request(B+u,{cache:'no-cache',...(OTISKY[u]?{integrity:'sha256-'+OTISKY[u]}:{})})
+/** Stáhne celý soubor. Když 30 s nepřijde ani bajt, spojení ukončí, aby Archa nečekala donekonečna. */
+async function cele(co,ms=30000){
+ const a=new AbortController;let t;const hlidej=()=>{clearTimeout(t);t=setTimeout(()=>a.abort(),ms)};hlidej()
+ try{
+  const r=await sit(co,{signal:a.signal});if(!r.ok||!r.body)return r
+  const c=r.body.getReader(),k=[];for(;;){const {done,value}=await c.read();if(done)break;k.push(value);hlidej()}
+  return new Response(new Blob(k),{status:r.status,headers:{'Content-Type':r.headers.get('Content-Type')||''}})
+ }finally{clearTimeout(t)}
+}
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  // První uložení musí být rychlé. Při aktualizaci se naopak nejdřív stáhne všechno, aby stará verze zůstala, dokud není nová celá.
  const uzMa=(await caches.keys()).some(k=>k.startsWith('archa-slupka-')&&k!==SC),c=await caches.open(SC)
  await c.addAll((uzMa?[...VSE]:JADRO).map(cerstve))
 })()))
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
- for(const k of await caches.keys())if(k.startsWith('archa-slupka-')&&k!==SC)await caches.delete(k)
+ for(const k of await caches.keys())if(k.startsWith('archa-slupka-')&&k!==SC){
+  // Starý seznam balíčků zůstane, dokud se nestáhnou nové. Hlas a mapa tak po aktualizaci nezmizí.
+  const d=await caches.open(DC),s=await(await caches.open(k)).match(B+'/data/mobil/balicky.json');if(s&&!await d.match(STARE)&&(await d.keys()).length)await d.put(STARE,s)
+  await caches.delete(k)
+ }
  await self.clients.claim()
 })()))
 self.addEventListener('message',e=>{if(e.data==='nova')self.skipWaiting()})
 
 // ---------- balíčky ----------
 const pam=new Map,bezi=new Map;let pamB=0
+const hex=async b=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',b))].map(x=>x.toString(16).padStart(2,'0')).join('')
 async function slupka(u){
  const c=await sklad(SC),h=await c.match(B+u);if(h)return h
- const r=await sit(cerstve(u));if(r.ok&&VSE.has(u))await c.put(B+u,r.clone());return r
+ const r=await cele(cerstve(u));if(r.ok&&VSE.has(u))await c.put(B+u,r.clone()).catch(()=>{});return r          // plný disk nesmí zahodit, co už přišlo
 }
 const jsony=new Map
 const json=u=>{if(!jsony.has(u))jsony.set(u,slupka(u).then(r=>{if(!r.ok)throw Error(u);return r.json()}).catch(e=>{jsony.delete(u);throw e}));return jsony.get(u)}
@@ -28,13 +44,39 @@ async function balik(slozka,k,h){
  if(pam.has(u)){const b=pam.get(u);pam.delete(u);pam.set(u,b);return b}
  if(bezi.has(u))return bezi.get(u)
  const p=(async()=>{
-  const c=await sklad(DC);let r=await c.match(u)
-  if(!r){r=await sit(u);if(!r.ok)throw Error('balík '+r.status);await c.put(u,r.clone()).catch(()=>{})}
-  const b=await r.arrayBuffer();pam.set(u,b);pamB+=b.byteLength
+  const c=await sklad(DC),r=await c.match(u);let b
+  if(r)b=await r.arrayBuffer()
+  else{const n=await cele(u);if(!n.ok)throw Error('balík '+n.status);b=await n.arrayBuffer();if(!(await hex(b)).startsWith(h))throw Error('balík je poškozený');await c.put(u,new Response(b)).catch(()=>{})}
+  pam.set(u,b);pamB+=b.byteLength
   for(const [x,y] of pam){if(pamB<24e6||pam.size<2)break;pam.delete(x);pamB-=y.byteLength}
   return b
  })().finally(()=>bezi.delete(u))
  bezi.set(u,p);return p
+}
+let stareM;const stare=()=>stareM??=(async()=>{const r=await(await sklad(DC)).match(STARE);if(!r)throw Error('není');return r.json()})().catch(e=>{stareM=null;throw e})
+/** Balíček podle nového seznamu, a když ještě není stažený, podle minulého. */
+const najdi=async f=>f(await json('/data/mobil/balicky.json')).catch(async e=>f(await stare()).catch(()=>{throw e}))
+/** iPhony před iOS 16.4 neumějí rozbalit gzip samy. */
+function rozbal(b){
+ let i=10;const f=b[3];if(f&4)i+=2+(b[i]|b[i+1]<<8);if(f&8)while(b[i++]);if(f&16)while(b[i++]);if(f&2)i+=2
+ const o=new Uint8Array(new DataView(b.buffer,b.byteOffset,b.byteLength).getUint32(b.length-4,true));let p=0,bity=0,ma=0
+ const ber=k=>{while(ma<k){if(i>=b.length)throw Error('gzip');bity|=b[i++]<<ma;ma+=8}const v=bity&(1<<k)-1;bity>>>=k;ma-=k;return v}
+ const strom=d=>{const c=new Uint16Array(16),s=new Uint16Array(d.length),z=new Uint16Array(16);for(const x of d)c[x]++;c[0]=0;for(let x=1;x<16;x++)z[x]=z[x-1]+c[x-1];d.forEach((x,j)=>{if(x)s[z[x]++]=j});return[c,s]}
+ const znak=([c,s])=>{let k=0,a=0,j=0;for(let l=1;l<16;l++){k|=ber(1);const n=c[l];if(k-n<a)return s[j+k-a];j+=n;a=a+n<<1;k<<=1}throw Error('gzip')}
+ const LD=[3,4,5,6,7,8,9,10,11,13,15,17,19,23,27,31,35,43,51,59,67,83,99,115,131,163,195,227,258],LB=[0,0,0,0,0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,0]
+ const DD=[1,2,3,4,5,7,9,13,17,25,33,49,65,97,129,193,257,385,513,769,1025,1537,2049,3073,4097,6145,8193,12289,16385,24577],DB=[0,0,0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13]
+ for(let konec=0;!konec;){
+  konec=ber(1);const typ=ber(2);let L,D
+  if(typ===0){bity=ma=0;const n=b[i]|b[i+1]<<8;i+=4;o.set(b.subarray(i,i+n),p);p+=n;i+=n;continue}
+  if(typ===1){L=strom(Array.from({length:288},(_,x)=>x<144?8:x<256?9:x<280?7:8));D=strom(Array(30).fill(5))}
+  else if(typ===2){
+   const hl=ber(5)+257,hd=ber(5)+1,hc=ber(4)+4,c=Array(19).fill(0),v=[];for(let x=0;x<hc;x++)c[[16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15][x]]=ber(3)
+   const C=strom(c);while(v.length<hl+hd){const x=znak(C);if(x<16)v.push(x);else{const q=x===16?v[v.length-1]:0;for(let n=x===16?3+ber(2):x===17?3+ber(3):11+ber(7);n--;)v.push(q)}}
+   L=strom(v.slice(0,hl));D=strom(v.slice(hl,hl+hd))
+  }else throw Error('gzip')
+  for(let x;(x=znak(L))!==256;){if(x<256){o[p++]=x;continue}const n=LD[x-257]+ber(LB[x-257]),q=znak(D),d=DD[q]+ber(DB[q]);for(let j=0;j<n;j++,p++)o[p]=o[p-d]}
+ }
+ return o
 }
 function cisloDlazdice(z,x,y){
  let a=0;for(let i=0;i<z;i++)a+=4**i
@@ -45,16 +87,16 @@ function cisloDlazdice(z,x,y){
 const nic=(kod=404)=>new Response('',{status:kod})
 async function dlazdice(j,z,x,y){
  const k=j==='evropa'?z<8?'e0':`e-${x>>z-8}-${y>>z-8}`:z<13?`p-${x>>z-9}-${y>>z-9}`:`d-${x>>z-11}-${y>>z-11}`
- const M=await json('/data/mobil/balicky.json'),m=M.mapa[k];if(!m)return nic()
- const b=await balik('mapa',k,m[0]),d=new DataView(b),id=cisloDlazdice(z,x,y);let l=0,h=d.getUint32(0,true)-1
+ if(!(await json('/data/mobil/balicky.json')).mapa[k])return nic()
+ const b=await najdi(M=>balik('mapa',k,M.mapa[k][0])),d=new DataView(b),id=cisloDlazdice(z,x,y);let l=0,h=d.getUint32(0,true)-1
  while(l<=h){const s=l+h>>1,v=d.getUint32(4+12*s,true)
-  if(v===id){const o=d.getUint32(8+12*s,true),n=d.getUint32(12+12*s,true);return new Response(new Response(b.slice(o,o+n)).body.pipeThrough(new DecompressionStream('gzip')),{headers:{'Content-Type':'application/x-protobuf'}})}
+  if(v===id){const o=d.getUint32(8+12*s,true),n=d.getUint32(12+12*s,true);const g=b.slice(o,o+n);return new Response(self.DecompressionStream?new Response(g).body.pipeThrough(new DecompressionStream('gzip')):rozbal(new Uint8Array(g)),{headers:{'Content-Type':'application/x-protobuf'}})}
   v<id?l=s+1:h=s-1}
  return nic()
 }
 async function soubor(cesta,typ,rozsah){
- const M=await json('/data/mobil/balicky.json'),s=M.soubory[cesta];if(!s)return nic()
- const [k,o,n]=s,b=(await balik('balik',k,M.balik[k][0])).slice(o,o+n),h={'Content-Type':typ,'Accept-Ranges':'bytes'},m=/^bytes=(\d*)-(\d*)$/.exec(rozsah||'')
+ if(!(await json('/data/mobil/balicky.json')).soubory[cesta])return nic()
+ const b=await najdi(async M=>{const [k,o,n]=M.soubory[cesta];return(await balik('balik',k,M.balik[k][0])).slice(o,o+n)}),n=b.byteLength,h={'Content-Type':typ,'Accept-Ranges':'bytes'},m=/^bytes=(\d*)-(\d*)$/.exec(rozsah||'')
  if(!m||!m[1]&&!m[2])return new Response(b,{headers:h})
  const a=m[1]?+m[1]:Math.max(0,n-m[2]),c=m[1]&&m[2]?Math.min(+m[2],n-1):n-1
  return a>c?nic(416):new Response(b.slice(a,c+1),{status:206,headers:{...h,'Content-Range':`bytes ${a}-${c}/${n}`}})
@@ -97,7 +139,7 @@ async function clanky(q){
  return Object.entries(W).map(([c,a])=>{const t=slozit(a.t),b=slozit(a.u);return[s.reduce((n,x)=>n+(t.includes(x)?5:b.includes(x)?1:-9),0),{kniha:'wiki',cesta:c,titul:a.t,cs:'',uryvek:a.u}]}).filter(x=>x[0]>0).sort((a,b)=>b[0]-a[0]).slice(0,8).map(x=>x[1])
 }
 const API={
- stav:()=>json('/data/mobil/stav.json'),navody:()=>json('/data/mobil/navody.json'),archiv:()=>json('/data/mobil/archiv.json'),zdroje:()=>[],clanky:()=>[],
+ stav:async()=>{const s=await json('/data/mobil/stav.json');return{...s,verze:{...s.verze,otisk:V.slice(0,8)}}},navody:()=>json('/data/mobil/navody.json'),archiv:()=>json('/data/mobil/archiv.json'),zdroje:()=>[],clanky:()=>[],
  mista:q=>hledejMista(q.get('q')||''),body:q=>q.get('zeme')===(q.get('k')==='7'?'ochrana':'cz')?body(q.get('k')):{type:'FeatureCollection',features:[]},
  nejblizsi:q=>nejblizsi(q.get('x')*1e5,q.get('y')*1e5,q.get('k').split(',')),radio:q=>radio(q.get('x')*1e5,q.get('y')*1e5),
  trasa:()=>({chyba:'Trasu po silnicích umí jen velká Archa v počítači.'}),
@@ -123,6 +165,6 @@ async function odbav(r,url){
  }
  return slupka(p).catch(()=>nic(504))
 }
-const moje=u=>u.origin===location.origin&&u.pathname.startsWith(B+'/')&&!/^\/(sw\.js|mapa\/|balik\/|archa-[\w-]+\.pdf)/.test(u.pathname.slice(B.length))
+const moje=u=>u.origin===location.origin&&u.pathname.startsWith(B+'/')&&!/^\/(sw\.js|mapa\/|balik\/|stare\.json|archa-cela[\w-]*\.pdf)/.test(u.pathname.slice(B.length))
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(moje(u))e.respondWith(odbav(e.request,u))})
 if(self.document)self.fetch=(p,o)=>{const r=new Request(p,o),u=new URL(r.url);return moje(u)?odbav(r,u):sit(p,o)}

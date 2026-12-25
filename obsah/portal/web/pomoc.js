@@ -1,5 +1,5 @@
 // Průvodce „Co se děje?“: jedna obrazovka, jedna otázka, jeden krok. Texty jsou v /data/pomoc/*.json.
-import {$,esc,ik,api,uloz,cti} from '/web/app.js'
+import {$,esc,ik,api,uloz,cti,zpet} from '/web/app.js'
 import {tlacitko,pomaleji} from '/web/hlas.js'
 
 // Hlavní rozcestník: kam, ikona, nadpis, vysvětlení. Pořadí odpovídá tomu, co se v Česku opravdu stává.
@@ -62,8 +62,7 @@ export async function pomoc(koren,z){
   <p class="bezTisku" style="margin-top:1.5rem"><a href="#pomoc/${id}/vse">Ukázat všechny kroky znovu</a></p>${zdroje(u)}`
  }
  koren.innerHTML=`<article class="pruvodce" data-cteno>${lista}${h}</article>`
- $('#zpatky').onclick=()=>{if(i>0||vse){location.hash=i>1?`pomoc/${id}/${i-1}`:'pomoc/'+id}else if(pomoc.kolik>0)history.back();else location.hash='domu'}
- pomoc.kolik=(pomoc.kolik||0)+1
+ $('#zpatky').onclick=()=>zpet(i>1?`#pomoc/${id}/${i-1}`:i||vse?'#pomoc/'+id:'#domu')
  const b=$('#nejde');if(b)b.onclick=()=>{const j=$('#jinak');j.hidden=!j.hidden;b.setAttribute('aria-expanded',!j.hidden);if(!j.hidden)j.scrollIntoView({block:'nearest'})}
  // Kam se vrátit, kdyby se stránka zavřela.
  uloz('rozdelano',i>0&&i<=n?{id,i,nadpis:u.nadpis,kdy:Date.now()}:cti('rozdelano',null)?.id===id?null:cti('rozdelano',null))
