@@ -19,13 +19,35 @@ class Portal(unittest.TestCase):
         for p in('/','/web/app.js','/web/mapa.js','/web/style.css','/web/clanek.css','/web/ikony.svg','/web/vendor/maplibre-gl.mjs','/web/vendor/maplibre-gl-worker.mjs','/web/vendor/basemaps.js'):
             s,h,t=self.g(p); self.assertEqual(s,200,p); self.assertTrue(t)
     def test_bez_ciziho_obsahu(self):
-        for f in('index.html','app.js','mapa.js','style.css','clanek.css','vzhled.js'):
+        for f in('index.html','app.js','mapa.js','pomoc.js','hlas.js','hledani.js','zpravy.js','style.css','clanek.css','vzhled.js'):
             t=(Z/'web'/f).read_text()
             self.assertEqual(set(re.findall(r'https?://[\w.]+',t))-{'https://rozhlas.stream'},set(),f)
     def test_ikony_existuji(self):
         mam=set(re.findall(r'id="([\w-]+)"',(Z/'web/ikony.svg').read_text()))
-        t=(Z/'web/app.js').read_text()+(Z/'web/mapa.js').read_text()+(Z/'web/index.html').read_text()
+        t=(Z/'web/app.js').read_text()+(Z/'web/mapa.js').read_text()+(Z/'web/index.html').read_text()+(Z/'web/pomoc.js').read_text()+(Z/'web/hlas.js').read_text()
         self.assertEqual({x for x in re.findall(r"ik\('([\w-]+)'\)|ikony\.svg#([\w-]+)\"",t) for x in x if x}-mam,set())
+    def test_zvuk_po_castech(self):
+        # iPhone žádá zvuk po částech; bez odpovědi 206 by mlčel.
+        f=next(iter(sorted((Z/'web/zvuk').glob('*.m4a')))); d=f.read_bytes(); p='/web/zvuk/'+f.name
+        s,h,t=self.g(p); self.assertEqual((s,h['Content-Type'],t),(200,'audio/mp4',d))
+        s,h,t=self.g(p,Range='bytes=0-1'); self.assertEqual((s,t,h['Content-Range']),(206,d[:2],f'bytes 0-1/{len(d)}'))
+        s,h,t=self.g(p,Range='bytes=-10'); self.assertEqual((s,t),(206,d[-10:]))
+        self.assertEqual(self.g(p,Range=f'bytes={len(d)}-')[0],416); self.assertEqual(self.g(p,Range='nesmysl')[2],d)
+    def test_vsechno_jde_precist_nahlas(self):
+        # Každá věta, kterou umí obrazovka přečíst, má nahrávku. Po změně textů: hlas/texty.py a hlas/namluv.py namluv
+        sys.path.insert(0,str(Z.parent/'hlas'))
+        if not (Z.parent/'hlas/texty.py').is_file(): self.skipTest('ve vydané verzi se nenamlouvá')
+        import texty,cteni
+        chybi=[t for t in texty.sber() if re.search(r'\w',t) and not (Z/'web/zvuk'/(cteni.klic(t)+'.m4a')).is_file()]; self.assertEqual(chybi[:5],[],len(chybi))
+    def test_pruvodce(self):
+        import subprocess
+        r=subprocess.run([sys.executable,'-X','utf8','-B',str(Z/'test_pomoc.py')],capture_output=True,text=True,encoding='utf-8'); self.assertEqual(r.returncode,0,r.stdout[-3000:])
+    def test_zdroje_zprav(self):
+        z=self.j('/api/zdroje'); self.assertTrue({x['druh'] for x in z}=={'urad','redakce','overeni'} and all(x['url'].startswith('https://') for x in z))
+    @unittest.skipUnless((knihovna.SLOZKA/'wiki-poloha.db').is_file(),'poloha článků není sestavená')
+    def test_clanky_na_mape(self):
+        c=self.j('/api/clanky?x0=14.35&x1=14.5&y0=50.05&y1=50.12'); self.assertTrue(20<len(c)<=60); self.assertEqual(self.g('/kniha/wiki/'+quote(c[0]['cesta']))[0],200)
+        self.assertEqual(self.g('/api/clanky?x0=a&x1=1&y0=1&y1=1')[0],422)
     def test_utoky(self):
         for p in('/../portal.py','/web/../portal.py','/web/%2e%2e/portal.py','/data/../portal.py','/web/%2e%2e%2f%2e%2e%2fSTAV.md','/kniha/wiki/../../x','/soubor/../../etc/passwd','/web/','/data'): self.assertIn(self.g(p)[0],(400,404),p)
         self.assertEqual(self.g('/',Host='evil.cz')[0],403)
@@ -66,6 +88,7 @@ class Portal(unittest.TestCase):
         if not knihovna.kniha('ifixit') or not knihovna.index('ifixit').is_file(): self.skipTest('Archiv iFixit není stažený')
         for q,cil in(('iPhone 13 displej','iPhone 13 '),('iPhone 15 baterie','iPhone 15 Battery'),('myčka nevypouští','Dishwasher'),('pračka čerpadlo','Washing Machine'),('kávovar','Coffee'),('brzdové destičky','Brake Pad'),('Samsung Galaxy S23 baterie','Samsung Galaxy S23 Battery')):
             r=knihovna.hledej('ifixit',q,3); self.assertTrue(r,q); self.assertIn(cil,r[0]['titul'],q); self.assertNotIn('Go to step',r[0]['uryvek'])
+    @unittest.skipUnless('cz' in mapy.zeme(),'mapa není stažená')
     def test_trasa(self):
         r=self.j('/api/trasa?x1=14.42139&y1=50.08747&x2=14.41948&y2=50.07599&rezim=pesky')
         self.assertTrue(900<r['metry']<2500); self.assertGreater(len(r['cara']),5); self.assertTrue(r['kroky'])
@@ -79,11 +102,20 @@ class Portal(unittest.TestCase):
             if m: self.assertEqual(a[0]['f'],m)
     def test_mista(self):
         self.assertEqual(self.j('/api/mista?q='+quote('Tábor'))[0]['n'],'Tábor')
-        self.assertTrue(self.j('/api/mista?q='+quote('Karlovo náměstí Praha')))
+        if 'cz' in mapy.zeme(): self.assertTrue(self.j('/api/mista?q='+quote('Karlovo náměstí Praha')))
+    @unittest.skipUnless((mapy.KOREN/'mapy.nosync/cesko.pmtiles').is_file(),'mapa není stažená')
     def test_dlazdice(self):
         for p in('/dlazdice/evropa/6/34/21','/dlazdice/cesko/14/8849/5550'):
             s,h,t=self.g(p); self.assertEqual(s,200,p); self.assertEqual(h.get('Content-Encoding'),'gzip')
         self.assertEqual(self.g('/dlazdice/cesko/14/0/0')[0],204)
+class BezMap(unittest.TestCase):
+    """Kdo ještě nemá stažené mapy, musí aspoň naladit rádio a zvolit svoje město."""
+    def setUp(self):
+        self.zeme=mapy.zeme; mapy.zeme=lambda:[]; portal._vys.clear()
+    def tearDown(self): mapy.zeme=self.zeme; portal._vys.clear()
+    def test_radio_a_mesto(self):
+        r=portal.radio({'x':['16.6'],'y':['49.2']}); a=[v for v in r if v['stanice']=='Radiožurnál']; self.assertLess(a[0]['km'],80)
+        self.assertEqual(portal.mista({'q':['tabor']})[0]['n'],'Tábor')
 class Obsah(unittest.TestCase):
     @classmethod
     def setUpClass(c):

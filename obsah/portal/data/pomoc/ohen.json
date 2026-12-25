@@ -1,0 +1,898 @@
+{
+ "ohen": {
+  "nadpis": "Hoří, je tu kouř nebo plyn",
+  "veta": "Zachraňte sebe a lidi kolem. Věci nechte být.",
+  "otazka": "Kde hoří, nebo co cítíte?",
+  "volby": [
+   {
+    "t": "Cítím plyn",
+    "p": "Nebo plyn přestal téct",
+    "kam": "ohen-plyn"
+   },
+   {
+    "t": "Hoří u mě v bytě",
+    "kam": "ohen-byt"
+   },
+   {
+    "t": "Na chodbě je kouř",
+    "kam": "ohen-kour"
+   },
+   {
+    "t": "Nemůžu ven",
+    "p": "Nechodím, nebo mi cestu zavřel kouř",
+    "kam": "ohen-nemuzu"
+   },
+   {
+    "t": "Bolí nás hlava, je nám špatně",
+    "p": "Může to být jedovatý plyn bez zápachu",
+    "kam": "ohen-co"
+   },
+   {
+    "t": "Topíme nebo vaříme náhradně",
+    "p": "Centrála, gril nebo vařič doma",
+    "kam": "ohen-centrala"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "Hasiči ČR: bytové domy (archivní kopie)",
+    "url": "https://web.archive.org/web/20250413085705/https://hzscr.gov.cz/soubor/bytove-domy-pdf.aspx",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Hasiči Moravskoslezského kraje: požár v domě",
+    "url": "https://www.dh.cz/images/Dokumenty/ochrana-obyvatelstva/2aterialy-ke-stazeni/letaky-z-webu-hzs/Moravskoslezsky/pozarni-ochrana/skladacky/Pozar_v_dome.pdf",
+    "datum": "otevřeno 25. 12. 2026"
+   }
+  ]
+ },
+ "ohen-plyn": {
+  "nadpis": "Cítíte plyn?",
+  "veta": "Cítíte ho? Na nic nesahejte a jděte ven.",
+  "nikdy": [
+   "Nikdy nerozsvěcejte, nezhasínejte a nezvoňte. Jiskra může plyn zapálit."
+  ],
+  "otazka": "Cítíte plyn?",
+  "volby": [
+   {
+    "t": "Ano, cítím plyn",
+    "kam": "ohen-plyn-ano"
+   },
+   {
+    "t": "Cítím plyn a nemůžu ven",
+    "kam": "ohen-plyn-nejde"
+   },
+   {
+    "t": "Necítím, jen plyn neteče",
+    "kam": "ohen-plyn-netece"
+   },
+   {
+    "t": "Necítím, ale bolí nás hlava",
+    "kam": "ohen-co"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "Hasiči Jihomoravského kraje: únik zemního plynu",
+    "url": "https://www.krizport.cz/system/files/files/download/17-unik-zemniho-plynu-1.pdf",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "GasNet: pohotovostní linka 1239 (archivní kopie)",
+    "url": "https://web.archive.org/web/20250622204101/https://www.gasnet.cz/cs/ds-pohotovostni-linka/",
+    "datum": "otevřeno 25. 12. 2026"
+   }
+  ]
+ },
+ "ohen-plyn-ano": {
+  "nadpis": "Cítím plyn",
+  "veta": "Na nic nesahejte, ani na tento počítač. Vezměte telefon a jděte ven. Až venku volejte 1239.",
+  "volat": [
+   "1239",
+   "112"
+  ],
+  "rekni": [
+   "Cítím plyn v domě.",
+   "Adresa, patro a kde je zápach nejsilnější.",
+   "Moje jméno a číslo telefonu.",
+   "Kdo zůstal uvnitř."
+  ],
+  "nikdy": [
+   "Nikdy nic nezapínejte ani nevypínejte. Ani světlo, ani zvonek. Jiskra může plyn zapálit.",
+   "Nikdy nevolejte zevnitř. Telefonujte až venku, dál od domu.",
+   "Nikdy nezapalujte zápalku, svíčku ani cigaretu."
+  ],
+  "kroky": [
+   {
+    "t": "Vezměte telefon a jděte ven. Netelefonujte.",
+    "jinak": "Nemůžete jít? Otevřete okno a volejte z něj o pomoc."
+   },
+   {
+    "t": "Cestou bouchejte na dveře sousedů a volejte: „Plyn, ven!“",
+    "proc": "Zvonek jiskří. Hlas a klepání ne."
+   },
+   {
+    "t": "Jděte po schodech. Výtah nechte být.",
+    "proc": "Výtah je elektrický a může zajiskřit.",
+    "jinak": "Nezvládnete schody? Volejte o pomoc hlasem na sousedy."
+   },
+   {
+    "t": "Dál od domu zavolejte 1239. Hrozí výbuch nebo je někdo uvnitř? Volejte 112.",
+    "proc": "Linka 1239 platí v celé republice, ve dne i v noci.",
+    "jinak": "Nemáte telefon? Požádejte kohokoli venku."
+   },
+   {
+    "t": "Zůstaňte venku, dokud vám technik nebo hasiči nedovolí návrat."
+   }
+  ],
+  "otazka": "Co dál?",
+  "volby": [
+   {
+    "t": "Nemůžu ven",
+    "kam": "ohen-plyn-nejde"
+   },
+   {
+    "t": "Nedovolám se",
+    "kam": "pomoc-nejde"
+   },
+   {
+    "t": "Někomu je špatně",
+    "kam": "zdravi"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "Hasiči Jihomoravského kraje: únik zemního plynu",
+    "url": "https://www.krizport.cz/system/files/files/download/17-unik-zemniho-plynu-1.pdf",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "GasNet: pohotovostní linka 1239 (archivní kopie)",
+    "url": "https://web.archive.org/web/20250622204101/https://www.gasnet.cz/cs/ds-pohotovostni-linka/",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Hasiči ČR: jak kontaktovat linku 112",
+    "url": "https://www.hzscr.gov.cz/rady-obyvatelstvu/soubory/T%C3%ADs%C5%88ov%C3%A1%20linka%20112%20-%20Jak%20spr%C3%A1vn%C4%9B%20kontaktovat%20linku%20112.pdf",
+    "datum": "otevřeno 25. 12. 2026"
+   }
+  ]
+ },
+ "ohen-plyn-nejde": {
+  "nadpis": "Cítím plyn a nemůžu ven",
+  "veta": "Otevřete okno a buďte u něj. Volejte z okna: „Plyn! Pomoc!“",
+  "nikdy": [
+   "Nikdy nerozsvěcejte, nezvoňte a nezapalujte oheň. Jiskra může plyn zapálit."
+  ],
+  "kroky": [
+   {
+    "t": "Otevřete všechna okna a dveře, na která dosáhnete.",
+    "proc": "Plyn se vyvětrá a hůř vybuchne."
+   },
+   {
+    "t": "Volejte z okna na lidi, ať zavolají 1239 a 112 zvenku.",
+    "proc": "Telefon v zaplyněném bytě může zajiskřit.",
+    "jinak": "Nikdo není venku? Bouchejte do zdi a volejte na sousedy."
+   },
+   {
+    "t": "Je uzávěr plynu na dosah? Zavřete ho.",
+    "proc": "Přestane přitékat další plyn.",
+    "jinak": "Nedosáhnete? Nechte ho a zůstaňte u okna."
+   },
+   {
+    "t": "Řekněte lidem svoje patro, jméno a že nemůžete chodit."
+   }
+  ],
+  "otazka": "Co dál?",
+  "volby": [
+   {
+    "t": "Už jsem venku",
+    "p": "Koho volat a co říct",
+    "kam": "ohen-plyn-ano"
+   },
+   {
+    "t": "Je mi špatně",
+    "kam": "zdravi"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "Hasiči Jihomoravského kraje: únik zemního plynu",
+    "url": "https://www.krizport.cz/system/files/files/download/17-unik-zemniho-plynu-1.pdf",
+    "datum": "otevřeno 25. 12. 2026"
+   }
+  ]
+ },
+ "ohen-plyn-netece": {
+  "nadpis": "Plyn neteče a nic necítím",
+  "veta": "Zavolejte 1239 a nahlaste výpadek. Ucítíte plyn? Na nic nesahejte a jděte ven.",
+  "volat": [
+   "1239"
+  ],
+  "rekni": [
+   "Neteče nám plyn. Zápach necítím.",
+   "Adresa a patro.",
+   "Moje jméno a číslo telefonu."
+  ],
+  "nikdy": [
+   "Nikdy netopte a nevařte doma na grilu. Neviditelný plyn může zabít celou rodinu."
+  ],
+  "kroky": [
+   {
+    "t": "Zavolejte 1239 a řekněte adresu.",
+    "proc": "Linka platí v celé republice, ve dne i v noci.",
+    "jinak": "Nejde volat? Požádejte souseda, který má signál."
+   },
+   {
+    "t": "Počkejte, co vám na lince poradí. Závadu sami neopravujte.",
+    "proc": "Opravy plynu patří jen odborné firmě."
+   }
+  ],
+  "otazka": "Co dál?",
+  "volby": [
+   {
+    "t": "Teď cítím plyn",
+    "kam": "ohen-plyn-ano"
+   },
+   {
+    "t": "Je mi zima",
+    "kam": "#plan/teplo-v-jedne-mistnosti"
+   },
+   {
+    "t": "Jak vařit bez plynu",
+    "kam": "#plan/vareni-bez-proudu"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "GasNet: pohotovostní linka 1239 (archivní kopie)",
+    "url": "https://web.archive.org/web/20250622204101/https://www.gasnet.cz/cs/ds-pohotovostni-linka/",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Hasiči Jihomoravského kraje: nebezpečné látky",
+    "url": "https://www.krizport.cz/rady/chytre-blondynky-radi/nebezpecne-latky",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Hasiči Jihomoravského kraje: únik oxidu uhelnatého",
+    "url": "https://www.krizport.cz/system/files/files/download/16-unik-oxidu-uhelnateho-1.pdf",
+    "datum": "otevřeno 25. 12. 2026"
+   }
+  ]
+ },
+ "ohen-co": {
+  "nadpis": "Víc lidem je špatně, bolí hlava",
+  "veta": "Všichni hned ven na čerstvý vzduch. Zvenku volejte 112. Dovnitř se nevracejte.",
+  "volat": [
+   "112",
+   "155"
+  ],
+  "rekni": [
+   "Víc lidí má bolest hlavy a je jim špatně.",
+   "Může to být oxid uhelnatý, jedovatý plyn bez zápachu.",
+   "Adresa, patro a kolik nás je.",
+   "Kdo zůstal uvnitř nebo se neprobouzí."
+  ],
+  "nikdy": [
+   "Nikdy se nevracejte dovnitř, ani pro věci. Tenhle plyn nevidíte ani necítíte.",
+   "Nečekejte, že to přejde. Začíná to bolestí hlavy a může to skončit smrtí."
+  ],
+  "kroky": [
+   {
+    "t": "Vzbuďte všechny v bytě a vyveďte je ven.",
+    "proc": "Kdo spí nebo je zmatený, sám neuteče.",
+    "jinak": "Nemůžete chodit? Otevřete okno, u kterého neběží centrála, dýchejte u něj a volejte 112."
+   },
+   {
+    "t": "Venku zavolejte 112 a řekněte, kolika lidem je špatně.",
+    "jinak": "Nemáte telefon? Volejte na sousedy."
+   },
+   {
+    "t": "Neodpovídá někdo uvnitř? Řekněte to hned do telefonu.",
+    "proc": "Zachránce bez ochrany se může otrávit taky."
+   },
+   {
+    "t": "Zůstaňte venku, i když se vám uleví. Počkejte na záchranáře.",
+    "proc": "Venku příznaky slábnou, uvnitř se vrátí."
+   }
+  ],
+  "otazka": "Co dál?",
+  "volby": [
+   {
+    "t": "Neprobouzí se, už je venku",
+    "kam": "zdravi-nereaguje"
+   },
+   {
+    "t": "Nedovolám se",
+    "kam": "pomoc-nejde"
+   },
+   {
+    "t": "Běží centrála, gril nebo vařič",
+    "kam": "ohen-centrala"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "Hasiči Jihomoravského kraje: únik oxidu uhelnatého",
+    "url": "https://www.krizport.cz/system/files/files/download/16-unik-oxidu-uhelnateho-1.pdf",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Britská zdravotní služba: otrava oxidem uhelnatým",
+    "url": "https://www.nhs.uk/conditions/carbon-monoxide-poisoning/",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "ČT24: oxid uhelnatý z centrály v domě v Kunovicích",
+    "url": "https://ct24.ceskatelevize.cz/regiony/3544300-z-elektrocentraly-se-v-bytovem-dome-v-kunovicich-siril-oxid-uhelnaty-v-nemocnici",
+    "datum": "otevřeno 25. 12. 2026"
+   }
+  ]
+ },
+ "ohen-byt": {
+  "nadpis": "Hoří u mě v bytě",
+  "veta": "Jděte ven a zavřete za sebou dveře. Zvenku volejte 150.",
+  "volat": [
+   "150",
+   "112"
+  ],
+  "rekni": [
+   "Hoří v bytě.",
+   "Přesná adresa a patro.",
+   "Kdo zůstal uvnitř, i zvířata.",
+   "Moje jméno a číslo telefonu."
+  ],
+  "nikdy": [
+   "Nikdy se nevracejte dovnitř. Ani pro peníze, ani pro zvíře. Řekněte to hasičům.",
+   "Nikdy nejezděte výtahem.",
+   "Neschovávejte se do skříně. Hasiči vás nenajdou."
+  ],
+  "kroky": [
+   {
+    "t": "Zavolejte na všechny v bytě: „Hoří, ven!“"
+   },
+   {
+    "t": "Je tu kouř? Jděte při zemi, třeba po čtyřech.",
+    "proc": "U země je nejmíň kouře. Zabíjí hlavně kouř.",
+    "jinak": "Nemůžete po čtyřech? Skloňte se a dejte si látku přes nos a ústa."
+   },
+   {
+    "t": "Odejděte a zavřete za sebou dveře.",
+    "proc": "Zavřené dveře zdrží oheň a kouř.",
+    "jinak": "Nedostanete se ven? Vraťte se a vyberte „Nemůžu ven“."
+   },
+   {
+    "t": "Cestou bouchejte na sousedy a volejte: „Hoří!“"
+   },
+   {
+    "t": "Jděte po schodech dolů. Venku volejte 150.",
+    "jinak": "Nezvládnete schody? Volejte 150 hned a řekněte své patro."
+   },
+   {
+    "t": "Počkejte na hasiče a řekněte jim, kdo je uvnitř."
+   }
+  ],
+  "otazka": "Je to jinak?",
+  "volby": [
+   {
+    "t": "Nemůžu ven",
+    "kam": "ohen-nemuzu"
+   },
+   {
+    "t": "Hoří olej na plotně",
+    "kam": "ohen-olej"
+   },
+   {
+    "t": "Je to jen malý oheň",
+    "kam": "ohen-maly"
+   },
+   {
+    "t": "Hoří na mně oblečení",
+    "kam": "ohen-obleceni"
+   },
+   {
+    "t": "Už je uhašeno",
+    "kam": "ohen-potom"
+   },
+   {
+    "t": "Nedovolám se",
+    "kam": "pomoc-nejde"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "Hasiči ČR: bytové domy (archivní kopie)",
+    "url": "https://web.archive.org/web/20250413085705/https://hzscr.gov.cz/soubor/bytove-domy-pdf.aspx",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Hasiči Jihomoravského kraje: chování při požáru",
+    "url": "https://www.krizport.cz/pdf-generator/3209/single",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Hasiči Moravskoslezského kraje: požár v domě",
+    "url": "https://www.dh.cz/images/Dokumenty/ochrana-obyvatelstva/2aterialy-ke-stazeni/letaky-z-webu-hzs/Moravskoslezsky/pozarni-ochrana/skladacky/Pozar_v_dome.pdf",
+    "datum": "otevřeno 25. 12. 2026"
+   }
+  ]
+ },
+ "ohen-maly": {
+  "nadpis": "Je to jen malý oheň",
+  "veta": "Haste jen tehdy, když máte volnou cestu ven. Jinak odejděte a volejte 150.",
+  "volat": [
+   "150",
+   "112"
+  ],
+  "nikdy": [
+   "Nikdy nehaste vodou hořící olej ani přístroj v zásuvce.",
+   "Nikdy nezůstávejte, když oheň roste nebo přibývá kouř."
+  ],
+  "kroky": [
+   {
+    "t": "Stoupněte si tak, abyste měli dveře za zády.",
+    "proc": "Oheň vám nesmí zavřít cestu ven.",
+    "jinak": "Nechodíte dobře? Nehaste. Odejděte hned a volejte 150."
+   },
+   {
+    "t": "Haste hasicím přístrojem, když ho máte po ruce.",
+    "proc": "Zvládne i to, co voda nesmí.",
+    "jinak": "Nemáte přístroj? Hořící papír nebo látku můžete uhasit vodou."
+   },
+   {
+    "t": "Nejde to uhasit hned? Odejděte a zavřete dveře."
+   },
+   {
+    "t": "Zavolejte 150, i když jste oheň uhasili.",
+    "proc": "Každý požár se musí hasičům ohlásit."
+   }
+  ],
+  "otazka": "Povedlo se?",
+  "volby": [
+   {
+    "t": "Ano, je uhašeno",
+    "kam": "ohen-potom"
+   },
+   {
+    "t": "Ne, hoří dál",
+    "kam": "ohen-byt"
+   },
+   {
+    "t": "Nemůžu ven",
+    "kam": "ohen-nemuzu"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "Hasiči ČR: bytové domy (archivní kopie)",
+    "url": "https://web.archive.org/web/20250413085705/https://hzscr.gov.cz/soubor/bytove-domy-pdf.aspx",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Hasiči Jihomoravského kraje: chování při požáru",
+    "url": "https://www.krizport.cz/pdf-generator/3209/single",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Hasiči Jihomoravského kraje: předcházení požárům",
+    "url": "https://www.krizport.cz/pdf-generator/3208/single",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Preventivní leták V domě hoří",
+    "url": "https://www.dh.cz/images/Dokumenty/prevence/POOD/2019/digitalni/DT1---3---V-dom-ho-Klra-Vakov.pdf",
+    "datum": "2019, otevřeno 25. 12. 2026"
+   }
+  ]
+ },
+ "ohen-olej": {
+  "nadpis": "Hoří olej na plotně",
+  "veta": "Nelijte na to vodu. Vypněte plotnu. Přiklopte hrnec pokličkou.",
+  "volat": [
+   "150",
+   "112"
+  ],
+  "nikdy": [
+   "Nikdy nehaste hořící olej vodou. Vyšlehne plamen a popálí vás.",
+   "Nikdy hořící pánev nepřenášejte. Olej se vylije."
+  ],
+  "kroky": [
+   {
+    "t": "Vypněte plotnu.",
+    "jinak": "Nedosáhnete přes plamen? Nechte ji a jděte na další krok."
+   },
+   {
+    "t": "Přiklopte hrnec kovovou pokličkou nebo plechem.",
+    "proc": "Oheň bez vzduchu zhasne.",
+    "jinak": "Nemáte pokličku? Přikryjte ho mokrou, dobře vyždímanou utěrkou."
+   },
+   {
+    "t": "Neodkrývejte. Nechte hrnec úplně vychladnout.",
+    "proc": "Když dostane vzduch, vzplane znovu."
+   },
+   {
+    "t": "Hoří to dál? Odejděte, zavřete dveře a volejte 150."
+   }
+  ],
+  "otazka": "Co dál?",
+  "volby": [
+   {
+    "t": "Hoří to dál",
+    "kam": "ohen-byt"
+   },
+   {
+    "t": "Je uhašeno",
+    "kam": "ohen-potom"
+   },
+   {
+    "t": "Někdo se popálil",
+    "kam": "zdravi-popalenina"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "Hasiči Libereckého kraje: požár tuků a olejů (archivní kopie)",
+    "url": "https://web.archive.org/web/20251225220309/https://hzscr.gov.cz/soubor/letak-pozar-tuku-oleju-pdf.aspx",
+    "datum": "květen 2021, otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Hasiči Jihomoravského kraje: předcházení požárům",
+    "url": "https://www.krizport.cz/pdf-generator/3208/single",
+    "datum": "otevřeno 25. 12. 2026"
+   }
+  ]
+ },
+ "ohen-obleceni": {
+  "nadpis": "Hoří na mně oblečení",
+  "veta": "Neběhejte. Lehněte si na zem, chraňte si obličej a kutálejte se.",
+  "volat": [
+   "155",
+   "112"
+  ],
+  "nikdy": [
+   "Nikdy s hořícím oblečením neutíkejte. Oheň tím rozfoukáte."
+  ],
+  "kroky": [
+   {
+    "t": "Lehněte si a kutálejte se, dokud oheň nezhasne.",
+    "jinak": "Nemůžete si lehnout? Ať vás někdo zabalí do deky."
+   },
+   {
+    "t": "Hoří někdo jiný? Položte ho a přikryjte dekou.",
+    "proc": "Oheň bez vzduchu zhasne.",
+    "jinak": "Nemáte deku? Vezměte silný kabát. Umělá látka se nehodí, taví se."
+   },
+   {
+    "t": "Popálené místo hned chlaďte studenou vodou. Velkou popáleninu jen krátce.",
+    "proc": "Při dlouhém chlazení velké plochy tělo prochladne."
+   },
+   {
+    "t": "Přilepenou látku nestrhávejte. Volejte 155."
+   }
+  ],
+  "otazka": "Co dál?",
+  "volby": [
+   {
+    "t": "Ošetřit popáleninu",
+    "kam": "zdravi-popalenina"
+   },
+   {
+    "t": "Pořád hoří v bytě",
+    "kam": "ohen-byt"
+   },
+   {
+    "t": "Nedovolám se",
+    "kam": "pomoc-nejde"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "Hasiči Jihomoravského kraje: chování při požáru",
+    "url": "https://www.krizport.cz/pdf-generator/3209/single",
+    "datum": "otevřeno 25. 12. 2026"
+   }
+  ]
+ },
+ "ohen-kour": {
+  "nadpis": "Na chodbě je kouř",
+  "veta": "Zůstaňte v bytě. Zavřete dveře a ucpěte pod nimi mezeru. Volejte 150.",
+  "volat": [
+   "150",
+   "112"
+  ],
+  "rekni": [
+   "Na chodbě je kouř.",
+   "Přesná adresa a patro.",
+   "Kolik nás je v bytě, kdo z nás nechodí a že nemůžeme ven.",
+   "U kterého okna čekáme."
+  ],
+  "nikdy": [
+   "Nikdy nechoďte do hustého kouře. Po dvou až třech nadechnutích můžete omdlít.",
+   "Nikdy nejezděte výtahem."
+  ],
+  "kroky": [
+   {
+    "t": "Sáhněte na dveře hřbetem ruky, odspodu nahoru ke klice.",
+    "proc": "Horké dveře znamenají oheň hned za nimi."
+   },
+   {
+    "t": "Jsou horké, nebo je za nimi kouř? Nechte je zavřené.",
+    "jinak": "Jsou studené a chodba je bez kouře? Odejděte po schodech a zavírejte za sebou."
+   },
+   {
+    "t": "Zavolejte 150 a řekněte patro.",
+    "jinak": "Nejde to? Volejte z okna „Hoří!“ a bouchejte do topení."
+   },
+   {
+    "t": "Ucpěte mezeru pod dveřmi peřinou nebo ručníky. Namočte je.",
+    "proc": "Kouř se dostane i malou škvírou.",
+    "jinak": "Nedosáhnete na zem? Shoďte ke dveřím aspoň deku. Neteče voda? Stačí suchá látka."
+   },
+   {
+    "t": "Jděte k oknu nebo na balkon. Okno nechte jen trochu pootevřené.",
+    "jinak": "Jde oknem dovnitř kouř? Zavřete ho."
+   },
+   {
+    "t": "Do okna přivřete prostěradlo nebo jinou světlou látku.",
+    "proc": "Hasiči vás podle ní najdou."
+   },
+   {
+    "t": "Čekejte u okna na hasiče."
+   }
+  ],
+  "otazka": "Co dál?",
+  "volby": [
+   {
+    "t": "Kouř už jde do bytu, nebo nechodím",
+    "kam": "ohen-nemuzu"
+   },
+   {
+    "t": "Hoří i u mě",
+    "kam": "ohen-byt"
+   },
+   {
+    "t": "Někomu je špatně",
+    "kam": "zdravi"
+   },
+   {
+    "t": "Nedovolám se",
+    "kam": "pomoc-nejde"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "Hasiči Jihomoravského kraje: chování při požáru",
+    "url": "https://www.krizport.cz/pdf-generator/3209/single",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Hasiči Moravskoslezského kraje: požár v domě",
+    "url": "https://www.dh.cz/images/Dokumenty/ochrana-obyvatelstva/2aterialy-ke-stazeni/letaky-z-webu-hzs/Moravskoslezsky/pozarni-ochrana/skladacky/Pozar_v_dome.pdf",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Hasiči ČR: jak kontaktovat linku 112",
+    "url": "https://www.hzscr.gov.cz/rady-obyvatelstvu/soubory/T%C3%ADs%C5%88ov%C3%A1%20linka%20112%20-%20Jak%20spr%C3%A1vn%C4%9B%20kontaktovat%20linku%20112.pdf",
+    "datum": "otevřeno 25. 12. 2026"
+   }
+  ]
+ },
+ "ohen-nemuzu": {
+  "nadpis": "Hoří a nemůžu ven",
+  "veta": "Zavřete se v místnosti s oknem. Volejte 150. Řekněte, že nemůžete ven.",
+  "volat": [
+   "150",
+   "112"
+  ],
+  "rekni": [
+   "Hoří a nemůžu ven.",
+   "Kolik nás tu je a kdo z nás nechodí.",
+   "Adresa, patro a na kterou stranu mám okno."
+  ],
+  "nikdy": [
+   "Nikdy se neschovávejte do skříně. Hasiči vás nenajdou.",
+   "Neotvírejte horké dveře. Hoří za nimi."
+  ],
+  "kroky": [
+   {
+    "t": "Zavřete dveře mezi sebou a kouřem.",
+    "proc": "Každé zavřené dveře vám dají čas."
+   },
+   {
+    "t": "Zavolejte 150. Řekněte patro a že nemůžete chodit.",
+    "jinak": "Nemáte telefon? Volejte z okna „Hoří!“ a bouchejte do topení nebo do zdi."
+   },
+   {
+    "t": "Ucpěte mezeru pod dveřmi dekou, polštářem nebo oblečením.",
+    "jinak": "Nedosáhnete na zem? Shoďte ke dveřím aspoň deku."
+   },
+   {
+    "t": "Buďte u okna. Nechte ho jen trochu pootevřené.",
+    "proc": "Venku je čistší vzduch.",
+    "jinak": "Jde oknem dovnitř kouř? Zavřete ho."
+   },
+   {
+    "t": "Dejte si přes nos a ústa látku, nejlépe vlhkou. Držte se nízko.",
+    "proc": "U země je kouře nejmíň.",
+    "jinak": "Jste na vozíku nebo v posteli? Skloňte hlavu co nejníž."
+   },
+   {
+    "t": "Přivřete do okna světlou látku. V noci sviťte baterkou.",
+    "proc": "Hasiči vás podle toho najdou."
+   }
+  ],
+  "otazka": "Co dál?",
+  "volby": [
+   {
+    "t": "Cesta je zase bez kouře",
+    "p": "Jak bezpečně odejít",
+    "kam": "ohen-byt"
+   },
+   {
+    "t": "Hoří na mně oblečení",
+    "kam": "ohen-obleceni"
+   },
+   {
+    "t": "Špatně se mi dýchá",
+    "kam": "zdravi-dech"
+   },
+   {
+    "t": "Nedovolám se",
+    "kam": "pomoc-nejde"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "Hasiči Jihomoravského kraje: chování při požáru",
+    "url": "https://www.krizport.cz/pdf-generator/3209/single",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Hasiči Moravskoslezského kraje: požár v domě",
+    "url": "https://www.dh.cz/images/Dokumenty/ochrana-obyvatelstva/2aterialy-ke-stazeni/letaky-z-webu-hzs/Moravskoslezsky/pozarni-ochrana/skladacky/Pozar_v_dome.pdf",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Hasiči Jihomoravského kraje: rady k povodním",
+    "url": "https://www.krizport.cz/rady/rady-pro-obcany-povodne",
+    "datum": "otevřeno 25. 12. 2026"
+   }
+  ]
+ },
+ "ohen-centrala": {
+  "nadpis": "Centrála, gril nebo vařič doma",
+  "veta": "Běží centrála v domě nebo na balkoně? Všichni ven a volejte 112. Bolí vás hlava? Také hned ven.",
+  "nikdy": [
+   "Nikdy nepouštějte centrálu ani gril v bytě, sklepě, garáži, na chodbě ani na balkoně. Jedovatý plyn necítíte.",
+   "Nikdy netopte sporákem ani troubou."
+  ],
+  "kroky": [
+   {
+    "t": "Běží vám teď v domě nebo na balkoně? Jděte všichni ven a volejte 112. Po cestě ji vypněte, když je na dosah.",
+    "proc": "V Kunovicích poslala centrála v domě 12 lidí do nemocnice.",
+    "jinak": "Nemůžete ven? Zavřete dveře k centrále. Otevřete okno na druhé straně bytu, dýchejte u něj a volejte 112."
+   },
+   {
+    "t": "Když jdete ven, bouchněte cestou sousedům na dveře: „Ven, jedovatý plyn!“ Do jiných pater ani zpátky nechoďte.",
+    "proc": "Plyn se dostane i k sousedům.",
+    "jinak": "Nezdržujte se. Řekněte o sousedech do telefonu 112."
+   },
+   {
+    "t": "Centrála patří jen ven, aspoň 6 metrů od oken a dveří.",
+    "proc": "Výfuk jinak natáhne oknem dovnitř.",
+    "jinak": "Nemáte kam ji dát? Nepouštějte ji."
+   },
+   {
+    "t": "Gril a vařič na uhlí nebo na plyn používejte jen venku.",
+    "jinak": "Nemůžete ven? Jezte studené jídlo."
+   },
+   {
+    "t": "Pořiďte si hlásič oxidu uhelnatého na baterie.",
+    "proc": "Je to jedovatý plyn bez zápachu. Hlásič ho pozná, vy ne."
+   }
+  ],
+  "otazka": "Co dál?",
+  "volby": [
+   {
+    "t": "Bolí nás hlava, je nám špatně",
+    "kam": "ohen-co"
+   },
+   {
+    "t": "Jak bezpečně vařit",
+    "kam": "#plan/vareni-bez-proudu"
+   },
+   {
+    "t": "Jak se zahřát",
+    "kam": "#plan/teplo-v-jedne-mistnosti"
+   },
+   {
+    "t": "Jak na centrálu",
+    "kam": "#plan/nouzova-elektrina"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "Hasiči Jihomoravského kraje: únik oxidu uhelnatého",
+    "url": "https://www.krizport.cz/system/files/files/download/16-unik-oxidu-uhelnateho-1.pdf",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Hasiči Jihomoravského kraje: nebezpečné látky",
+    "url": "https://www.krizport.cz/rady/chytre-blondynky-radi/nebezpecne-latky",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "ČT24: oxid uhelnatý z centrály v domě v Kunovicích",
+    "url": "https://ct24.ceskatelevize.cz/regiony/3544300-z-elektrocentraly-se-v-bytovem-dome-v-kunovicich-siril-oxid-uhelnaty-v-nemocnici",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Ready.gov (USA): výpadek proudu a centrály",
+    "url": "https://www.ready.gov/power-outages",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Britská zdravotní služba: otrava oxidem uhelnatým",
+    "url": "https://www.nhs.uk/conditions/carbon-monoxide-poisoning/",
+    "datum": "otevřeno 25. 12. 2026"
+   }
+  ],
+  "volat": [
+   "112",
+   "155"
+  ],
+  "rekni": [
+   "V domě běžela centrála, gril nebo vařič.",
+   "Může to být oxid uhelnatý, jedovatý plyn bez zápachu.",
+   "Adresa, patro, kolik nás je a kdo zůstal uvnitř."
+  ]
+ },
+ "ohen-potom": {
+  "nadpis": "Už je uhašeno",
+  "veta": "Zavolejte 150, i když už nehoří. Elektřinu ani plyn nezapínejte.",
+  "volat": [
+   "150",
+   "112"
+  ],
+  "rekni": [
+   "Hořelo u nás a oheň je uhašený.",
+   "Adresa a patro.",
+   "Jestli je někdo popálený nebo se nadýchal kouře."
+  ],
+  "kroky": [
+   {
+    "t": "Zavolejte 150.",
+    "proc": "Každý požár se musí ohlásit, i uhašený."
+   },
+   {
+    "t": "Elektřinu a plyn nechte vypnuté, dokud je neprohlédne odborník."
+   },
+   {
+    "t": "Nadýchal se někdo kouře nebo se popálil? Volejte 155."
+   }
+  ],
+  "otazka": "Co dál?",
+  "volby": [
+   {
+    "t": "Hoří to znovu",
+    "kam": "ohen-byt"
+   },
+   {
+    "t": "Někomu je špatně",
+    "kam": "zdravi"
+   },
+   {
+    "t": "Nemám kde být",
+    "kam": "odejit-kam"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "Hasiči Jihomoravského kraje: chování při požáru",
+    "url": "https://www.krizport.cz/pdf-generator/3209/single",
+    "datum": "otevřeno 25. 12. 2026"
+   }
+  ]
+ }
+}

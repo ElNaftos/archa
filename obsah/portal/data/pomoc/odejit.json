@@ -1,0 +1,1713 @@
+{
+ "odejit": {
+  "nadpis": "Houká siréna nebo mám odejít",
+  "veta": "Vyberte, co se děje. Hned ukážeme první krok.",
+  "otazka": "Co se děje?",
+  "volby": [
+   {
+    "t": "Houká siréna",
+    "kam": "odejit-sirena"
+   },
+   {
+    "t": "Přichází voda",
+    "p": "Povodeň, stoupá řeka nebo potok",
+    "kam": "odejit-voda"
+   },
+   {
+    "t": "Vyzvali mě, ať odejdu",
+    "kam": "odejit-vyzva"
+   },
+   {
+    "t": "Unikla chemikálie",
+    "p": "Cizí ostrý zápach nebo oblak",
+    "kam": "odejit-chemie"
+   },
+   {
+    "t": "Slyším výbuchy nebo střelbu",
+    "p": "Nebo rozhlas hlásí letecký poplach",
+    "kam": "odejit-vybuchy"
+   },
+   {
+    "t": "Něco jiného",
+    "p": "Blízký nechce odejít, chci se vrátit",
+    "kam": "odejit-dalsi"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "72 hodin (Ministerstvo vnitra): kam se ukrýt",
+    "url": "https://www.72h.gov.cz/cs/ukryt",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "72 hodin (Ministerstvo vnitra): evakuace",
+    "url": "https://www.72h.gov.cz/cs/evakuace",
+    "datum": "otevřeno 25. 12. 2026"
+   }
+  ]
+ },
+ "odejit-dalsi": {
+  "nadpis": "Odchod a návrat",
+  "veta": "Vyberte, co potřebujete.",
+  "otazka": "Co potřebujete?",
+  "volby": [
+   {
+    "t": "Můj blízký nechce odejít",
+    "kam": "odejit-nechce"
+   },
+   {
+    "t": "Můžu se vrátit domů?",
+    "kam": "odejit-navrat"
+   },
+   {
+    "t": "Sám nebo sama to nezvládnu",
+    "kam": "odejit-nezvladnu"
+   },
+   {
+    "t": "Co si vzít s sebou",
+    "kam": "odejit-co-vzit"
+   },
+   {
+    "t": "Kam můžu jít",
+    "kam": "odejit-kam"
+   },
+   {
+    "t": "Zpět",
+    "kam": "odejit"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "72 hodin (Ministerstvo vnitra): evakuace",
+    "url": "https://www.72h.gov.cz/cs/evakuace",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Hasiči Jihomoravského kraje: evakuace",
+    "url": "https://www.krizport.cz/rady/chytre-blondynky-radi/evakuace",
+    "datum": "otevřeno 25. 12. 2026"
+   }
+  ]
+ },
+ "odejit-sirena": {
+  "nadpis": "Houká siréna",
+  "veta": "Jděte do nejbližší budovy a zavřete okna. Hrozí u vás povodeň? Jděte výš.",
+  "otazka": "Jak houká?",
+  "volby": [
+   {
+    "t": "Tón stoupá a klesá",
+    "p": "Trvá něco přes dvě minuty",
+    "kam": "odejit-sirena-kolisava"
+   },
+   {
+    "t": "Rovný tón ve středu v poledne",
+    "p": "První středa v měsíci",
+    "kam": "odejit-sirena-zkouska"
+   },
+   {
+    "t": "Zní jako „hó-ří“",
+    "p": "Trvá minutu",
+    "kam": "odejit-sirena-pozar"
+   },
+   {
+    "t": "Nevím, nebo už dohoukala",
+    "kam": "odejit-sirena-kolisava"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "72 hodin (Ministerstvo vnitra): kam se ukrýt",
+    "url": "https://www.72h.gov.cz/cs/ukryt",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Ministerstvo vnitra: varování před hrozícím nebezpečím",
+    "url": "https://www.72h.gov.cz/public/files/2025-09/KPS-Varovani-pred-hrozicim-nebezpecim-v1.0.pdf",
+    "datum": "září 2025, otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Hasiči Jihomoravského kraje: varování obyvatelstva",
+    "url": "https://www.krizport.cz/rady/chytre-blondynky-radi/varovani-obyvatelstva",
+    "datum": "otevřeno 25. 12. 2026"
+   }
+  ]
+ },
+ "odejit-sirena-kolisava": {
+  "nadpis": "Siréna varuje před nebezpečím",
+  "veta": "Jděte do nejbližší budovy a zavřete okna. Hrozí povodeň? Jděte výš.",
+  "nikdy": [
+   "Nikdy nechoďte do sklepa, dokud nevíte, co hrozí. Voda i většina chemikálií tečou dolů."
+  ],
+  "kroky": [
+   {
+    "t": "Jste venku? Jděte do nejbližší pevné budovy.",
+    "proc": "Auto ani zastávka vás neochrání.",
+    "jinak": "Nechodíte dobře? Požádejte prvního člověka, ať vás vezme dovnitř."
+   },
+   {
+    "t": "Bydlíte u vody nebo hrozí povodeň? Jděte hned na kopec nebo do vyššího patra.",
+    "proc": "Při povodni je zavřený byt v přízemí past.",
+    "jinak": "Nezvládnete schody? Volejte sousedy a pak 112."
+   },
+   {
+    "t": "Nehrozí voda? Zavřete okna a dveře. Vypněte větrání a klimatizaci.",
+    "proc": "Ve vzduchu může být jedovatá látka."
+   },
+   {
+    "t": "Zapněte rádio a nalaďte Radiožurnál. Poslouchejte i hlášení obce.",
+    "proc": "Teprve tam řeknou, co se děje.",
+    "jinak": "Nemáte rádio? Zeptejte se souseda."
+   },
+   {
+    "t": "Řekněte to sousedům, hlavně starým, nemocným a neslyšícím.",
+    "jinak": "Nemůžete ven? Zaklepejte na zeď."
+   },
+   {
+    "t": "Zůstaňte uvnitř, dokud neřeknou, co dál. Kvůli dotazům na 112 nevolejte.",
+    "proc": "Linka musí být volná pro ty, komu jde o život."
+   }
+  ],
+  "otazka": "Už víte, co hrozí?",
+  "volby": [
+   {
+    "t": "Povodeň",
+    "kam": "odejit-voda"
+   },
+   {
+    "t": "Unikla chemikálie",
+    "kam": "odejit-chemie"
+   },
+   {
+    "t": "Slyším výbuchy nebo střelbu",
+    "kam": "odejit-vybuchy"
+   },
+   {
+    "t": "Mám odejít",
+    "kam": "odejit-vyzva"
+   },
+   {
+    "t": "Nevím, chci naladit rádio",
+    "kam": "#radio"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "72 hodin (Ministerstvo vnitra): kam se ukrýt",
+    "url": "https://www.72h.gov.cz/cs/ukryt",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Ministerstvo vnitra: varování před hrozícím nebezpečím",
+    "url": "https://www.72h.gov.cz/public/files/2025-09/KPS-Varovani-pred-hrozicim-nebezpecim-v1.0.pdf",
+    "datum": "září 2025, otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Hasiči Jihomoravského kraje: varování obyvatelstva",
+    "url": "https://www.krizport.cz/rady/chytre-blondynky-radi/varovani-obyvatelstva",
+    "datum": "otevřeno 25. 12. 2026"
+   }
+  ]
+ },
+ "odejit-sirena-zkouska": {
+  "nadpis": "Nejspíš je to zkouška",
+  "veta": "Rovný tón první středu v měsíci ve 12 hodin je zkouška. Nemusíte dělat nic.",
+  "kroky": [
+   {
+    "t": "Podívejte se na hodiny a do kalendáře.",
+    "jinak": "Nemáte je? Zeptejte se souseda nebo pusťte rádio."
+   },
+   {
+    "t": "Sedí den i hodina a tón je rovný? Je to zkouška."
+   },
+   {
+    "t": "Nesedí to, nebo tón stoupá a klesá? Berte to vážně."
+   }
+  ],
+  "otazka": "Sedí to?",
+  "volby": [
+   {
+    "t": "Ano, je to zkouška",
+    "kam": "domu"
+   },
+   {
+    "t": "Ne, nebo nevím",
+    "kam": "odejit-sirena-kolisava"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "Ministerstvo vnitra: varování před hrozícím nebezpečím",
+    "url": "https://www.72h.gov.cz/public/files/2025-09/KPS-Varovani-pred-hrozicim-nebezpecim-v1.0.pdf",
+    "datum": "září 2025, otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "72 hodin (Ministerstvo vnitra): kam se ukrýt",
+    "url": "https://www.72h.gov.cz/cs/ukryt",
+    "datum": "otevřeno 25. 12. 2026"
+   }
+  ]
+ },
+ "odejit-sirena-pozar": {
+  "nadpis": "Siréna svolává hasiče",
+  "veta": "Tón, který zní jako „hó-ří“, svolává hasiče. Nehoří-li u vás, nemusíte dělat nic.",
+  "kroky": [
+   {
+    "t": "Podívejte se na chodbu a z okna, jestli není blízko kouř nebo oheň.",
+    "jinak": "Nevidíte ven? Zeptejte se souseda."
+   }
+  ],
+  "otazka": "Je u vás kouř nebo oheň?",
+  "volby": [
+   {
+    "t": "Ano",
+    "kam": "ohen"
+   },
+   {
+    "t": "Ne",
+    "kam": "domu"
+   },
+   {
+    "t": "Tón stoupá a klesá",
+    "kam": "odejit-sirena-kolisava"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "Ministerstvo vnitra: varování před hrozícím nebezpečím",
+    "url": "https://www.72h.gov.cz/public/files/2025-09/KPS-Varovani-pred-hrozicim-nebezpecim-v1.0.pdf",
+    "datum": "září 2025, otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Hasiči Jihomoravského kraje: varování obyvatelstva",
+    "url": "https://www.krizport.cz/rady/chytre-blondynky-radi/varovani-obyvatelstva",
+    "datum": "otevřeno 25. 12. 2026"
+   }
+  ]
+ },
+ "odejit-vyzva": {
+  "nadpis": "Vyzvali mě, ať odejdu",
+  "veta": "Odejděte, i když ještě nic nevidíte. Vezměte léky, doklady a telefon. Zamkněte.",
+  "nikdy": [
+   "Nikdy se nevracejte pro zapomenuté věci."
+  ],
+  "kroky": [
+   {
+    "t": "Vezměte léky, brýle, doklady, peníze, telefon s nabíječkou a klíče.",
+    "jinak": "Musíte ven hned? Vezměte jen telefon a léky."
+   },
+   {
+    "t": "Oblečte se teple a vezměte si pevné boty."
+   },
+   {
+    "t": "Uhaste kamna. Vypněte spotřebiče, jen ledničku a mrazák nechte. Zavřete okna.",
+    "jinak": "Cítíte plyn? Na nic nesahejte a jděte ven."
+   },
+   {
+    "t": "Zavřete hlavní uzávěr vody a plynu.",
+    "jinak": "Nevíte, kde je, nebo na něj nedosáhnete? Nechte ho a jděte."
+   },
+   {
+    "t": "Zaklepejte na sousedy, jestli o tom vědí.",
+    "proc": "Někdo výzvu neslyšel nebo potřebuje pomoc."
+   },
+   {
+    "t": "Zamkněte a na dveře dejte lístek, kam jdete.",
+    "proc": "Hasiči vás pak nebudou hledat uvnitř."
+   },
+   {
+    "t": "Jděte tam, kam vás poslali. Řekněte tam své jméno.",
+    "proc": "Zapíšou vás a rodina vás najde.",
+    "jinak": "Nemáte auto? Obec posílá autobusy z místa, kde se lidé scházejí."
+   }
+  ],
+  "otazka": "S čím poradit?",
+  "volby": [
+   {
+    "t": "Sám nebo sama to nezvládnu",
+    "kam": "odejit-nezvladnu"
+   },
+   {
+    "t": "Co si vzít s sebou",
+    "kam": "odejit-co-vzit"
+   },
+   {
+    "t": "Co napsat na lístek",
+    "kam": "odejit-listek"
+   },
+   {
+    "t": "Mám psa nebo kočku",
+    "kam": "odejit-zvire"
+   },
+   {
+    "t": "Kam můžu jít",
+    "kam": "odejit-kam"
+   },
+   {
+    "t": "Celý plán odchodu",
+    "kam": "#plan/evakuace-autem-pesky"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "72 hodin (Ministerstvo vnitra): evakuace",
+    "url": "https://www.72h.gov.cz/cs/evakuace",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Hasiči Jihomoravského kraje: evakuace",
+    "url": "https://www.krizport.cz/rady/chytre-blondynky-radi/evakuace",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "ČT24: evakuace jsou povinné",
+    "url": "https://ct24.ceskatelevize.cz/clanek/domaci/evakuace-jsou-povinne-o-majetek-se-lide-nemuseji-bat-353036",
+    "datum": "15. 9. 2024, otevřeno 25. 12. 2026"
+   }
+  ]
+ },
+ "odejit-co-vzit": {
+  "nadpis": "Co si vzít s sebou",
+  "veta": "Nejdřív léky, doklady a telefon. Zbytek jen když je čas.",
+  "kroky": [
+   {
+    "t": "Léky na týden a brýle. I naslouchátko a hůl, máte-li je."
+   },
+   {
+    "t": "Občanku, kartičku pojišťovny, peníze a klíče."
+   },
+   {
+    "t": "Telefon s nabíječkou. Důležitá čísla napište na papír.",
+    "proc": "Vybitý telefon vám číslo neukáže."
+   },
+   {
+    "t": "Vodu a jídlo na jeden den."
+   },
+   {
+    "t": "Teplé oblečení, pevné boty, pláštěnku a deku."
+   },
+   {
+    "t": "Baterku a malé rádio."
+   },
+   {
+    "t": "Na tašku napište jméno a telefon. Lístek s adresou si dejte i do kapsy.",
+    "proc": "Pomůže to, když se zavazadlo ztratí nebo je vám zle.",
+    "jinak": "Neunesete tašku? Vezměte jen léky, doklady a telefon."
+   }
+  ],
+  "otazka": "Co dál?",
+  "volby": [
+   {
+    "t": "Co napsat na lístek",
+    "kam": "odejit-listek"
+   },
+   {
+    "t": "Mám psa nebo kočku",
+    "kam": "odejit-zvire"
+   },
+   {
+    "t": "Zpět k odchodu",
+    "kam": "odejit-vyzva"
+   },
+   {
+    "t": "Celé zavazadlo",
+    "kam": "#postup/zavazadlo"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "72 hodin (Ministerstvo vnitra): evakuace",
+    "url": "https://www.72h.gov.cz/cs/evakuace",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Hasiči Jihomoravského kraje: evakuace",
+    "url": "https://www.krizport.cz/rady/chytre-blondynky-radi/evakuace",
+    "datum": "otevřeno 25. 12. 2026"
+   }
+  ]
+ },
+ "odejit-listek": {
+  "nadpis": "Lístek na dveře",
+  "veta": "Napište, kdo odešel, kdy a kam. Přidejte telefon. Přilepte ho na dveře bytu.",
+  "kroky": [
+   {
+    "t": "Napište: „Odešli jsme v 15 hodin. Jsme u dcery, Dlouhá 5.“",
+    "proc": "Hasiči vás pak nebudou hledat uvnitř."
+   },
+   {
+    "t": "Přidejte jména všech a telefon na sebe nebo na rodinu."
+   },
+   {
+    "t": "Lístek nechte, i když odcházíte sami k příbuzným.",
+    "proc": "Obec o vás jinak neví."
+   },
+   {
+    "t": "Bojíte se zlodějů? Dejte stejný lístek sousedovi a řekněte to obci.",
+    "jinak": "Soused odchází taky? Řekněte to hasičům nebo na místě, kam jdete."
+   }
+  ],
+  "otazka": "Co dál?",
+  "volby": [
+   {
+    "t": "Kam můžu jít",
+    "kam": "odejit-kam"
+   },
+   {
+    "t": "Zpět k odchodu",
+    "kam": "odejit-vyzva"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "72 hodin (Ministerstvo vnitra): evakuace",
+    "url": "https://www.72h.gov.cz/cs/evakuace",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Hasiči Jihomoravského kraje: evakuace",
+    "url": "https://www.krizport.cz/rady/chytre-blondynky-radi/evakuace",
+    "datum": "otevřeno 25. 12. 2026"
+   }
+  ]
+ },
+ "odejit-zvire": {
+  "nadpis": "Mám psa nebo kočku",
+  "veta": "Vezměte zvíře s sebou. Dejte ho na vodítko nebo do přepravky. Nezdržujte se hledáním.",
+  "nikdy": [
+   "Nikdy se pro zvíře nevracejte do vody ani do ohně. Řekněte o něm hasičům."
+  ],
+  "kroky": [
+   {
+    "t": "Psovi dejte vodítko a náhubek. Kočku dejte do přepravky.",
+    "jinak": "Nemáte přepravku? Zeptejte se sousedů."
+   },
+   {
+    "t": "Vezměte krmivo, misku, léky a očkovací průkaz."
+   },
+   {
+    "t": "Zeptejte se, jestli tam zvíře vezmou.",
+    "proc": "Každé ubytování zvířata nepřijme.",
+    "jinak": "Nevezmou ho? Zavolejte příbuzným nebo známým mimo ohrožené místo."
+   },
+   {
+    "t": "Rybičky a podobná zvířata nechte doma s vodou a potravou."
+   }
+  ],
+  "otazka": "Co dál?",
+  "volby": [
+   {
+    "t": "Kam můžu jít",
+    "kam": "odejit-kam"
+   },
+   {
+    "t": "Zpět k odchodu",
+    "kam": "odejit-vyzva"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "72 hodin (Ministerstvo vnitra): evakuace",
+    "url": "https://www.72h.gov.cz/cs/evakuace",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Hasiči Jihomoravského kraje: evakuace",
+    "url": "https://www.krizport.cz/rady/chytre-blondynky-radi/evakuace",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Hasiči Jihomoravského kraje: rady k povodním",
+    "url": "https://www.krizport.cz/rady/rady-pro-obcany-povodne",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "ČT24: evakuace jsou povinné",
+    "url": "https://ct24.ceskatelevize.cz/clanek/domaci/evakuace-jsou-povinne-o-majetek-se-lide-nemuseji-bat-353036",
+    "datum": "15. 9. 2024, otevřeno 25. 12. 2026"
+   }
+  ]
+ },
+ "odejit-kam": {
+  "nadpis": "Kam můžu jít",
+  "veta": "Jděte k rodině, ke známým, nebo na místo, které určila obec.",
+  "kroky": [
+   {
+    "t": "Zavolejte někomu, kdo bydlí mimo ohrožené místo.",
+    "jinak": "Nedovoláte se? Jděte na místo, které určila obec."
+   },
+   {
+    "t": "Řekněte: „Musím z bytu. Můžu dnes přespat u vás?“"
+   },
+   {
+    "t": "Nemáte ke komu? Zeptejte se hasičů, policie nebo obce, kde je ubytování."
+   },
+   {
+    "t": "Řekněte obci, kde budete.",
+    "proc": "Nikdo vás pak nebude hledat ve vodě."
+   }
+  ],
+  "otazka": "Co dál?",
+  "volby": [
+   {
+    "t": "Nemám odvoz nebo nechodím",
+    "kam": "odejit-nezvladnu"
+   },
+   {
+    "t": "Co napsat na lístek",
+    "kam": "odejit-listek"
+   },
+   {
+    "t": "Ukázat mapu",
+    "kam": "#mapa"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "72 hodin (Ministerstvo vnitra): evakuace",
+    "url": "https://www.72h.gov.cz/cs/evakuace",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Hasiči Jihomoravského kraje: evakuace",
+    "url": "https://www.krizport.cz/rady/chytre-blondynky-radi/evakuace",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Hasiči Jihomoravského kraje: rady k povodním",
+    "url": "https://www.krizport.cz/rady/rady-pro-obcany-povodne",
+    "datum": "otevřeno 25. 12. 2026"
+   }
+  ]
+ },
+ "odejit-nezvladnu": {
+  "nadpis": "Sám nebo sama to nezvládnu",
+  "veta": "Zavolejte 112. Řekněte, že máte odejít a nemůžete chodit. Do okna dejte bílou látku.",
+  "volat": [
+   "112",
+   "150"
+  ],
+  "rekni": [
+   "Máme odejít a já to sám nebo sama nezvládnu.",
+   "Nechodím, nebo chodím jen s pomocí.",
+   "Adresa, patro a jméno na dveřích.",
+   "Nejde výtah."
+  ],
+  "kroky": [
+   {
+    "t": "Zaklepejte nebo zavolejte na sousedy: „Pomozte mi dolů.“",
+    "jinak": "Nikdo neotvírá? Volejte rovnou 112."
+   },
+   {
+    "t": "Zavolejte 112 nebo 150 a řekněte, že potřebujete odnést."
+   },
+   {
+    "t": "Bílý ručník nebo prostěradlo vyvěste z okna nebo na kliku dveří.",
+    "proc": "Záchranáři podle něj poznají, že potřebujete pomoc.",
+    "jinak": "Je tma? Sviťte z okna baterkou."
+   },
+   {
+    "t": "Připravte si léky, doklady, telefon a hůl na jedno místo."
+   },
+   {
+    "t": "Odemkněte dveře bytu a čekejte blízko nich.",
+    "jinak": "Stoupá voda? Čekejte co nejvýš, u okna."
+   }
+  ],
+  "otazka": "Co dál?",
+  "volby": [
+   {
+    "t": "Nedovolám se",
+    "kam": "pomoc-nejde"
+   },
+   {
+    "t": "Stoupá ke mně voda",
+    "kam": "odejit-voda-uveznen"
+   },
+   {
+    "t": "Je tu kouř",
+    "kam": "ohen-nemuzu"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "Hasiči Jihomoravského kraje: rady k povodním",
+    "url": "https://www.krizport.cz/rady/rady-pro-obcany-povodne",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Hasiči Jihomoravského kraje: leták povodně",
+    "url": "https://www.krizport.cz/system/files/files/download/08-povodne.pdf",
+    "datum": "2016, otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "72 hodin (Ministerstvo vnitra): evakuace",
+    "url": "https://www.72h.gov.cz/cs/evakuace",
+    "datum": "otevřeno 25. 12. 2026"
+   }
+  ]
+ },
+ "odejit-voda": {
+  "nadpis": "Přichází voda",
+  "veta": "Nečekejte a jděte výš. Do vody nevstupujte. Věci nechte být.",
+  "nikdy": [
+   "Nikdy nechoďte ani nejezděte vodou, která teče přes cestu. Strhne vás i mělká.",
+   "Nikdy nechoďte do sklepa ani do garáže pro auto nebo věci.",
+   "Nikdy se nevracejte, když voda klesne. Může přijít další vlna."
+  ],
+  "otazka": "Kde jste?",
+  "volby": [
+   {
+    "t": "Bydlím dole",
+    "p": "Přízemí, první patro nebo domek",
+    "kam": "odejit-voda-dole"
+   },
+   {
+    "t": "Bydlím výš",
+    "kam": "odejit-voda-vys"
+   },
+   {
+    "t": "Kolem domu už je voda",
+    "kam": "odejit-voda-uveznen",
+    "p": "Nebo se ven nedostanu"
+   },
+   {
+    "t": "Jsem venku nebo v autě",
+    "kam": "odejit-voda-venku"
+   },
+   {
+    "t": "Sám nebo sama to nezvládnu",
+    "kam": "odejit-nezvladnu"
+   },
+   {
+    "t": "Voda klesla, můžu domů?",
+    "kam": "odejit-navrat"
+   },
+   {
+    "t": "Celý plán povodně",
+    "kam": "#plan/povoden"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "Hasiči Jihomoravského kraje: rady k povodním",
+    "url": "https://www.krizport.cz/rady/rady-pro-obcany-povodne",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Hasiči Jihomoravského kraje: leták povodně",
+    "url": "https://www.krizport.cz/system/files/files/download/08-povodne.pdf",
+    "datum": "2016, otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Hasiči ČR: povodně (archivní kopie)",
+    "url": "https://web.archive.org/web/20250413213355/https://hzscr.gov.cz/soubor/povodne-pdf.aspx",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Ready.gov (USA): povodně",
+    "url": "https://www.ready.gov/floods",
+    "datum": "otevřeno 25. 12. 2026"
+   }
+  ]
+ },
+ "odejit-voda-dole": {
+  "nadpis": "Voda a bydlím dole",
+  "veta": "Je cesta od domu suchá? Odejděte hned na kopec. Není, nebo to nevidíte? Zůstaňte uvnitř a jděte co nejvýš.",
+  "nikdy": [
+   "Nikdy nechoďte do sklepa.",
+   "Nesahejte na elektřinu, když stojíte ve vodě."
+  ],
+  "kroky": [
+   {
+    "t": "Vezměte léky, doklady a telefon. Nic dalšího nehledejte.",
+    "jinak": "Nemáte je po ruce? Nechte je být."
+   },
+   {
+    "t": "Podívejte se z okna. Je celá cesta na kopec suchá?",
+    "proc": "Ve vodě neuvidíte díry ani proud. Strhne vás i mělká.",
+    "jinak": "Je tam voda, nebo je tma? Nechoďte ven. Jděte všichni do nejvyššího patra a volejte 112. Dům nemá patro? Řekněte to hned do telefonu."
+   },
+   {
+    "t": "Bouchněte na sousedy: „Voda, pojďte výš!“"
+   },
+   {
+    "t": "Je ještě sucho? Vypněte hlavní vypínač a zavřete plyn.",
+    "jinak": "Je tam voda, nebo to nestihnete? Nechte to být."
+   },
+   {
+    "t": "Jděte na kopec, pryč od řeky a potoka.",
+    "jinak": "Nedojdete? Jděte k sousedům do vyššího patra. Schody nejdou? Volejte 112."
+   },
+   {
+    "t": "Zůstaňte nahoře, dokud hasiči neřeknou, že je bezpečno."
+   }
+  ],
+  "otazka": "Co dál?",
+  "volby": [
+   {
+    "t": "Kolem domu už je voda",
+    "p": "Nebo cestu nevidím",
+    "kam": "odejit-voda-uveznen"
+   },
+   {
+    "t": "Sám nebo sama to nezvládnu",
+    "kam": "odejit-nezvladnu"
+   },
+   {
+    "t": "Můj blízký nechce odejít",
+    "kam": "odejit-nechce"
+   },
+   {
+    "t": "Co napsat na lístek",
+    "kam": "odejit-listek"
+   },
+   {
+    "t": "Nedovolám se",
+    "kam": "pomoc-nejde"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "Hasiči Jihomoravského kraje: rady k povodním",
+    "url": "https://www.krizport.cz/rady/rady-pro-obcany-povodne",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Hasiči Jihomoravského kraje: leták povodně",
+    "url": "https://www.krizport.cz/system/files/files/download/08-povodne.pdf",
+    "datum": "2016, otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Hasiči ČR: povodně (archivní kopie)",
+    "url": "https://web.archive.org/web/20250413213355/https://hzscr.gov.cz/soubor/povodne-pdf.aspx",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "72 hodin (Ministerstvo vnitra): evakuace",
+    "url": "https://www.72h.gov.cz/cs/evakuace",
+    "datum": "otevřeno 25. 12. 2026"
+   }
+  ]
+ },
+ "odejit-voda-vys": {
+  "nadpis": "Voda a bydlím výš",
+  "veta": "Vyzvali vás, ať odejdete? Odejděte taky. Jinak zůstaňte nahoře a dolů nechoďte.",
+  "nikdy": [
+   "Nikdy nechoďte dolů do vody, do sklepa ani do garáže."
+  ],
+  "kroky": [
+   {
+    "t": "Poslouchejte rádio a hlášení obce.",
+    "proc": "Řeknou, jestli máte odejít.",
+    "jinak": "Nemáte rádio? Zeptejte se souseda."
+   },
+   {
+    "t": "Vyzvali vás k odchodu? Jděte hned, dokud je cesta suchá.",
+    "proc": "Výzva platí pro všechny, i pro vyšší patra.",
+    "jinak": "Nezvládnete schody? Volejte 112."
+   },
+   {
+    "t": "Pusťte k sobě sousedy zdola."
+   },
+   {
+    "t": "Napusťte čistou vodu do hrnců a lahví, dokud teče.",
+    "proc": "Po povodni nemusí být voda z kohoutku pitná."
+   },
+   {
+    "t": "Připravte si léky, doklady, telefon a baterku k ruce."
+   }
+  ],
+  "otazka": "Co dál?",
+  "volby": [
+   {
+    "t": "Vyzvali mě, ať odejdu",
+    "kam": "odejit-vyzva"
+   },
+   {
+    "t": "Už se ven nedostanu",
+    "kam": "odejit-voda-uveznen"
+   },
+   {
+    "t": "Dům je bez proudu a vody",
+    "kam": "#plan/panelak-bez-energii"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "Hasiči Jihomoravského kraje: rady k povodním",
+    "url": "https://www.krizport.cz/rady/rady-pro-obcany-povodne",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Hasiči Jihomoravského kraje: leták povodně",
+    "url": "https://www.krizport.cz/system/files/files/download/08-povodne.pdf",
+    "datum": "2016, otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "72 hodin (Ministerstvo vnitra): evakuace",
+    "url": "https://www.72h.gov.cz/cs/evakuace",
+    "datum": "otevřeno 25. 12. 2026"
+   }
+  ]
+ },
+ "odejit-voda-uveznen": {
+  "nadpis": "Kolem je voda, nedostanu se ven",
+  "veta": "Jděte do nejvyššího patra k oknu. Volejte 112. Z okna vyvěste bílou látku.",
+  "volat": [
+   "112",
+   "150"
+  ],
+  "rekni": [
+   "Kolem domu je voda a nedostanu se ven.",
+   "Adresa, patro a jak vysoko je voda.",
+   "Kolik nás je a jestli je někdo zraněný.",
+   "Barva střechy, ať nás najdou."
+  ],
+  "nikdy": [
+   "Nikdy nevstupujte do vody, ani když vypadá mělká.",
+   "Nelezte na půdu bez okna. Voda by vás tam uvěznila.",
+   "Nesahejte na mokré zásuvky a spotřebiče."
+  ],
+  "kroky": [
+   {
+    "t": "Jděte co nejvýš, do místnosti s oknem.",
+    "jinak": "Nezvládnete schody? Volejte 112 hned a řekněte to jako první."
+   },
+   {
+    "t": "Zavolejte 112.",
+    "jinak": "Nemáte telefon? Vyvěste prostěradlo a volejte z okna."
+   },
+   {
+    "t": "Vyvěste z okna bílé prostěradlo nebo ručník.",
+    "proc": "Záchranáři vás podle něj najdou."
+   },
+   {
+    "t": "Vidíte záchranáře? Mávejte bílou látkou. V noci sviťte baterkou nebo telefonem."
+   },
+   {
+    "t": "Voda stoupá a výš už to nejde? Vylezte oknem na střechu, mávejte bílou látkou a volejte 112.",
+    "proc": "Je to až poslední možnost, střecha klouže.",
+    "jinak": "Nevylezete tam? Zůstaňte u okna na nejvyšším místě a řekněte to do telefonu."
+   },
+   {
+    "t": "Zůstaňte na místě a čekejte na záchranáře.",
+    "proc": "Kalná voda schovává díry i ostré věci."
+   }
+  ],
+  "otazka": "Co dál?",
+  "volby": [
+   {
+    "t": "Nedovolám se",
+    "kam": "pomoc-nejde"
+   },
+   {
+    "t": "Někdo je zraněný",
+    "kam": "zdravi"
+   },
+   {
+    "t": "Voda klesla, můžu domů?",
+    "kam": "odejit-navrat"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "Hasiči Jihomoravského kraje: rady k povodním",
+    "url": "https://www.krizport.cz/rady/rady-pro-obcany-povodne",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Hasiči Jihomoravského kraje: leták povodně",
+    "url": "https://www.krizport.cz/system/files/files/download/08-povodne.pdf",
+    "datum": "2016, otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Ready.gov (USA): povodně",
+    "url": "https://www.ready.gov/floods",
+    "datum": "otevřeno 25. 12. 2026"
+   }
+  ]
+ },
+ "odejit-voda-venku": {
+  "nadpis": "Voda a jsem venku",
+  "veta": "Otočte se a jděte na vyšší místo. Přes vodu nechoďte ani nejezděte.",
+  "volat": [
+   "112"
+  ],
+  "nikdy": [
+   "Nikdy nejezděte přes zaplavenou cestu ani most. Hloubku neodhadnete."
+  ],
+  "kroky": [
+   {
+    "t": "Jděte na kopec, pryč od potoka a řeky.",
+    "jinak": "Nedojdete? Jděte do vyššího patra nejbližšího pevného domu."
+   },
+   {
+    "t": "Jste v autě a před vámi je voda? Otočte to.",
+    "jinak": "Auto uvízlo v prudké vodě? Zůstaňte v něm. Stoupá-li voda uvnitř, vylezte na střechu."
+   },
+   {
+    "t": "Nemůžete dál? Volejte 112 a mávejte."
+   }
+  ],
+  "otazka": "Co dál?",
+  "volby": [
+   {
+    "t": "Nedovolám se",
+    "kam": "pomoc-nejde"
+   },
+   {
+    "t": "Někdo je zraněný",
+    "kam": "zdravi"
+   },
+   {
+    "t": "Kam můžu jít",
+    "kam": "odejit-kam"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "Hasiči Jihomoravského kraje: leták povodně",
+    "url": "https://www.krizport.cz/system/files/files/download/08-povodne.pdf",
+    "datum": "2016, otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Hasiči ČR: leták přívalový déšť a povodně",
+    "url": "https://www.hzscr.gov.cz/rady-obyvatelstvu/soubory/P%C5%99%C3%ADvalov%C3%A9%20de%C5%A1t%C4%9B%20a%20povodn%C4%9B%20-%20Jak%20se%20p%C5%99ipravit%20a%20chr%C3%A1nit%20dom%C3%A1cnost.pdf",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Ready.gov (USA): povodně",
+    "url": "https://www.ready.gov/floods",
+    "datum": "otevřeno 25. 12. 2026"
+   }
+  ]
+ },
+ "odejit-chemie": {
+  "nadpis": "Unikla chemikálie",
+  "veta": "Uniká venku: zůstaňte uvnitř. Uniká v domě, kde jste: jděte ven.",
+  "otazka": "Kde to uniká?",
+  "volby": [
+   {
+    "t": "Venku",
+    "kam": "odejit-chemie-venku"
+   },
+   {
+    "t": "V domě, kde jsem",
+    "kam": "odejit-chemie-uvnitr"
+   },
+   {
+    "t": "Smrdí to jako plyn",
+    "kam": "ohen-plyn-ano"
+   },
+   {
+    "t": "Dostalo se to na mě",
+    "kam": "odejit-chemie-zasah"
+   },
+   {
+    "t": "Celý plán",
+    "kam": "#plan/chemicky-unik"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "Hasiči Jihomoravského kraje: únik látky z objektu",
+    "url": "https://www.krizport.cz/system/files/files/download/19-unik-nebezpecne-latky-z-objektu-1.pdf",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Hasiči Jihomoravského kraje: nebezpečné látky",
+    "url": "https://www.krizport.cz/rady/chytre-blondynky-radi/nebezpecne-latky",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "72 hodin (Ministerstvo vnitra): kam se ukrýt",
+    "url": "https://www.72h.gov.cz/cs/ukryt",
+    "datum": "otevřeno 25. 12. 2026"
+   }
+  ]
+ },
+ "odejit-chemie-venku": {
+  "nadpis": "Chemikálie uniká venku",
+  "veta": "Jděte dovnitř a výš. Zavřete okna. Buďte na straně odvrácené od úniku.",
+  "nikdy": [
+   "Nikdy nechoďte do sklepa. Většina jedovatých látek klesá dolů."
+  ],
+  "kroky": [
+   {
+    "t": "Jste venku? Dejte si přes nos a ústa látku a jděte do nejbližší budovy.",
+    "proc": "Vlhká látka zachytí víc než suchá.",
+    "jinak": "Jste v autě? Zavřete okna, vypněte větrání a odjeďte pryč od úniku."
+   },
+   {
+    "t": "Zavřete okna a dveře. Vypněte větrání a klimatizaci."
+   },
+   {
+    "t": "Jděte do vyššího patra, do pokoje na druhé straně, než je únik.",
+    "jinak": "Nezvládnete schody? Zavřete se v pokoji na odvrácené straně."
+   },
+   {
+    "t": "Utěsněte okna, větrání a mezeru pod dveřmi. Použijte pásku nebo mokré hadry.",
+    "jinak": "Nemáte pásku? Stačí namočené ručníky nebo oblečení."
+   },
+   {
+    "t": "Zapněte rádio a čekejte, co řeknou.",
+    "jinak": "Nemáte rádio? Poslouchejte hlášení obce přes zavřené okno."
+   }
+  ],
+  "otazka": "Co dál?",
+  "volby": [
+   {
+    "t": "Vyzvali mě, ať odejdu",
+    "kam": "odejit-vyzva"
+   },
+   {
+    "t": "Dostalo se to na mě",
+    "kam": "odejit-chemie-zasah"
+   },
+   {
+    "t": "Špatně se mi dýchá",
+    "kam": "zdravi-dech"
+   },
+   {
+    "t": "Naladit rádio",
+    "kam": "#radio"
+   },
+   {
+    "t": "Nedovolám se",
+    "kam": "pomoc-nejde"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "Hasiči Jihomoravského kraje: únik látky z objektu",
+    "url": "https://www.krizport.cz/system/files/files/download/19-unik-nebezpecne-latky-z-objektu-1.pdf",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "72 hodin (Ministerstvo vnitra): kam se ukrýt",
+    "url": "https://www.72h.gov.cz/cs/ukryt",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Hasiči Jihomoravského kraje: varování obyvatelstva",
+    "url": "https://www.krizport.cz/rady/chytre-blondynky-radi/varovani-obyvatelstva",
+    "datum": "otevřeno 25. 12. 2026"
+   }
+  ]
+ },
+ "odejit-chemie-uvnitr": {
+  "nadpis": "Chemikálie uniká v domě",
+  "veta": "Dejte si přes nos a ústa mokrou látku. Jděte ven z domu. Zvenku volejte 112.",
+  "volat": [
+   "112",
+   "150"
+  ],
+  "rekni": [
+   "V domě uniká chemikálie.",
+   "Adresa a odkud to jde.",
+   "Jak to páchne a jakou to má barvu.",
+   "Kdo zůstal uvnitř."
+  ],
+  "kroky": [
+   {
+    "t": "Dejte si přes nos a ústa látku, nejlépe mokrou.",
+    "jinak": "Neteče voda? Vezměte suchou."
+   },
+   {
+    "t": "Jděte ven z domu, pryč od zápachu. Upozorněte ostatní.",
+    "jinak": "Nemůžete ven? Zavřete se dál od zápachu, utěsněte dveře a volejte 112."
+   },
+   {
+    "t": "Venku volejte 112. Dovnitř se nevracejte."
+   }
+  ],
+  "otazka": "Co dál?",
+  "volby": [
+   {
+    "t": "Dostalo se to na mě",
+    "kam": "odejit-chemie-zasah"
+   },
+   {
+    "t": "Špatně se mi dýchá",
+    "kam": "zdravi-dech"
+   },
+   {
+    "t": "Nedovolám se",
+    "kam": "pomoc-nejde"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "Hasiči Jihomoravského kraje: únik látky z objektu",
+    "url": "https://www.krizport.cz/system/files/files/download/19-unik-nebezpecne-latky-z-objektu-1.pdf",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Hasiči Jihomoravského kraje: nebezpečné látky",
+    "url": "https://www.krizport.cz/rady/chytre-blondynky-radi/nebezpecne-latky",
+    "datum": "otevřeno 25. 12. 2026"
+   }
+  ]
+ },
+ "odejit-chemie-zasah": {
+  "nadpis": "Chemikálie se dostala na mě",
+  "veta": "Jděte na čerstvý vzduch. Svlékněte zasažené oblečení. Oplachujte se vodou 15 minut.",
+  "volat": [
+   "155",
+   "112"
+  ],
+  "rekni": [
+   "Zasáhla mě chemikálie.",
+   "Kam se dostala: kůže, oči nebo plíce.",
+   "Adresa a jak se mi dýchá."
+  ],
+  "kroky": [
+   {
+    "t": "Dostaňte se na čerstvý vzduch, pryč od látky."
+   },
+   {
+    "t": "Svlékněte oblečení, na kterém látka je."
+   },
+   {
+    "t": "Oplachujte kůži i oči vodou 15 minut.",
+    "proc": "Voda látku naředí.",
+    "jinak": "Neteče voda? Použijte vodu z lahví."
+   },
+   {
+    "t": "Dejte pozor, aby voda netekla na čistou kůži."
+   },
+   {
+    "t": "Volejte 155, když se špatně dýchá nebo je zasažený obličej."
+   }
+  ],
+  "otazka": "Co dál?",
+  "volby": [
+   {
+    "t": "Špatně se mi dýchá",
+    "kam": "zdravi-dech"
+   },
+   {
+    "t": "Nedovolám se",
+    "kam": "pomoc-nejde"
+   },
+   {
+    "t": "Celý plán",
+    "kam": "#plan/chemicky-unik"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "Hasiči Jihomoravského kraje: nebezpečné látky",
+    "url": "https://www.krizport.cz/rady/chytre-blondynky-radi/nebezpecne-latky",
+    "datum": "otevřeno 25. 12. 2026"
+   }
+  ]
+ },
+ "odejit-vybuchy": {
+  "nadpis": "Slyším výbuchy nebo střelbu",
+  "veta": "Hned pryč od oken. Jděte do sklepa nebo do místnosti bez oken.",
+  "nikdy": [
+   "Nikdy se nechoďte dívat k oknu. Zraní vás sklo.",
+   "Nikdy nejezděte výtahem."
+  ],
+  "kroky": [
+   {
+    "t": "Odejděte od oken a balkonu."
+   },
+   {
+    "t": "Jděte po schodech do sklepa. V Praze může být blíž metro.",
+    "proc": "Hasiči považují prostory pod zemí za nejlepší úkryt.",
+    "jinak": "Nestihnete to nebo nezvládnete schody? Vyberte tlačítko níž."
+   },
+   {
+    "t": "Vezměte s sebou telefon, léky, vodu a baterku, když je máte u ruky."
+   },
+   {
+    "t": "Zůstaňte v úkrytu a poslouchejte rádio.",
+    "jinak": "Ve sklepě není signál? Čekejte. Kvůli zprávám ven nechoďte."
+   }
+  ],
+  "otazka": "Zvládnete to do sklepa?",
+  "volby": [
+   {
+    "t": "Nestihnu to nebo nezvládnu schody",
+    "kam": "odejit-vybuchy-nestihnu"
+   },
+   {
+    "t": "Jsem venku",
+    "kam": "odejit-vybuchy-venku"
+   },
+   {
+    "t": "V domě střílí člověk",
+    "kam": "odejit-strelba"
+   },
+   {
+    "t": "Už je ticho",
+    "kam": "odejit-vybuchy-potom"
+   },
+   {
+    "t": "Krvácím nebo je někdo zraněný",
+    "kam": "zdravi"
+   },
+   {
+    "t": "Celý plán",
+    "kam": "#plan/letecky-poplach"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "CNN Prima News: hasiči radí, kam se schovat",
+    "url": "https://cnn.iprima.cz/metro-nebo-sklepy-hasici-radi-kam-se-schovat-v-pripade-bezpecnostni-hrozby-82420",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Dovidka.info (Ukrajina): v zóně bojů",
+    "url": "https://dovidka.info/u-zoni-bojovyh-dij/",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Dovidka.info (Ukrajina): úkryty",
+    "url": "https://dovidka.info/ukryttya/",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "72 hodin (Ministerstvo vnitra): kam se ukrýt",
+    "url": "https://www.72h.gov.cz/cs/ukryt",
+    "datum": "otevřeno 25. 12. 2026"
+   }
+  ]
+ },
+ "odejit-vybuchy-nestihnu": {
+  "nadpis": "Nestihnu to do sklepa",
+  "veta": "Jděte do předsíně nebo jiné místnosti bez oken. Sedněte si k vnitřní zdi.",
+  "kroky": [
+   {
+    "t": "Mezi vámi a ulicí ať jsou dvě zdi.",
+    "proc": "První zeď zastaví náraz, druhá střepiny.",
+    "jinak": "Jste v posteli nebo na vozíku? Dostaňte se aspoň co nejdál od okna."
+   },
+   {
+    "t": "Sedněte si na zem k vnitřní zdi. Dál od zrcadel a skla.",
+    "jinak": "Nemůžete na zem? Seďte na židli u vnitřní zdi."
+   },
+   {
+    "t": "Skloňte hlavu, zakryjte si uši a pootevřete ústa.",
+    "proc": "Uleví to uším od tlaku."
+   },
+   {
+    "t": "Jakmile to půjde, přejděte do sklepa.",
+    "proc": "Předsíň chrání míň než sklep.",
+    "jinak": "Nezvládnete schody? Zůstaňte v předsíni."
+   }
+  ],
+  "otazka": "Co dál?",
+  "volby": [
+   {
+    "t": "Už je ticho",
+    "kam": "odejit-vybuchy-potom"
+   },
+   {
+    "t": "Krvácím nebo je někdo zraněný",
+    "kam": "zdravi"
+   },
+   {
+    "t": "Hoří nebo cítím plyn",
+    "kam": "ohen"
+   },
+   {
+    "t": "Nedovolám se",
+    "kam": "pomoc-nejde"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "Dovidka.info (Ukrajina): v zóně bojů",
+    "url": "https://dovidka.info/u-zoni-bojovyh-dij/",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Dovidka.info (Ukrajina): úkryty",
+    "url": "https://dovidka.info/ukryttya/",
+    "datum": "otevřeno 25. 12. 2026"
+   }
+  ]
+ },
+ "odejit-vybuchy-venku": {
+  "nadpis": "Výbuchy a jsem venku",
+  "veta": "Lehněte si na zem a zakryjte si hlavu. Pak do nejbližšího podchodu nebo sklepa.",
+  "kroky": [
+   {
+    "t": "Lehněte si a zakryjte si hlavu rukama.",
+    "jinak": "Nemůžete si lehnout? Skrčte se co nejníž za pevnou zeď."
+   },
+   {
+    "t": "Když to na chvíli utichne, jděte do podchodu, metra nebo sklepa."
+   },
+   {
+    "t": "Zůstaňte tam. Po posledním výbuchu čekejte aspoň 10 minut.",
+    "proc": "Další výbuch může přijít za chvíli."
+   }
+  ],
+  "otazka": "Co dál?",
+  "volby": [
+   {
+    "t": "Už je ticho",
+    "kam": "odejit-vybuchy-potom"
+   },
+   {
+    "t": "Někdo je zraněný",
+    "kam": "zdravi"
+   },
+   {
+    "t": "Celý plán",
+    "kam": "#plan/letecky-poplach"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "Dovidka.info (Ukrajina): v zóně bojů",
+    "url": "https://dovidka.info/u-zoni-bojovyh-dij/",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Dovidka.info (Ukrajina): úkryty",
+    "url": "https://dovidka.info/ukryttya/",
+    "datum": "otevřeno 25. 12. 2026"
+   }
+  ]
+ },
+ "odejit-vybuchy-potom": {
+  "nadpis": "Už je ticho",
+  "veta": "Ještě nevycházejte. Po výbuších čekejte aspoň 10 minut, po střelbě aspoň 5.",
+  "volat": [
+   "112"
+  ],
+  "nikdy": [
+   "Nikdy nerozsvěcejte, když cítíte plyn."
+  ],
+  "kroky": [
+   {
+    "t": "Čekejte a poslouchejte rádio.",
+    "jinak": "Nemáte rádio? Počkejte radši déle."
+   },
+   {
+    "t": "Cítíte plyn nebo kouř? Na nic nesahejte a jděte ven.",
+    "jinak": "Nemůžete ven? Otevřete okno a volejte o pomoc."
+   },
+   {
+    "t": "Jste zavalení? Klepejte na trubku nebo na zeď a sviťte.",
+    "proc": "Křikem se nadýcháte prachu. Křičte až nakonec."
+   },
+   {
+    "t": "Je někdo zraněný? Volejte 112."
+   }
+  ],
+  "otazka": "Co dál?",
+  "volby": [
+   {
+    "t": "Někdo je zraněný",
+    "kam": "zdravi"
+   },
+   {
+    "t": "Hoří nebo cítím plyn",
+    "kam": "ohen"
+   },
+   {
+    "t": "Někoho zavalilo",
+    "kam": "#plan/zavaleni-crush-syndrom"
+   },
+   {
+    "t": "Našel jsem munici",
+    "kam": "#plan/miny-drony-munice"
+   },
+   {
+    "t": "Nedovolám se",
+    "kam": "pomoc-nejde"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "Dovidka.info (Ukrajina): v zóně bojů",
+    "url": "https://dovidka.info/u-zoni-bojovyh-dij/",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Ready.gov (USA): výbuchy",
+    "url": "https://www.ready.gov/explosions",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Hasiči Jihomoravského kraje: únik zemního plynu",
+    "url": "https://www.krizport.cz/system/files/files/download/17-unik-zemniho-plynu-1.pdf",
+    "datum": "otevřeno 25. 12. 2026"
+   }
+  ]
+ },
+ "odejit-strelba": {
+  "nadpis": "V domě střílí člověk",
+  "veta": "Utečte, když můžete. Jinak se zamkněte a buďte potichu. V bezpečí volejte 158.",
+  "volat": [
+   "158",
+   "112"
+  ],
+  "rekni": [
+   "Střílí tu člověk.",
+   "Adresa a kde teď je.",
+   "Kolik je zraněných."
+  ],
+  "kroky": [
+   {
+    "t": "Máte volnou cestu pryč? Utečte. Věci nechte být.",
+    "jinak": "Nemůžete utíkat? Schovejte se."
+   },
+   {
+    "t": "Schováváte se? Zamkněte a dejte přede dveře nábytek.",
+    "jinak": "Neunesete nábytek? Aspoň zamkněte a jděte stranou od dveří."
+   },
+   {
+    "t": "Zhasněte a ztište telefon."
+   },
+   {
+    "t": "Dostal se až k vám a nemáte kam? Braňte se vším, co máte."
+   },
+   {
+    "t": "V bezpečí volejte 158 nebo 112."
+   }
+  ],
+  "otazka": "Co dál?",
+  "volby": [
+   {
+    "t": "Někdo je zraněný",
+    "kam": "zdravi"
+   },
+   {
+    "t": "Nedovolám se",
+    "kam": "pomoc-nejde"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "Ministerstvo vnitra: útok ozbrojeného útočníka",
+    "url": "https://www.72h.gov.cz/public/files/2025-09/KPS-Utok-ozbrojeneho-utocnika-priloha.pdf",
+    "datum": "září 2025, otevřeno 25. 12. 2026"
+   }
+  ]
+ },
+ "odejit-nechce": {
+  "nadpis": "Můj blízký nechce odejít",
+  "veta": "Nehádejte se. Zeptejte se, čeho se bojí. Stoupá voda? Řekněte jen: „Pojďte aspoň nahoru.“",
+  "kroky": [
+   {
+    "t": "Zeptejte se: „Čeho se nejvíc bojíte?“",
+    "proc": "Za odmítáním bývá strach, ne tvrdohlavost."
+   },
+   {
+    "t": "Řekněte: „Klíče zůstanou u vás. Až to hasiči povolí, doprovodím vás zpátky.“",
+    "proc": "Slibujte jen to, co opravdu splníte."
+   },
+   {
+    "t": "Bojí se o zvíře? Řekněte: „Vezmeme ho s sebou.“",
+    "proc": "Kvůli zvířatům lidé odmítají odejít často.",
+    "jinak": "Nejde to vzít? Zeptejte se obce, kdo se o něj postará."
+   },
+   {
+    "t": "Bojí se zlodějů? Zamkněte spolu a řekněte sousedovi, že odcházíte."
+   },
+   {
+    "t": "Řekněte: „Vezměte si léky a doklady. Pomůžu vám dolů.“",
+    "proc": "Malý úkol se dělá snáz než velké rozhodnutí.",
+    "jinak": "Jste jen na telefonu? Poproste souseda, ať za ním zajde."
+   }
+  ],
+  "otazka": "Pomohlo to?",
+  "volby": [
+   {
+    "t": "Ano, jdeme",
+    "kam": "odejit-vyzva"
+   },
+   {
+    "t": "Ne, pořád nechce",
+    "kam": "odejit-nechce-dal"
+   },
+   {
+    "t": "Chce, ale nezvládne to",
+    "kam": "odejit-nezvladnu"
+   },
+   {
+    "t": "Má psa nebo kočku",
+    "kam": "odejit-zvire"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "TN Nova: proč lidé odmítají odejít, psycholog",
+    "url": "https://tn.nova.cz/zpravodajstvi/clanek/574696-hasici-vyhlasili-evakuaci-lide-v-zatopenych-oblastech-je-casto-odmitli-poslechnout",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "ČT24: evakuace jsou povinné",
+    "url": "https://ct24.ceskatelevize.cz/clanek/domaci/evakuace-jsou-povinne-o-majetek-se-lide-nemuseji-bat-353036",
+    "datum": "15. 9. 2024, otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "72 hodin (Ministerstvo vnitra): evakuace",
+    "url": "https://www.72h.gov.cz/cs/evakuace",
+    "datum": "otevřeno 25. 12. 2026"
+   }
+  ]
+ },
+ "odejit-nechce-dal": {
+  "nadpis": "Pořád nechce odejít",
+  "veta": "Nenuťte ho silou. Nařídili odchod? Zavolejte 150 nebo 158 a řekněte, kdo zůstal.",
+  "volat": [
+   "150",
+   "158"
+  ],
+  "rekni": [
+   "Je nařízený odchod a můj blízký odmítá jít.",
+   "Jeho jméno, věk, adresa a patro.",
+   "Jestli chodí a jaké má nemoci."
+  ],
+  "kroky": [
+   {
+    "t": "Hrozí nebezpečí i vám? Děti odveďte první a odejděte. Řekněte hasičům, kdo zůstal."
+   },
+   {
+    "t": "Nařídili odchod? Zavolejte hasiče nebo policii.",
+    "proc": "Nařízený odchod je povinný a hrozí pokuta.",
+    "jinak": "Nedovoláte se? Řekněte to hasičům nebo policistům na ulici."
+   },
+   {
+    "t": "Napište si jeho jméno, adresu, patro a kdy jste s ním mluvili."
+   },
+   {
+    "t": "Při velké vodě ho odveďte aspoň do nejvyššího patra k oknu. Nechte mu telefon, léky, vodu, baterku a bílou látku.",
+    "proc": "Bílou látkou přivolá pomoc, když si to rozmyslí."
+   },
+   {
+    "t": "Do ohroženého místa se nevracejte. Zavolejte mu a zeptejte se znovu. Chce ven a je tam voda? Volejte 112."
+   }
+  ],
+  "otazka": "Co dál?",
+  "volby": [
+   {
+    "t": "Už chce jít",
+    "kam": "odejit-vyzva"
+   },
+   {
+    "t": "Nedovolám se",
+    "kam": "pomoc-nejde"
+   },
+   {
+    "t": "Už se ven nedostane",
+    "kam": "odejit-voda-uveznen"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "ČT24: evakuace jsou povinné",
+    "url": "https://ct24.ceskatelevize.cz/clanek/domaci/evakuace-jsou-povinne-o-majetek-se-lide-nemuseji-bat-353036",
+    "datum": "15. 9. 2024, otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Hasiči Jihomoravského kraje: evakuace",
+    "url": "https://www.krizport.cz/rady/chytre-blondynky-radi/evakuace",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Hasiči Jihomoravského kraje: leták povodně",
+    "url": "https://www.krizport.cz/system/files/files/download/08-povodne.pdf",
+    "datum": "2016, otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Hasiči ČR: jak kontaktovat linku 112",
+    "url": "https://www.hzscr.gov.cz/rady-obyvatelstvu/soubory/T%C3%ADs%C5%88ov%C3%A1%20linka%20112%20-%20Jak%20spr%C3%A1vn%C4%9B%20kontaktovat%20linku%20112.pdf",
+    "datum": "otevřeno 25. 12. 2026"
+   }
+  ]
+ },
+ "odejit-navrat": {
+  "nadpis": "Můžu se vrátit domů?",
+  "veta": "Ještě ne. Počkejte, až návrat povolí hasiči nebo obec. I když voda klesla.",
+  "nikdy": [
+   "Nikdy se nevracejte sami dřív. V Kobylé nad Vidnavkou se žena vrátila a voda dům strhla.",
+   "Nezapínejte elektřinu ani plyn, dokud je neprohlédne odborník.",
+   "Nepijte vodu z kohoutku ani ze studny, dokud obec neřekne, že je pitná."
+  ],
+  "kroky": [
+   {
+    "t": "Zeptejte se obce nebo hasičů: „Je návrat do naší ulice povolený?“",
+    "jinak": "Nedovoláte se? Poslouchejte rádio a zůstaňte, kde jste."
+   },
+   {
+    "t": "Není povolený? Zůstaňte. Prázdné ulice hlídá policie.",
+    "proc": "Může přijít další vlna."
+   },
+   {
+    "t": "Je povolený? Nechoďte sami. Vezměte holínky a gumové rukavice.",
+    "proc": "V bahně jsou ostré věci a nákaza.",
+    "jinak": "Nechodíte dobře? Počkejte, ať to nejdřív prohlédne někdo jiný."
+   },
+   {
+    "t": "Popraskané zdi? Nechoďte dovnitř a zavolejte obec.",
+    "proc": "Podmáčený dům může spadnout."
+   },
+   {
+    "t": "Vyfoťte škody, než začnete uklízet.",
+    "proc": "Budete to potřebovat pro pojišťovnu."
+   },
+   {
+    "t": "Jídlo, kterého se dotkla voda, vyhoďte."
+   },
+   {
+    "t": "Máte horečku nebo je vám zle? Jděte k lékaři."
+   }
+  ],
+  "otazka": "Co dál?",
+  "volby": [
+   {
+    "t": "Kde zatím přespat",
+    "kam": "odejit-kam"
+   },
+   {
+    "t": "Kde vzít pitnou vodu",
+    "kam": "voda-kde"
+   },
+   {
+    "t": "Je mi špatně",
+    "kam": "zdravi"
+   },
+   {
+    "t": "Zpět",
+    "kam": "odejit"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "Hasiči Jihomoravského kraje: rady k povodním",
+    "url": "https://www.krizport.cz/rady/rady-pro-obcany-povodne",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Hasiči Jihomoravského kraje: leták povodně",
+    "url": "https://www.krizport.cz/system/files/files/download/08-povodne.pdf",
+    "datum": "2016, otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Hasiči ČR: povodně (archivní kopie)",
+    "url": "https://web.archive.org/web/20250413213355/https://hzscr.gov.cz/soubor/povodne-pdf.aspx",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "CNN Prima News: tragédie po návratu do zatopené obce",
+    "url": "https://cnn.iprima.cz/tragedie-ve-zpustosene-obci-seniorku-zachranili-ale-utekla-domu-pak-ji-smetla-voda-447967",
+    "datum": "17. 9. 2024, otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Hasiči Jihomoravského kraje: evakuace",
+    "url": "https://www.krizport.cz/rady/chytre-blondynky-radi/evakuace",
+    "datum": "otevřeno 25. 12. 2026"
+   }
+  ]
+ }
+}

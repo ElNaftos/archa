@@ -1,0 +1,722 @@
+{
+ "proud": {
+  "nadpis": "Nejde proud",
+  "veta": "Zůstaňte na místě a rozsviťte baterku. Pak teprve choďte.",
+  "otazka": "Je doma někdo, kdo potřebuje přístroj na elektřinu?",
+  "volby": [
+   {
+    "t": "Ano, přístroj na dýchání nebo kyslík",
+    "p": "Tohle spěchá nejvíc",
+    "kam": "zdravi-pristroj"
+   },
+   {
+    "t": "Ne, nikdo",
+    "p": "Pokračovat",
+    "kam": "proud-kdy"
+   },
+   {
+    "t": "Na zemi nebo na plotě leží drát",
+    "p": "Nechoďte k němu",
+    "kam": "draty"
+   },
+   {
+    "t": "Někdo je ve výtahu",
+    "p": "Vy, nebo někdo, koho slyšíte",
+    "kam": "vytah"
+   },
+   {
+    "t": "Je tu cítit plyn nebo kouř",
+    "kam": "ohen"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "72 hodin (Ministerstvo vnitra): bez elektřiny (praktický návrh Archy, ne rada úřadu: nejdřív rozsvítit, pak chodit)",
+    "url": "https://www.72h.gov.cz/cs/bez-elektriny",
+    "datum": "otevřeno 25. 12. 2026"
+   }
+  ]
+ },
+ "proud-kdy": {
+  "nadpis": "Kdy to zhaslo?",
+  "veta": "Stačí přibližně. Podle toho ukážeme, co je na řadě.",
+  "otazka": "Vyberte, co nejlépe sedí:",
+  "volby": [
+   {
+    "t": "Teď, nebo před chvílí",
+    "p": "Co stihnout nejdřív",
+    "kam": "proud-ted"
+   },
+   {
+    "t": "Před pár hodinami",
+    "p": "Voda, léky, jídlo a teplo",
+    "kam": "proud-hodiny"
+   },
+   {
+    "t": "Včera, nebo ještě déle",
+    "p": "Celý plán na další dny",
+    "kam": "#plan/blackout-prvni-tri-dny"
+   },
+   {
+    "t": "Proud už zase jde",
+    "p": "Co zkontrolovat, než zapnete ostatní",
+    "kam": "proud-zpet"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "72 hodin (Ministerstvo vnitra): bez elektřiny",
+    "url": "https://www.72h.gov.cz/cs/bez-elektriny",
+    "datum": "otevřeno 25. 12. 2026"
+   }
+  ]
+ },
+ "proud-ted": {
+  "nadpis": "Co udělat hned",
+  "veta": "Je to osm krátkých kroků. Udělejte jeden a klepněte na „Hotovo, dál“.",
+  "nikdy": [
+   "Nikdy nepouštějte centrálu doma, v garáži ani na balkoně. Negrilujte uvnitř. Neviditelný plyn může zabít celou rodinu."
+  ],
+  "kroky": [
+   {
+    "t": "Vypněte sporák, troubu a žehličku. Ostatní vytáhněte ze zásuvky, jen jednu lampu nechte zapnutou.",
+    "proc": "Zapnutá plotna může po návratu proudu zapálit byt. Lampa ohlásí, že proud jde.",
+    "jinak": "Nedosáhnete na zásuvku? Vypněte aspoň tlačítko nebo knoflík na spotřebiči."
+   },
+   {
+    "t": "Napusťte studenou vodu do hrnců a lahví.",
+    "proc": "Voda může přestat téct. Teplá z dálkového topení může být teď vařící.",
+    "jinak": "Voda už neteče? Tu, co máte, si nechte jen na pití."
+   },
+   {
+    "t": "Podívejte se z okna. Svítí se u sousedů?",
+    "proc": "Svítí se jinde? Závada je asi u vás. Zkontrolujte jistič, zavolejte správce.",
+    "jinak": "Nevidíte ven? Zeptejte se vedle na chodbě."
+   },
+   {
+    "t": "Napište rodině: „Jsem doma a v pořádku. Když se neozvu, nejde signál.“",
+    "proc": "Signál může za hodinu až dvě zmizet. Zpráva projde snáz než hovor.",
+    "jinak": "Zpráva neodešla? Zkuste ji za chvíli poslat znovu."
+   },
+   {
+    "t": "Zapněte rádio na baterie a nalaďte Radiožurnál.",
+    "proc": "Rozhlas vysílá oficiální zprávy a pokyny.",
+    "jinak": "Nemáte rádio? Zeptejte se souseda, nebo si pusťte rádio v autě. Auto nechte venku, ne v garáži."
+   },
+   {
+    "t": "Lednici a mrazák nechte zavřené.",
+    "proc": "Zavřená lednice drží chlad asi čtyři hodiny, plný mrazák až dva dny."
+   },
+   {
+    "t": "Zaklepejte na souseda, kterého znáte: „Můžeme se ráno a večer zkontrolovat?“",
+    "proc": "Ve dvou víte víc a pomoc je blíž.",
+    "jinak": "Nezvládnete schody? Zaklepejte vedle na svém patře. Je venku vichřice nebo spadlé dráty? Nechoďte ven, zavolejte."
+   },
+   {
+    "t": "Telefon šetřete. Ztlumte obrazovku a volejte, jen když musíte.",
+    "proc": "Budete ho potřebovat, kdyby bylo zle."
+   }
+  ],
+  "otazka": "Základ máte hotový. Co dál?",
+  "volby": [
+   {
+    "t": "Opsat si to hlavní na papír",
+    "p": "Papír nepotřebuje baterku",
+    "kam": "proud-papir"
+   },
+   {
+    "t": "Je mi zima",
+    "kam": "teplo"
+   },
+   {
+    "t": "Neteče voda",
+    "kam": "voda"
+   },
+   {
+    "t": "Zkontrolovat souseda",
+    "kam": "soused"
+   },
+   {
+    "t": "Proud už zase jde",
+    "kam": "proud-zpet"
+   },
+   {
+    "t": "Celý plán první hodiny",
+    "kam": "#plan/blackout-prvni-hodina"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "72 hodin (Ministerstvo vnitra): bez elektřiny",
+    "url": "https://www.72h.gov.cz/cs/bez-elektriny",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "72 hodin (Ministerstvo vnitra): voda",
+    "url": "https://www.72h.gov.cz/cs/voda",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "72 hodin (Ministerstvo vnitra): informace",
+    "url": "https://www.72h.gov.cz/cs/informace-komunikace",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Hasiči ČR: mobilní telefon a elektrické spotřebiče",
+    "url": "https://hzscr.gov.cz/rady-obyvatelstvu/soubory/V%C3%BDpadek%20elekt%C5%99iny%20-%20Mobiln%C3%AD%20telefon%20a%20elektrick%C3%A9%20spot%C5%99ebi%C4%8De.pdf",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Hasiči Jihomoravského kraje: blackout",
+    "url": "https://www.krizport.cz/rady/rady-pro-obcany-blackout",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Energetický regulační úřad: zpráva o výpadku 4. 7. 2025",
+    "url": "https://eru.gov.cz/sites/default/files/obsah/prilohy/zaverecna-zprava-vypadek-elektrinyfinal23062026.pdf",
+    "datum": "23. 6. 2026"
+   },
+   {
+    "nazev": "Velké Meziříčí: blackout, doporučení pro obyvatele",
+    "url": "https://velkemezirici.cz/images/stories/2024/09/p%C5%99%C3%ADloha_1_Blackout_-_v%C5%A1eobecn%C3%A1_doporu%C4%8Den%C3%AD.pdf",
+    "datum": "2024"
+   },
+   {
+    "nazev": "Americký úřad pro potraviny FDA: jídlo a voda při výpadku proudu",
+    "url": "https://www.fda.gov/food/buy-store-serve-safe-food/food-and-water-safety-during-power-outages-and-floods",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Americký úřad Ready.gov: zprávy projdou snáz než hovory",
+    "url": "https://www.ready.gov/get-tech-ready",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Americký úřad EPA: vzduch v domě při výpadku proudu, centrála ne na balkoně (praktický návrh Archy, ne rada úřadu: ranní a večerní kontrola se sousedem)",
+    "url": "https://www.epa.gov/emergencies-iaq/power-outages-and-indoor-air-quality-iaq",
+    "datum": "otevřeno 25. 12. 2026"
+   }
+  ]
+ },
+ "proud-hodiny": {
+  "nadpis": "Nejde to už pár hodin",
+  "veta": "Nevíme, jak dlouho to potrvá. Připravte se na tři dny, dokud je venku vidět.",
+  "nikdy": [
+   "Nikdy nepouštějte centrálu doma, v garáži ani na balkoně. Negrilujte uvnitř. Neviditelný plyn může zabít celou rodinu."
+  ],
+  "kroky": [
+   {
+    "t": "Je vypnutý sporák, trouba a žehlička? Zavřete i kohoutky.",
+    "proc": "Až proud a voda naskočí, nic nevyhoří a nevyteče."
+   },
+   {
+    "t": "Spočítejte vodu na pití: dva litry na osobu a den.",
+    "jinak": "Máte míň než na jeden den? Řekněte to sousedovi nebo na obecním úřadě. Určil vám lékař, kolik smíte pít? Držte se toho."
+   },
+   {
+    "t": "Podívejte se, na kolik dní máte léky.",
+    "proc": "Lékárny bez proudu nemusí vydávat.",
+    "jinak": "Docházejí? Řekněte to hned rodině, sousedovi nebo lékaři."
+   },
+   {
+    "t": "Byla lednice bez proudu přes čtyři hodiny? Maso, mléko, vejce a vařená jídla vyhoďte.",
+    "proc": "Mohou se v nich množit bakterie. Podle vůně ani chuti to nepoznáte.",
+    "jinak": "Je venku zima? Studené jídlo dejte včas ven v uzavřené krabici."
+   },
+   {
+    "t": "Rozmražené jídlo hned uvařte a snězte. Znovu ho nemrazte.",
+    "proc": "Dokud jsou v něm krystalky ledu, je ještě v pořádku.",
+    "jinak": "Leželo rozmražené přes dvě hodiny v teple? Vyhoďte ho."
+   },
+   {
+    "t": "Je zima? Připravte jednu místnost, kde budete spát všichni.",
+    "proc": "V jedné místnosti se teplo udrží líp."
+   },
+   {
+    "t": "Dejte baterku k posteli. Z cesty na záchod ukliďte koberečky.",
+    "proc": "Ve tmě se o ně snadno zakopne."
+   },
+   {
+    "t": "Zajděte k sousedům, kteří jsou sami.",
+    "proc": "Při velkém výpadku může pomoc přijet později.",
+    "jinak": "Schody nezvládnete? Požádejte někoho z patra, ať tam zajde."
+   }
+  ],
+  "otazka": "Co teď potřebujete?",
+  "volby": [
+   {
+    "t": "Je mi zima",
+    "kam": "teplo"
+   },
+   {
+    "t": "Neteče voda nebo nejde záchod",
+    "kam": "voda"
+   },
+   {
+    "t": "Léky a inzulin",
+    "kam": "#plan/leky-pri-vypadku"
+   },
+   {
+    "t": "Vaření bez proudu",
+    "kam": "#plan/vareni-bez-proudu"
+   },
+   {
+    "t": "Opsat si to hlavní na papír",
+    "kam": "proud-papir"
+   },
+   {
+    "t": "Plán na tři dny",
+    "kam": "#plan/blackout-prvni-tri-dny"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "72 hodin (Ministerstvo vnitra): bez elektřiny",
+    "url": "https://www.72h.gov.cz/cs/bez-elektriny",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "72 hodin (Ministerstvo vnitra): voda",
+    "url": "https://www.72h.gov.cz/cs/voda",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "72 hodin (Ministerstvo vnitra): nouzové zásoby",
+    "url": "https://www.72h.gov.cz/cs/nouzove-zasoby",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Hasiči ČR: vaření a ohřev bez elektřiny",
+    "url": "https://hzscr.gov.cz/rady-obyvatelstvu/soubory/V%C3%BDpadek%20elekt%C5%99iny%20-%20Va%C5%99en%C3%AD%20a%20oh%C5%99ev%20bez%20elekt%C5%99iny.pdf",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Hasiči Jihomoravského kraje: blackout",
+    "url": "https://www.krizport.cz/rady/rady-pro-obcany-blackout",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Ministerstvo zdravotnictví: hygiena při záplavách",
+    "url": "https://mzd.gov.cz/wp-content/uploads/2021/06/Pravidla-z%C3%A1kladn%C3%AD-hygieny-p%C5%99i-z%C3%A1plav%C3%A1ch.pdf",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Americký úřad pro potraviny FDA: jídlo a voda při výpadku proudu",
+    "url": "https://www.fda.gov/food/buy-store-serve-safe-food/food-and-water-safety-during-power-outages-and-floods",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Americký úřad EPA: vzduch v domě při výpadku proudu, centrála ne na balkoně (praktický návrh Archy, ne rada úřadu: baterka u postele a úklid koberečků)",
+    "url": "https://www.epa.gov/emergencies-iaq/power-outages-and-indoor-air-quality-iaq",
+    "datum": "otevřeno 25. 12. 2026"
+   }
+  ]
+ },
+ "proud-papir": {
+  "nadpis": "Napište si to na papír",
+  "veta": "Vezměte papír a tužku. Pište velkým písmem, jeden řádek po druhém. Papír pak dejte na lednici.",
+  "kroky": [
+   {
+    "t": "Tíseň 112, záchranka 155, plyn 1239. Moje adresa, patro a jméno na zvonku."
+   },
+   {
+    "t": "Telefon na někoho z rodiny a na mého lékaře.",
+    "jinak": "Číslo najdete v telefonu mezi kontakty."
+   },
+   {
+    "t": "Jméno, patro a telefon souseda, který pomůže."
+   },
+   {
+    "t": "Rádio: číslo stanice pro naši obec.",
+    "jinak": "Číslo ukáže Archa na stránce Rádio."
+   },
+   {
+    "t": "Moje léky: název, síla, kolikrát denně.",
+    "jinak": "Opište to z krabičky."
+   },
+   {
+    "t": "Centrála a gril nikdy dovnitř."
+   }
+  ],
+  "otazka": "Hotovo. Co dál?",
+  "volby": [
+   {
+    "t": "Najít číslo rádia",
+    "kam": "#radio"
+   },
+   {
+    "t": "Vytisknout kartu rodiny",
+    "p": "Jen když jde tiskárna",
+    "kam": "#moje"
+   },
+   {
+    "t": "Zpět k výpadku proudu",
+    "kam": "proud-kdy"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "72 hodin (Ministerstvo vnitra): informace",
+    "url": "https://www.72h.gov.cz/cs/informace-komunikace",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Hasiči ČR: příprava na výpadek digitálních služeb",
+    "url": "https://hzscr.gov.cz/rady-obyvatelstvu/soubory/Jak%20se%20p%C5%99ipravit%20na%20v%C3%BDpadek%20digit%C3%A1ln%C3%ADch%20slu%C5%BEeb.pdf",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "GasNet: pohotovostní linka 1239 (archivní kopie)",
+    "url": "https://web.archive.org/web/20250622204101/https://www.gasnet.cz/cs/ds-pohotovostni-linka/",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Americký úřad EPA: vzduch v domě při výpadku proudu, centrála ne na balkoně (praktický návrh Archy, ne rada úřadu: seznam léků a papír na lednici)",
+    "url": "https://www.epa.gov/emergencies-iaq/power-outages-and-indoor-air-quality-iaq",
+    "datum": "otevřeno 25. 12. 2026"
+   }
+  ]
+ },
+ "proud-zpet": {
+  "nadpis": "Proud už jde",
+  "veta": "Nejdřív zkontrolujte sporák a žehličku. Proud může za chvíli zase vypadnout.",
+  "kroky": [
+   {
+    "t": "Podívejte se: je sporák, trouba a žehlička vypnutá?",
+    "proc": "Zapnutá plotna může zapálit byt."
+   },
+   {
+    "t": "Dejte nabíjet telefon. Napusťte studenou vodu do lahví.",
+    "proc": "Proud mohl naskočit jen na chvíli."
+   },
+   {
+    "t": "Nechte svítit jednu lampu. Ostatní zapínejte postupně.",
+    "proc": "Když lampa zhasne, víte hned, že proud zase nejde."
+   },
+   {
+    "t": "Výtahem zatím nejezděte.",
+    "proc": "Při dalším výpadku byste v něm uvízli.",
+    "jinak": "Nezvládnete schody? Zůstaňte doma a požádejte souseda, ať vám přinese, co potřebujete."
+   },
+   {
+    "t": "Zkontrolujte jídlo v lednici a mrazáku. Co bylo dlouho v teple, vyhoďte.",
+    "proc": "Neochutnávejte. Podle vůně ani chuti to nepoznáte."
+   },
+   {
+    "t": "Nešel ani plyn? Kotel a sporák zapněte, až to dovolí plynaři.",
+    "proc": "Telefon na ně je 1239, ve dne i v noci."
+   },
+   {
+    "t": "Zajděte za sousedem, který je sám. Řekněte mu, že proud jde.",
+    "jinak": "Nezvládnete to? Zavolejte mu."
+   }
+  ],
+  "otazka": "Svítí to pořád?",
+  "volby": [
+   {
+    "t": "Ano, všechno jde",
+    "p": "Zpět na začátek",
+    "kam": "domu"
+   },
+   {
+    "t": "Zase zhaslo",
+    "p": "Znovu první kroky",
+    "kam": "proud-ted"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "Hasiči ČR: co dělat po obnově dodávek elektřiny",
+    "url": "https://hzscr.gov.cz/rady-obyvatelstvu/soubory/V%C3%BDpadek%20elekt%C5%99iny%20-%20Co%20d%C4%9Blat%20po%20obnov%C4%9B%20dod%C3%A1vek%20elekt%C5%99iny.pdf",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Hasiči ČR: mobilní telefon a elektrické spotřebiče",
+    "url": "https://hzscr.gov.cz/rady-obyvatelstvu/soubory/V%C3%BDpadek%20elekt%C5%99iny%20-%20Mobiln%C3%AD%20telefon%20a%20elektrick%C3%A9%20spot%C5%99ebi%C4%8De.pdf",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "72 hodin (Ministerstvo vnitra): bez elektřiny",
+    "url": "https://www.72h.gov.cz/cs/bez-elektriny",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Hasiči Jihomoravského kraje: blackout",
+    "url": "https://www.krizport.cz/rady/rady-pro-obcany-blackout",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Americký úřad pro potraviny FDA: jídlo a voda při výpadku proudu",
+    "url": "https://www.fda.gov/food/buy-store-serve-safe-food/food-and-water-safety-during-power-outages-and-floods",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "GasNet: pohotovostní linka 1239 (archivní kopie)",
+    "url": "https://web.archive.org/web/20250622204101/https://www.gasnet.cz/cs/ds-pohotovostni-linka/",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Velké Meziříčí: blackout, doporučení pro obyvatele (praktický návrh Archy, ne rada úřadu: zatím nejezdit výtahem)",
+    "url": "https://velkemezirici.cz/images/stories/2024/09/p%C5%99%C3%ADloha_1_Blackout_-_v%C5%A1eobecn%C3%A1_doporu%C4%8Den%C3%AD.pdf",
+    "datum": "2024"
+   }
+  ]
+ },
+ "vytah": {
+  "nadpis": "Někdo uvízl ve výtahu",
+  "veta": "Vzduch ve výtahu nedojde. Kdo je uvnitř, ať tam zůstane. Dveře nikdo nesmí páčit.",
+  "nikdy": [
+   "Nikdy nepáčte dveře a nelezte z výtahu sami. Hrozí pád do šachty."
+  ],
+  "volat": [
+   "150",
+   "112"
+  ],
+  "rekni": [
+   "Uvízl člověk ve výtahu.",
+   "Adresa, vchod a patro.",
+   "Kolik lidí tam je a jestli je někomu zle."
+  ],
+  "otazka": "Kde jste?",
+  "volby": [
+   {
+    "t": "Jsem uvnitř výtahu",
+    "kam": "vytah-uvnitr"
+   },
+   {
+    "t": "Slyším někoho z výtahu",
+    "kam": "vytah-venku"
+   },
+   {
+    "t": "Někomu ve výtahu je zle",
+    "kam": "zdravi"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "Unie výtahového průmyslu ČR na TZB-info: uvěznění ve výtahu",
+    "url": "https://www.tzb-info.cz/4109-jak-se-chovat-zustaneme-li-uvezneni-v-kleci-vytahu",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Výrobce výtahů Schindler: rady cestujícím",
+    "url": "https://www.schindler.com/ie/internet/en/about-schindler-ireland/safety/tips-for-riders.html",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Hasiči Jihomoravského kraje: tísňové volání",
+    "url": "https://www.krizport.cz/rady/chytre-blondynky-radi/tisnove-volani",
+    "datum": "otevřeno 25. 12. 2026"
+   }
+  ]
+ },
+ "vytah-uvnitr": {
+  "nadpis": "Jste ve výtahu",
+  "veta": "Zůstaňte uvnitř, vzduch nedojde. Volejte a bouchejte, ať o vás někdo ví.",
+  "nikdy": [
+   "Nikdy nepáčte dveře a nelezte z výtahu sami. Hrozí pád do šachty."
+  ],
+  "volat": [
+   "150",
+   "112"
+  ],
+  "rekni": [
+   "Jsem zavřený nebo zavřená ve výtahu.",
+   "Adresa, vchod a patro.",
+   "Kolik nás tu je a jestli je někomu zle."
+  ],
+  "kroky": [
+   {
+    "t": "Zmáčkněte tlačítko se zvonkem a držte ho, dokud se někdo neozve.",
+    "jinak": "Nic se neozývá? Bez proudu nemusí fungovat. Bouchejte na dveře a volejte."
+   },
+   {
+    "t": "Volejte číslo na štítku ve výtahu. Neberou to? Volejte hasiče na 150.",
+    "jinak": "Není signál? Zkuste 112. Spojí se i přes síť jiného operátora, když tam signál je."
+   },
+   {
+    "t": "Bouchněte třikrát na dveře a zavolejte. Chvíli poslouchejte a opakujte."
+   },
+   {
+    "t": "Sedněte si a šetřete baterii telefonu.",
+    "proc": "Budete ho potřebovat na volání."
+   },
+   {
+    "t": "Vystupte, až vám to řekne zachránce. Dívejte se pod nohy.",
+    "proc": "Výtah může stát výš nebo níž než podlaha."
+   }
+  ],
+  "otazka": "Co se děje?",
+  "volby": [
+   {
+    "t": "Je mi zle",
+    "kam": "zdravi"
+   },
+   {
+    "t": "Nedovolám se",
+    "p": "Nejde signál nebo to nikdo nebere",
+    "kam": "pomoc-nejde"
+   },
+   {
+    "t": "Už jsem venku",
+    "kam": "proud-kdy"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "Unie výtahového průmyslu ČR na TZB-info: uvěznění ve výtahu",
+    "url": "https://www.tzb-info.cz/4109-jak-se-chovat-zustaneme-li-uvezneni-v-kleci-vytahu",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Výrobce výtahů Schindler: rady cestujícím",
+    "url": "https://www.schindler.com/ie/internet/en/about-schindler-ireland/safety/tips-for-riders.html",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Hasiči Jihomoravského kraje: tísňové volání",
+    "url": "https://www.krizport.cz/rady/chytre-blondynky-radi/tisnove-volani",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Hasiči ČR: linka 112 při výpadku operátora (praktický návrh Archy, ne rada úřadu: sednout si, bouchat třikrát, šetřit telefon)",
+    "url": "https://hzscr.gov.cz/tisnova-linka-112-zustava-dostupna/",
+    "datum": "18. 12. 2026"
+   }
+  ]
+ },
+ "vytah-venku": {
+  "nadpis": "Někdo volá z výtahu",
+  "veta": "Řekněte nahlas: „Víme o vás. Zůstaňte uvnitř, voláme pomoc.“",
+  "nikdy": [
+   "Nikdy nepáčte dveře a nelezte z výtahu sami. Hrozí pád do šachty."
+  ],
+  "volat": [
+   "150",
+   "112"
+  ],
+  "rekni": [
+   "Uvízl člověk ve výtahu.",
+   "Adresa, vchod a patro.",
+   "Kolik lidí tam je a jestli je někomu zle."
+  ],
+  "kroky": [
+   {
+    "t": "Zeptejte se: „Kolik vás je? Je někomu zle?“",
+    "proc": "Je někomu zle? Volejte hned 150 a řekněte to."
+   },
+   {
+    "t": "Ať vám přečtou číslo servisu ze štítku uvnitř. Zavolejte tam.",
+    "jinak": "Nevidí ho, nebo servis nebere? Volejte hasiče na 150."
+   },
+   {
+    "t": "Zůstaňte u dveří a mluvte s nimi, dokud nepřijde pomoc.",
+    "jinak": "Musíte odejít? Pošlete místo sebe jiného souseda."
+   }
+  ],
+  "otazka": "Co se děje?",
+  "volby": [
+   {
+    "t": "Někomu ve výtahu je zle",
+    "kam": "zdravi"
+   },
+   {
+    "t": "Nedovolám se",
+    "p": "Nejde signál nebo to nikdo nebere",
+    "kam": "pomoc-nejde"
+   },
+   {
+    "t": "Obejít celý dům",
+    "kam": "obchuzka"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "Unie výtahového průmyslu ČR na TZB-info: uvěznění ve výtahu",
+    "url": "https://www.tzb-info.cz/4109-jak-se-chovat-zustaneme-li-uvezneni-v-kleci-vytahu",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Hasiči Jihomoravského kraje: tísňové volání (praktický návrh Archy, ne rada úřadu: zůstat u dveří a mluvit s lidmi uvnitř)",
+    "url": "https://www.krizport.cz/rady/chytre-blondynky-radi/tisnove-volani",
+    "datum": "otevřeno 25. 12. 2026"
+   }
+  ]
+ },
+ "draty": {
+  "nadpis": "Na zemi nebo na plotě leží drát",
+  "veta": "Nechoďte k němu. Držte všechny aspoň 20 metrů daleko, to jsou skoro dva autobusy. Volejte 112.",
+  "volat": [
+   "112",
+   "150"
+  ],
+  "rekni": [
+   "Spadl elektrický drát.",
+   "Kde přesně leží: obec, ulice, číslo domu nebo nejbližší křižovatka.",
+   "Jestli je u něj někdo zraněný."
+  ],
+  "nikdy": [
+   "Nesahejte na drát, na plot ani na auto, kterých se dotýká.",
+   "Drát ničím neodsouvejte, ani dřevem.",
+   "Neběhejte pro zraněného, který leží u drátu. Zasáhne to i vás."
+  ],
+  "kroky": [
+   {
+    "t": "Stojíte blízko? Odcházejte drobnými krůčky, nohy u sebe.",
+    "proc": "Proud jde i zemí. Dlouhý krok je nebezpečný."
+   },
+   {
+    "t": "Zastavte ostatní. Děti a psy držte doma nebo daleko."
+   },
+   {
+    "t": "Volejte 112 a řekněte, kde drát leží.",
+    "jinak": "Nejde volat? Pošlete SMS na 112, nebo někoho k hasičům jinou cestou, dál od drátu."
+   },
+   {
+    "t": "Jste v autě a drát leží na něm? Zůstaňte sedět a volejte 112.",
+    "jinak": "Auto hoří? Vyskočte snožmo a nedotkněte se auta a země zároveň. Pak odcházejte krůčky."
+   },
+   {
+    "t": "Nechoďte tam, ani když nikde nejde proud.",
+    "proc": "Proud se může kdykoli vrátit."
+   }
+  ],
+  "otazka": "Co teď?",
+  "volby": [
+   {
+    "t": "Někoho zasáhl proud",
+    "kam": "zdravi-elektrina"
+   },
+   {
+    "t": "Nedovolám se",
+    "p": "Nejde signál nebo to nikdo nebere",
+    "kam": "pomoc-nejde"
+   },
+   {
+    "t": "Co dělat bez proudu",
+    "kam": "proud-kdy"
+   },
+   {
+    "t": "Vichřice a bouřka, celý plán",
+    "kam": "#plan/vichrice"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "Skupina ČEZ: Bezpečnost a první pomoc při zásahu proudem (vzdálenost 20 metrů je opatrný návrh Archy)",
+    "url": "https://www.cez.cz/cs/clanky/bezpecnost-a-prvni-pomoc-pri-zasahu-elektrickym-proudem-163506",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Český červený kříž: Standardy první pomoci",
+    "url": "https://www.cervenykriz.eu/files/files/cz/standardy/standardy-prvni-pomoci-2023-ZL2026.pdf",
+    "datum": "1. 1. 2026"
+   },
+   {
+    "nazev": "ESFI, americká nadace pro bezpečnost elektřiny: Spadlé dráty",
+    "url": "https://www.kcc.ks.gov/images/PDFs/electric/ESFI-Downed-Power-Lines.pdf",
+    "datum": "z výpisu vyhledávače 25. 12. 2026"
+   }
+  ]
+ }
+}

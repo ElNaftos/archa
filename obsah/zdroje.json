@@ -1,9 +1,67 @@
 {
-  "poznamka": "Overene ceske verejne zdroje RSS/Atom. Aktualizace je rucni (python3 obsah/archa.py aktualizace). Stahuji se jen metadata a kratke shrnuti, original zustava u zdroje.",
+  "poznamka": "Zpravy se stahuji jen na kliknuti (python3 obsah/archa.py aktualizace). Uklada se nadpis, kratke shrnuti a odkaz, cely clanek zustava u zdroje. druh: urad = pise to primo urad, redakce = noviny nebo rozhlas, overeni = co koluje a neni pravda. Kazdy kanal byl vyzkousen 25. 12. 2026.",
   "zdroje": [
     {
+      "nazev": "ČHMÚ – výstrahy před počasím",
+      "url": "https://vystrahy-cr.chmi.cz/data/XOCZ50_OKPR.xml",
+      "druh": "urad",
+      "limit": 10,
+      "format": "cap",
+      "web": "https://vystrahy-cr.chmi.cz/"
+    },
+    {
+      "nazev": "Ministerstvo zdravotnictví",
+      "url": "https://mzd.gov.cz/feed/",
+      "druh": "urad",
+      "limit": 8
+    },
+    {
+      "nazev": "Státní zdravotní ústav",
+      "url": "https://szu.gov.cz/feed/",
+      "druh": "urad",
+      "limit": 6
+    },
+    {
+      "nazev": "SÚKL – léky",
+      "url": "https://sukl.gov.cz/feed/",
+      "druh": "urad",
+      "limit": 6
+    },
+    {
+      "nazev": "NÚKIB – kybernetická bezpečnost",
+      "url": "https://nukib.gov.cz/rss.xml",
+      "druh": "urad",
+      "limit": 6
+    },
+    {
       "nazev": "iROZHLAS – zprávy (Český rozhlas, veřejnoprávní)",
-      "url": "https://www.irozhlas.cz/rss/irozhlas/zpravy-domov"
+      "url": "https://www.irozhlas.cz/rss/irozhlas/zpravy-domov",
+      "druh": "redakce",
+      "limit": 12
+    },
+    {
+      "nazev": "ČT24 (Česká televize, veřejnoprávní)",
+      "url": "https://ct24.ceskatelevize.cz/rss/hlavni-zpravy",
+      "druh": "redakce",
+      "limit": 12
+    },
+    {
+      "nazev": "České noviny (ČTK)",
+      "url": "https://www.ceskenoviny.cz/sluzby/rss/cr.php",
+      "druh": "redakce",
+      "limit": 12
+    },
+    {
+      "nazev": "Manipulátoři.cz",
+      "url": "https://manipulatori.cz/feed/",
+      "druh": "overeni",
+      "limit": 8
+    },
+    {
+      "nazev": "CEDMO – ověřování",
+      "url": "https://cedmohub.eu/cs/feed/",
+      "druh": "overeni",
+      "limit": 5
     }
   ]
 }

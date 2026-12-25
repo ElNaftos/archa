@@ -1,0 +1,629 @@
+{
+ "voda": {
+  "nadpis": "Neteče voda",
+  "veta": "Vodu, kterou máte, si nechte na pití. Počítejte dva litry na osobu a den.",
+  "otazka": "Co potřebujete?",
+  "volby": [
+   {
+    "t": "Kde vzít pitnou vodu",
+    "kam": "voda-kde"
+   },
+   {
+    "t": "Nejde spláchnout záchod",
+    "kam": "zachod"
+   },
+   {
+    "t": "Nevím, jestli je voda pitná",
+    "kam": "voda-pitna"
+   },
+   {
+    "t": "Netopí a je mi zima",
+    "kam": "teplo"
+   },
+   {
+    "t": "V bytě je velké horko",
+    "kam": "vedro"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "72 hodin (Ministerstvo vnitra): voda",
+    "url": "https://www.72h.gov.cz/cs/voda",
+    "datum": "otevřeno 25. 12. 2026"
+   }
+  ]
+ },
+ "voda-kde": {
+  "nadpis": "Kde vzít pitnou vodu",
+  "veta": "Pijte jen vodu balenou, nebo z cisterny, kterou přistaví vodárna nebo obec.",
+  "kroky": [
+   {
+    "t": "Podívejte se, co máte: balenou vodu, džusy, čistou vodu v konvici, led z pitné vody.",
+    "proc": "Led z pitné vody můžete po rozmražení vypít."
+   },
+   {
+    "t": "Zeptejte se souseda nebo obce, kde stojí cisterna.",
+    "jinak": "Nikdo neví? Poslouchejte rozhlas a obecní hlášení."
+   },
+   {
+    "t": "Na cisternu vezměte čisté lahve s víčkem.",
+    "proc": "Několik malých lahví unesete snáz než kanystr.",
+    "jinak": "Neunesete je, nebo nezvládnete schody? Řekněte sousedovi: „Přinesete mi prosím dvě lahve vody?“"
+   },
+   {
+    "t": "Vodu uložte zavřenou, v chladu a ve tmě."
+   }
+  ],
+  "otazka": "Co dál?",
+  "volby": [
+   {
+    "t": "Vyčistit vodu, když jiná není",
+    "kam": "#plan/voda-najit-a-vycistit"
+   },
+   {
+    "t": "Nejde spláchnout záchod",
+    "kam": "zachod"
+   },
+   {
+    "t": "Zpět",
+    "kam": "voda"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "72 hodin (Ministerstvo vnitra): voda",
+    "url": "https://www.72h.gov.cz/cs/voda",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Hasiči Jihomoravského kraje: pitná voda",
+    "url": "https://www.krizport.cz/rady/rady-pro-obcany-pitna-voda",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Velké Meziříčí: blackout, doporučení pro obyvatele (praktický návrh Archy, ne rada úřadu: malé lahve a prosba k sousedovi)",
+    "url": "https://velkemezirici.cz/images/stories/2024/09/p%C5%99%C3%ADloha_1_Blackout_-_v%C5%A1eobecn%C3%A1_doporu%C4%8Den%C3%AD.pdf",
+    "datum": "2024"
+   }
+  ]
+ },
+ "voda-pitna": {
+  "nadpis": "Je ta voda pitná?",
+  "veta": "Nevíte to jistě? Nepijte ji. Pijte vodu balenou, nebo z cisterny.",
+  "kroky": [
+   {
+    "t": "Zhasl jen proud a voda teče pořád dál, čistá a bez zápachu? Většinou ji můžete pít.",
+    "proc": "Sám výpadek proudu vodu z vodovodu obvykle nezhorší.",
+    "jinak": "Máte vlastní studnu nebo čerpadlo v domě? Zeptejte se správce nebo vodárny. Zatím pijte balenou."
+   },
+   {
+    "t": "Přestala téct a zase teče? Je-li zelená, kalná nebo páchne, nepijte ji.",
+    "proc": "Když v potrubí klesne tlak, může se do něj dostat špína.",
+    "jinak": "Nevíte? Pijte balenou a zavolejte vodárnu."
+   },
+   {
+    "t": "Hlásí obec, vodárna nebo rozhlas, že se pít nemá? Řiďte se tím."
+   },
+   {
+    "t": "Je voda kalná, barevná nebo zapáchá? Nepijte ji a zavolejte vodárnu.",
+    "jinak": "Nejde volat? Zeptejte se obce nebo sousedů."
+   },
+   {
+    "t": "Máte studnu a byla povodeň? Vodu nepijte, dokud ji neprověří laboratoř.",
+    "proc": "Převaření z vody neodstraní chemii."
+   },
+   {
+    "t": "Úřad řekl, že vodu stačí převařit? Ať minutu bublá, pak deset minut stojí.",
+    "proc": "Var zničí bakterie. Chemii z vody neodstraní.",
+    "jinak": "Nemáte na čem vařit? Pijte jen balenou nebo z cisterny."
+   },
+   {
+    "t": "Píše někdo na internetu, že je voda otrávená? Pijte balenou a ověřte to u obce nebo v rozhlase.",
+    "proc": "Taková zpráva bývá lež. Kdyby byla pravda, převaření jed neodstraní."
+   }
+  ],
+  "otazka": "Co dál?",
+  "volby": [
+   {
+    "t": "Kde vzít pitnou vodu",
+    "kam": "voda-kde"
+   },
+   {
+    "t": "Celý návod na čištění vody",
+    "kam": "#plan/voda-najit-a-vycistit"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "72 hodin (Ministerstvo vnitra): bez elektřiny",
+    "url": "https://www.72h.gov.cz/cs/bez-elektriny",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Hasiči Jihomoravského kraje: pitná voda",
+    "url": "https://www.krizport.cz/rady/rady-pro-obcany-pitna-voda",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Ministerstvo zdravotnictví: hygiena při záplavách",
+    "url": "https://mzd.gov.cz/wp-content/uploads/2021/06/Pravidla-z%C3%A1kladn%C3%AD-hygieny-p%C5%99i-z%C3%A1plav%C3%A1ch.pdf",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Americký úřad EPA: nouzová dezinfekce vody",
+    "url": "https://www.epa.gov/ground-water-and-drinking-water/emergency-disinfection-drinking-water",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Litolab, vodárenská laboratoř: dezinfekce vody varem (praktický návrh Archy, ne rada úřadu: u kalné vody volat vodárnu, u vlastní studny a čerpadla v domě se napřed zeptat)",
+    "url": "https://voda.sumvald.cz/02_Postup%20dezinfekce%20vody.pdf",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Státní zdravotní ústav: časopis Hygiena, znečištění vodovodu po výpadku proudu",
+    "url": "https://hygiena.szu.cz/pdfs/hyg/2019/01/06.pdf",
+    "datum": "2019"
+   }
+  ]
+ },
+ "zachod": {
+  "nadpis": "Záchod bez vody",
+  "veta": "Nádržka spláchne už jen jednou. Pak dejte do mísy pevný pytel na odpad.",
+  "kroky": [
+   {
+    "t": "Vložte do mísy pytel. Na dno dejte noviny nebo kočkolit.",
+    "proc": "Nasákne to tekutinu."
+   },
+   {
+    "t": "Po použití pytel pevně zavažte."
+   },
+   {
+    "t": "Dejte ho do dalších dvou pytlů a do běžného odpadu.",
+    "jinak": "Odpad se neodváží, nebo nezvládnete schody? Dejte pytle do kbelíku s volným víkem na balkon."
+   },
+   {
+    "t": "Umyjte si ruce mýdlem a trochou vody, nebo použijte dezinfekci.",
+    "proc": "Špinavé ruce přenášejí nemoci.",
+    "jinak": "Nemáte ani jedno? Otřete ruce vlhčeným ubrouskem."
+   }
+  ],
+  "otazka": "Co dál?",
+  "volby": [
+   {
+    "t": "Celý návod na záchod a hygienu",
+    "kam": "#plan/zachod-bez-vody"
+   },
+   {
+    "t": "Zpět",
+    "kam": "voda"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "72 hodin (Ministerstvo vnitra): bez elektřiny",
+    "url": "https://www.72h.gov.cz/cs/bez-elektriny",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "72 hodin (Ministerstvo vnitra): voda",
+    "url": "https://www.72h.gov.cz/cs/voda",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Hasiči ČR: hygiena a toaleta bez vody",
+    "url": "https://hzscr.gov.cz/rady-obyvatelstvu/soubory/V%C3%BDpadek%20elekt%C5%99iny%20-%20Hygiena%20a%20toaleta%20bez%20vody.pdf",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Ministerstvo zdravotnictví: hygiena při záplavách (praktický návrh Archy, ne rada úřadu: kbelík s víkem na balkoně)",
+    "url": "https://mzd.gov.cz/wp-content/uploads/2021/06/Pravidla-z%C3%A1kladn%C3%AD-hygieny-p%C5%99i-z%C3%A1plav%C3%A1ch.pdf",
+    "datum": "otevřeno 25. 12. 2026"
+   }
+  ]
+ },
+ "teplo": {
+  "nadpis": "Netopí a je zima",
+  "veta": "Oblečte si víc vrstev a čepici. Zůstaňte všichni v jedné místnosti a zavřete dveře.",
+  "nikdy": [
+   "Nikdy nepouštějte centrálu doma, v garáži ani na balkoně. Negrilujte uvnitř. Neviditelný plyn může zabít celou rodinu.",
+   "Netopte plynovým sporákem ani troubou. Vzniká při tom stejný jedovatý plyn."
+  ],
+  "otazka": "Je někdo zmatený, ospalý nebo se přestal třást?",
+  "volby": [
+   {
+    "t": "Ano",
+    "p": "Tohle spěchá",
+    "kam": "zdravi-podchlazeni"
+   },
+   {
+    "t": "Ne, jen je nám zima",
+    "kam": "teplo-kroky"
+   },
+   {
+    "t": "Bolí nás hlava, je nám špatně",
+    "p": "Může to být jedovatý plyn",
+    "kam": "ohen-co"
+   },
+   {
+    "t": "Nejde nám plyn",
+    "p": "A žádný zápach necítíme",
+    "kam": "teplo-plyn"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "72 hodin (Ministerstvo vnitra): bez elektřiny",
+    "url": "https://www.72h.gov.cz/cs/bez-elektriny",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Hasiči Jihomoravského kraje: únik oxidu uhelnatého",
+    "url": "https://www.krizport.cz/system/files/files/download/16-unik-oxidu-uhelnateho-1.pdf",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Hasiči Jihomoravského kraje: únik zemního plynu",
+    "url": "https://www.krizport.cz/system/files/files/download/17-unik-zemniho-plynu-1.pdf",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Ministerstvo zdravotnictví: oxid uhelnatý",
+    "url": "https://mzd.gov.cz/?p=127889",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Americký úřad Ready.gov: centrála aspoň 6 metrů od domu",
+    "url": "https://www.ready.gov/power-outages",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Americký úřad EPA: vzduch v domě při výpadku proudu, centrála ne na balkoně (praktický návrh Archy, ne rada úřadu: čepice)",
+    "url": "https://www.epa.gov/emergencies-iaq/power-outages-and-indoor-air-quality-iaq",
+    "datum": "otevřeno 25. 12. 2026"
+   }
+  ]
+ },
+ "teplo-kroky": {
+  "nadpis": "Jak se zahřát",
+  "veta": "Zahřívejte lidi, ne celý byt.",
+  "nikdy": [
+   "Nikdy nepouštějte centrálu doma, v garáži ani na balkoně. Negrilujte uvnitř. Neviditelný plyn může zabít celou rodinu.",
+   "Netopte plynovým sporákem ani troubou. Vzniká při tom stejný jedovatý plyn."
+  ],
+  "kroky": [
+   {
+    "t": "Vyberte jednu menší místnost. Ostatní dveře zavřete."
+   },
+   {
+    "t": "Oblečte si víc vrstev, čepici a suché ponožky."
+   },
+   {
+    "t": "Okna zakryjte závěsem nebo dekou. Na podlahu dejte koberce nebo deky.",
+    "proc": "Místnost pak drží teplo déle."
+   },
+   {
+    "t": "Spěte všichni pohromadě pod více dekami.",
+    "jinak": "Jste doma sami? Vezměte si víc dek a nechte si čepici i na spaní."
+   },
+   {
+    "t": "Jezte pravidelně a pijte teplé nápoje. Alkohol nepijte.",
+    "proc": "Alkohol zahřeje jen na chvíli a zhorší úsudek.",
+    "jinak": "Nemáte na čem ohřívat? Jezte pravidelně i studené jídlo."
+   },
+   {
+    "t": "Zeptejte se souseda nebo obce, kde se dá přes den ohřát.",
+    "proc": "Stačí jít na pár hodin.",
+    "jinak": "Nezvládnete cestu? Požádejte souseda, ať za vámi chodí ráno a večer."
+   }
+  ],
+  "otazka": "Co dál?",
+  "volby": [
+   {
+    "t": "Někdo je zmatený nebo ospalý",
+    "p": "Tohle spěchá",
+    "kam": "zdravi-podchlazeni"
+   },
+   {
+    "t": "Celý plán tepla v jedné místnosti",
+    "kam": "#plan/teplo-v-jedne-mistnosti"
+   },
+   {
+    "t": "Panelák bez tepla a vody",
+    "kam": "#plan/panelak-bez-energii"
+   },
+   {
+    "t": "Zpět na začátek",
+    "kam": "domu"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "72 hodin (Ministerstvo vnitra): bez elektřiny",
+    "url": "https://www.72h.gov.cz/cs/bez-elektriny",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Hasiči ČR: vaření a ohřev bez elektřiny",
+    "url": "https://hzscr.gov.cz/rady-obyvatelstvu/soubory/V%C3%BDpadek%20elekt%C5%99iny%20-%20Va%C5%99en%C3%AD%20a%20oh%C5%99ev%20bez%20elekt%C5%99iny.pdf",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Velké Meziříčí: blackout, doporučení pro obyvatele",
+    "url": "https://velkemezirici.cz/images/stories/2024/09/p%C5%99%C3%ADloha_1_Blackout_-_v%C5%A1eobecn%C3%A1_doporu%C4%8Den%C3%AD.pdf",
+    "datum": "2024"
+   },
+   {
+    "nazev": "Hasiči Jihomoravského kraje: únik zemního plynu",
+    "url": "https://www.krizport.cz/system/files/files/download/17-unik-zemniho-plynu-1.pdf",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Americký úřad Ready.gov: centrála aspoň 6 metrů od domu",
+    "url": "https://www.ready.gov/power-outages",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Americký úřad EPA: vzduch v domě při výpadku proudu, centrála ne na balkoně (praktický návrh Archy, ne rada úřadu: čepice, suché ponožky, ohřát se jinde a domluva se sousedem)",
+    "url": "https://www.epa.gov/emergencies-iaq/power-outages-and-indoor-air-quality-iaq",
+    "datum": "otevřeno 25. 12. 2026"
+   }
+  ]
+ },
+ "teplo-plyn": {
+  "nadpis": "Nejde plyn a nic necítíte",
+  "veta": "Zavřete kohout u sporáku i u kotle. Zavolejte 1239 a počkejte na plynaře.",
+  "volat": [
+   "1239"
+  ],
+  "rekni": [
+   "Neteče nám plyn. Zápach necítím.",
+   "Adresa a patro.",
+   "Moje jméno a číslo telefonu."
+  ],
+  "nikdy": [
+   "Nikdy netopte ani nevařte uvnitř na grilu. Neviditelný plyn může zabít celou rodinu."
+  ],
+  "kroky": [
+   {
+    "t": "Vypněte sporák i kotel a zavřete u nich plynový kohout.",
+    "proc": "Plyn pak nebude unikat, až zase poteče.",
+    "jinak": "Nevíte, kde kohout je, nebo na něj nedosáhnete? Zavřete knoflíky sporáku a řekněte to na lince 1239."
+   },
+   {
+    "t": "Zavolejte 1239 a řekněte adresu.",
+    "proc": "Linka platí v celé republice, ve dne i v noci.",
+    "jinak": "Nejde volat? Požádejte souseda, který má signál."
+   },
+   {
+    "t": "Plyn zase teče? Kotel a sporák zapněte, až to dovolí plynaři."
+   }
+  ],
+  "otazka": "Co dál?",
+  "volby": [
+   {
+    "t": "Teď cítím plyn",
+    "p": "Na nic nesahejte a jděte ven",
+    "kam": "ohen-plyn-ano"
+   },
+   {
+    "t": "Je nám zima",
+    "kam": "teplo-kroky"
+   },
+   {
+    "t": "Jak vařit bez plynu",
+    "kam": "#plan/vareni-bez-proudu"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "GasNet: pohotovostní linka 1239 (archivní kopie)",
+    "url": "https://web.archive.org/web/20250622204101/https://www.gasnet.cz/cs/ds-pohotovostni-linka/",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Hasiči Jihomoravského kraje: blackout",
+    "url": "https://www.krizport.cz/rady/rady-pro-obcany-blackout",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Hasiči Jihomoravského kraje: únik oxidu uhelnatého",
+    "url": "https://www.krizport.cz/system/files/files/download/16-unik-oxidu-uhelnateho-1.pdf",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "ČEZ: únik plynu (praktický návrh Archy, ne rada úřadu: zavřít kohouty už při výpadku, zdroje to radí při úniku)",
+    "url": "https://www.cez.cz/cs/clanky/plyn/jak-poznat-unik-plynu-5-zasad-pro-vasi-bezpecnost-174060",
+    "datum": "otevřeno 25. 12. 2026"
+   }
+  ]
+ },
+ "vedro": {
+  "nadpis": "V bytě je velké horko",
+  "veta": "Je venku tepleji než uvnitř? Zavřete okna a zatáhněte závěsy. Napijte se vody.",
+  "otazka": "Je někdo zmatený, omdlévá, má křeče nebo velmi horké tělo?",
+  "volat": [
+   "155",
+   "112"
+  ],
+  "volby": [
+   {
+    "t": "Ano",
+    "p": "Volejte hned",
+    "kam": "vedro-upal"
+   },
+   {
+    "t": "Ne",
+    "kam": "vedro-kroky"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "72 hodin (Ministerstvo vnitra): bez elektřiny",
+    "url": "https://www.72h.gov.cz/cs/bez-elektriny",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Hasiči ČR: jak zvládnout vysoké teploty",
+    "url": "https://hzscr.gov.cz/rady-obyvatelstvu/soubory/V%C3%BDpadek%20elekt%C5%99iny%20-%20Jak%20zvl%C3%A1dnout%20vysok%C3%A9%20teploty.pdf",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Světová zdravotnická organizace: jak se chránit v horku",
+    "url": "https://www.who.int/news-room/questions-and-answers/item/heatwaves-how-to-stay-cool",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "ZACHRANNASLUZBA.CZ: první pomoc v doporučeních 2025",
+    "url": "https://zachrannasluzba.cz/prvni-pomoc-v-guidelines-2025/",
+    "datum": "3. 11. 2025"
+   }
+  ]
+ },
+ "vedro-upal": {
+  "nadpis": "Může to být úpal",
+  "veta": "Volejte 155 a hned člověka ochlazujte vodou. Nečekejte s tím na sanitku.",
+  "volat": [
+   "155",
+   "112"
+  ],
+  "rekni": [
+   "Člověk je přehřátý a je zmatený, má křeče nebo nereaguje.",
+   "Jsem na adrese: ulice, číslo domu, obec, patro a jméno na zvonku."
+  ],
+  "nikdy": [
+   "Nedávejte pít člověku, který je zmatený nebo nereaguje. Mohl by se udusit."
+  ],
+  "kroky": [
+   {
+    "t": "Volejte 155 na hlasitý odposlech a začněte ho chladit.",
+    "jinak": "Nejde to? Zkuste 112 a chlaďte ho dál."
+   },
+   {
+    "t": "Odveďte ho do stínu nebo do nejchladnější místnosti. Svlékněte mu, co jde.",
+    "jinak": "Neunesete ho? Zastiňte ho a chlaďte ho tam, kde je."
+   },
+   {
+    "t": "Polévejte ho studenou vodou, nebo ho dejte pod studenou sprchu. Ovívejte ho.",
+    "proc": "Čím dřív ho ochladíte, tím líp.",
+    "jinak": "Neteče voda? Ovívejte ho. Přikládejte mokré ručníky a zmražené lahve zabalené v utěrce."
+   },
+   {
+    "t": "Chlaďte čtvrt hodiny, nebo dokud nezačne mluvit a chápat jako obvykle.",
+    "jinak": "Přestal reagovat? Klepněte nahoře na „Už nereaguje“."
+   },
+   {
+    "t": "Je při sobě a polyká? Dávejte mu studenou vodu po malých doušcích.",
+    "jinak": "Je zmatený nebo ospalý? Nic mu do pusy nedávejte."
+   }
+  ],
+  "otazka": "Co teď?",
+  "volby": [
+   {
+    "t": "Už nereaguje",
+    "p": "Nehýbe se a neodpovídá",
+    "kam": "zdravi-nereaguje"
+   },
+   {
+    "t": "Nedovolám se",
+    "p": "Nejde signál nebo to nikdo nebere",
+    "kam": "pomoc-nejde"
+   },
+   {
+    "t": "Je mu líp",
+    "p": "Jak dál chránit byt a lidi",
+    "kam": "vedro-kroky"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "ZACHRANNASLUZBA.CZ: první pomoc v doporučeních 2025",
+    "url": "https://zachrannasluzba.cz/prvni-pomoc-v-guidelines-2025/",
+    "datum": "3. 11. 2025"
+   },
+   {
+    "nazev": "Britská rada pro resuscitaci: první pomoc, úpal",
+    "url": "https://www.resus.org.uk/library/2025-resuscitation-guidelines/first-aid-guidelines",
+    "datum": "2025"
+   },
+   {
+    "nazev": "Nemocnice Motol: úpal a úžeh (praktický návrh Archy, ne rada úřadu: zmražené lahve zabalit do utěrky)",
+    "url": "https://www.fnmotol.cz/wp-content/uploads/upal-a-uzeh.pdf",
+    "datum": "otevřeno 25. 12. 2026"
+   }
+  ]
+ },
+ "vedro-kroky": {
+  "nadpis": "Jak přežít horko",
+  "veta": "Když je venku tepleji než uvnitř, mějte zavřeno a zataženo. Větrejte v noci a brzy ráno.",
+  "kroky": [
+   {
+    "t": "Pijte vodu po celý den, i když nemáte žízeň. Alkohol nepijte.",
+    "jinak": "Omezil vám lékař pití? Zavolejte mu dnes a zeptejte se, kolik smíte v horku vypít."
+   },
+   {
+    "t": "Chlaďte si krk a zápěstí vodou nebo mokrým ručníkem."
+   },
+   {
+    "t": "Mezi 11. a 18. hodinou nechoďte ven.",
+    "jinak": "Musíte ven? Jděte ve stínu, s vodou a něčím na hlavě."
+   },
+   {
+    "t": "Ráno a večer zkontrolujte staršího souseda, který je sám.",
+    "proc": "Starší, nemocné a osamělé lidi horko ohrožuje nejvíc.",
+    "jinak": "Nemůžete k němu? Zavolejte mu, nebo požádejte někoho z jeho patra."
+   }
+  ],
+  "otazka": "Co dál?",
+  "volby": [
+   {
+    "t": "Někdo je zmatený nebo omdlévá",
+    "p": "Tohle spěchá",
+    "kam": "vedro-upal"
+   },
+   {
+    "t": "Celý plán do velkého horka",
+    "kam": "#plan/velke-horko"
+   },
+   {
+    "t": "Neteče voda",
+    "kam": "voda"
+   },
+   {
+    "t": "Zpět na začátek",
+    "kam": "domu"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "72 hodin (Ministerstvo vnitra): bez elektřiny",
+    "url": "https://www.72h.gov.cz/cs/bez-elektriny",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Hasiči ČR: jak zvládnout vysoké teploty",
+    "url": "https://hzscr.gov.cz/rady-obyvatelstvu/soubory/V%C3%BDpadek%20elekt%C5%99iny%20-%20Jak%20zvl%C3%A1dnout%20vysok%C3%A9%20teploty.pdf",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Ministerstvo zdravotnictví: horké dny",
+    "url": "https://mzd.gov.cz/mzd-pripomina-zasady-bezpecneho-chovani-behem-horkych-dnu/",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Světová zdravotnická organizace: jak se chránit v horku",
+    "url": "https://www.who.int/news-room/questions-and-answers/item/heatwaves-how-to-stay-cool",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Nemocnice Motol: úpal a úžeh",
+    "url": "https://www.fnmotol.cz/wp-content/uploads/upal-a-uzeh.pdf",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "ČT24: rady do horka, pití u nemocných srdcem a ledvinami",
+    "url": "https://ct24.ceskatelevize.cz/clanek/veda/kdyz-je-horko-k-zalknuti-12-tipu-jak-prezit-ve-zdravi-362304",
+    "datum": "otevřeno 25. 12. 2026"
+   }
+  ]
+ }
+}

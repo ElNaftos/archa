@@ -7,12 +7,15 @@ from pathlib import Path
 KOREN=Path(__file__).resolve().parent.parent
 DATA=json.loads((Path(__file__).with_name('data.json')).read_text('utf8'))
 VOLBA=KOREN/'nastroje'/'volba.txt'
-SADY=['zaklad','doporucene','vse']
+SADY=['zaklad','doporucene','vse','obrazky']
 POPIS={'zaklad':'Základ: krizové plány, rádio, podrobná mapa Česka, přehledová mapa Evropy, lékařská WikiSkripta',
        'doporucene':'Doporučené: navíc celá česká Wikipedie',
-       'vse':'Vše: navíc tisíce návodů iFixit (anglicky) a okolní země'}
+       'vse':'Vše: navíc tisíce návodů iFixit (anglicky) a okolní země',
+       'obrazky':'Vše s obrázky: Wikipedie i s fotkami a schématy'}
 def gb(b): return f'{b/1e9:.1f} GB'.replace('.',',')
-def soubory(sada): return [s for s in DATA['soubory'] if SADY.index(s['sada'])<=SADY.index(sada)]
+def soubory(sada):
+    S=[s for s in DATA['soubory'] if SADY.index(s['sada'])<=SADY.index(sada)]; pryc={s.get('misto') for s in S}
+    return [s for s in S if s['nazev'] not in pryc]          # Wikipedie s obrázky nahrazuje tu bez obrázků
 def hotovo(s): p=KOREN/s['kam']; return p.is_file() and p.stat().st_size==s['velikost']
 def otisk(p):
     with open(p,'rb') as f: return hashlib.file_digest(f,'sha256').hexdigest()
@@ -59,6 +62,9 @@ def indexy():
         if any(k.glob(vzor)) and not (k/(kniha+'.idx')).is_file():
             print('Připravuji hledání…'+(' U Wikipedie to trvá několik minut.' if kniha=='wiki' else ''),flush=True)
             subprocess.run([sys.executable,'-X','utf8','-B',str(KOREN/'obsah'/'portal'/'knihovna.py'),kniha],check=False)
+    if (k/'wiki.idx').is_file() and not (k/'wiki-poloha.db').is_file():
+        print('Připravuji články na mapu…',flush=True)
+        subprocess.run([sys.executable,'-X','utf8','-B',str(KOREN/'obsah'/'portal'/'knihovna.py'),'poloha'],check=False)
 
 def main():
     for f in(sys.stdout,sys.stderr):
@@ -68,9 +74,9 @@ def main():
     if sada not in SADY:
         print('\nCo má Archa umět bez internetu? Stahuje se jen jednou.\n')
         for i,x in enumerate(SADY,1): print(f"  {i}  {POPIS[x]}  ({gb(sum(s['velikost'] for s in soubory(x)))})")
-        try: v=input('\nNapište 1, 2 nebo 3 a stiskněte Enter (samotný Enter = 2): ').strip()
+        try: v=input('\nNapište 1, 2, 3 nebo 4 a stiskněte Enter (samotný Enter = 2): ').strip()
         except EOFError: v=''
-        sada=SADY[int(v)-1] if v in('1','2','3') else 'doporucene'
+        sada=SADY[int(v)-1] if v in('1','2','3','4') else 'doporucene'
     chybi=[s for s in soubory(sada) if not hotovo(s)]
     if chybi:
         # Navíc místo na hledání (index Wikipedie má skoro 1 GB) a rezerva.

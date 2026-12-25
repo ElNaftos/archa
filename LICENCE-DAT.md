@@ -9,8 +9,10 @@
 | Wikipedie | [přispěvatelé Wikipedie](https://cs.wikipedia.org/) přes Kiwix | CC BY-SA 4.0 |
 | WikiSkripta | [WikiSkripta](https://www.wikiskripta.eu/) přes Kiwix | CC BY 4.0 |
 | Wikiknihy | [Wikiknihy](https://cs.wikibooks.org/) přes Kiwix | CC BY-SA 4.0 |
+| Průvodce Co se děje (`obsah/portal/data/pomoc/`) | projekt Archa, zdroje u každé obrazovky | CC BY-SA 4.0 |
+| Namluvené návody (`obsah/portal/web/zvuk/`) | projekt Archa, umělý hlas [Piper](https://github.com/OHF-Voice/piper1-gpl) `cs_CZ-jirka-medium`, nahrávky hlasu CC0, základní model podle [Hi-Fi TTS](https://www.openslr.org/109/) (CC BY 4.0, E. Bakhturina a kol.) | CC BY-SA 4.0 |
 | Mapy `*.pmtiles` | © [přispěvatelé OpenStreetMap](https://www.openstreetmap.org/copyright), [Protomaps](https://protomaps.com/) | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) |
-| Místa, silnice a ulice `*.db`, `ulice.idx` | © přispěvatelé OpenStreetMap, výřezy [Geofabrik](https://download.geofabrik.de/) | ODbL 1.0 |
+| Místa, silnice a ulice `*.db`, `ulice.idx`, `mesta.json` | © přispěvatelé OpenStreetMap, výřezy [Geofabrik](https://download.geofabrik.de/) | ODbL 1.0 |
 | Úkryty `public.db` | městské části Praha 6 a 7, Bratislava, [KG PSP](https://dane.gov.pl/pl/dataset/28058), polohy z OpenStreetMap | podrobnosti v `aplikace/atlas/ZDROJE.md` |
 | Vysílače | [Český rozhlas](https://portal.rozhlas.cz/vysilace) | veřejný přehled kmitočtů |
 | Mapa krajů | CIA | volné dílo |

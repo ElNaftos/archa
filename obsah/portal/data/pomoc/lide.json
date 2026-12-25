@@ -1,0 +1,1333 @@
+{
+ "nevim": {
+  "nadpis": "Nevím, co se děje",
+  "veta": "Mnoho lidí v první chvíli ztuhne. Udělejte teď jen jednu věc: rozhlédněte se a odpovězte.",
+  "otazka": "Co z toho vidíte, slyšíte nebo cítíte?",
+  "volby": [
+   {
+    "t": "Kouř, oheň nebo plyn",
+    "kam": "ohen"
+   },
+   {
+    "t": "Siréna, výbuch nebo stoupá voda",
+    "kam": "odejit"
+   },
+   {
+    "t": "Někdo se nehýbe nebo krvácí",
+    "kam": "zdravi"
+   },
+   {
+    "t": "Nesvítí světlo nebo neteče voda",
+    "kam": "proud"
+   },
+   {
+    "t": "Nic z toho, ale mám strach",
+    "kam": "strach"
+   },
+   {
+    "t": "Chci vědět, co se stalo",
+    "kam": "zpravy"
+   },
+   {
+    "t": "Volá nebo klepe někdo cizí",
+    "kam": "podvod"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "72 hodin (Ministerstvo vnitra): informace (praktický návrh Archy, ne rada úřadu: rozhlédnout se a vybrat jednu věc)",
+    "url": "https://www.72h.gov.cz/cs/informace-komunikace",
+    "datum": "otevřeno 25. 12. 2026"
+   }
+  ]
+ },
+ "strach": {
+  "nadpis": "Mám strach",
+  "veta": "Položte obě nohy na zem. Vydechujte pomalu, déle než nadechujete. I silná panika přejde.",
+  "otazka": "Tlačí vás na hrudi, nebo se vám těžko dýchá?",
+  "volby": [
+   {
+    "t": "Ano, nebo si nejsem jistý",
+    "p": "Volejte 155 a dýchejte takhle dál",
+    "kam": "zdravi-hrud"
+   },
+   {
+    "t": "Ne",
+    "kam": "strach-kroky"
+   },
+   {
+    "t": "Bojím se, že si něco udělám",
+    "p": "Pomoc je ve dne i v noci",
+    "kam": "strach-krize"
+   },
+   {
+    "t": "Doma mi někdo ubližuje",
+    "kam": "nasili"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "Světová zdravotnická organizace: první psychická pomoc, česká příručka",
+    "url": "https://tarantula.ruk.cuni.cz/AKTUALITY-8343-version1-prvni_psychicka_pomoc___prirucka_szo.pdf",
+    "datum": "2019"
+   }
+  ]
+ },
+ "strach-kroky": {
+  "nadpis": "Krok po kroku se strachem",
+  "veta": "Dejte strachu malý úkol. Dělejte jeden krok po druhém.",
+  "kroky": [
+   {
+    "t": "Sedněte si. Opřete obě chodidla o podlahu."
+   },
+   {
+    "t": "Pomalu se nadechněte a ještě pomaleji vydechněte. Několikrát za sebou."
+   },
+   {
+    "t": "Poklepejte si dlaněmi na stehna. Řekněte, co kolem sebe vidíte a slyšíte."
+   },
+   {
+    "t": "Zaklepejte na souseda, kterého znáte: „Můžeme se ráno a večer zkontrolovat?“",
+    "proc": "Ve dvou je pomoc blíž.",
+    "jinak": "Nikdo takový tu není? Zavolejte někomu z rodiny."
+   },
+   {
+    "t": "Zavolejte Linku první psychické pomoci: 116 123.",
+    "proc": "Zdarma, ve dne i v noci.",
+    "jinak": "Nejde telefon? Jděte za někým, koho znáte."
+   },
+   {
+    "t": "Je vám přes šedesát? Můžete volat i Senior telefon 800 157 157.",
+    "proc": "Zdarma, ve dne i v noci."
+   }
+  ],
+  "otazka": "Co by teď pomohlo?",
+  "volby": [
+   {
+    "t": "Vědět, co se děje",
+    "kam": "zpravy"
+   },
+   {
+    "t": "Najít své blízké",
+    "kam": "blizci"
+   },
+   {
+    "t": "Něco si připravit",
+    "kam": "pripravit"
+   },
+   {
+    "t": "Bojím se, že si něco udělám",
+    "p": "Pomoc je ve dne i v noci",
+    "kam": "strach-krize"
+   },
+   {
+    "t": "Zpět na začátek",
+    "kam": "domu"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "Světová zdravotnická organizace: první psychická pomoc, česká příručka",
+    "url": "https://tarantula.ruk.cuni.cz/AKTUALITY-8343-version1-prvni_psychicka_pomoc___prirucka_szo.pdf",
+    "datum": "2019"
+   },
+   {
+    "nazev": "Portál veřejné správy: čísla 116",
+    "url": "https://portal.gov.cz/informace/cisla-116-harmonizovane-sluzby-se-socialni-hodnotou-INF-415",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Život 90: Senior telefon 800 157 157",
+    "url": "https://www.zivot90.cz/cs/asistence/senior-telefon",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "72 hodin (Ministerstvo vnitra a hasiči): příručka (praktický návrh Archy, ne rada úřadu: domluva se sousedem)",
+    "url": "https://www.72h.gov.cz/public/files/2025-09/72-hodin-Jak-se-pripravit-na-krizove-situace-a-spolecne-je-zvladnout_.pdf",
+    "datum": "září 2025"
+   }
+  ]
+ },
+ "strach-krize": {
+  "nadpis": "Bojím se, že si něco udělám",
+  "veta": "Hrozí to teď? Volejte 155 nebo 112. Jinak volejte 116 123, ve dne i v noci.",
+  "volat": [
+   "116 123",
+   "155",
+   "112"
+  ],
+  "rekni": [
+   "Bojím se, že si něco udělám.",
+   "Jsem na adrese: ulice, číslo domu, obec a patro.",
+   "Jestli je tu někdo se mnou."
+  ],
+  "kroky": [
+   {
+    "t": "Zavolejte 116 123, Linku první psychické pomoci. Je zdarma a nepřetržitá.",
+    "jinak": "Nedovoláte se? Zkuste 112. Nejde ani to? Jděte za někým, koho znáte, nebo do nemocnice."
+   },
+   {
+    "t": "Nebuďte na to sami. Řekněte někomu, komu věříte: „Zůstaňte prosím se mnou.“",
+    "proc": "Mluvit o tom může pomoct.",
+    "jinak": "Nikdo tu není? Zůstaňte na telefonu s linkou 116 123."
+   },
+   {
+    "t": "Dejte léky a ostré věci někomu, komu věříte, nebo z dosahu.",
+    "jinak": "Nejde to? Odejděte od nich do jiné místnosti nebo k sousedovi, kterého znáte."
+   },
+   {
+    "t": "Nepijte teď alkohol.",
+    "proc": "Může všechno jen zhoršit."
+   },
+   {
+    "t": "Je vám do 26 let? Můžete volat i Linku bezpečí 116 111.",
+    "proc": "Zdarma, ve dne i v noci."
+   },
+   {
+    "t": "Bojíte se o někoho jiného? Nenechávejte ho samotného a volejte 112.",
+    "jinak": "Nejde telefon? Zůstaňte s ním a pošlete pro pomoc souseda."
+   }
+  ],
+  "otazka": "Co teď?",
+  "volby": [
+   {
+    "t": "Už se něco stalo",
+    "p": "Léky, krvácení nebo jiné zranění. Volejte 155",
+    "kam": "zdravi"
+   },
+   {
+    "t": "Nedovolám se",
+    "p": "Nejde signál nebo to nikdo nebere",
+    "kam": "pomoc-nejde"
+   },
+   {
+    "t": "Zpět ke strachu",
+    "p": "Dech, sousedé a další linky",
+    "kam": "strach-kroky"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "Národní ústav duševního zdraví: manuál pomoci při riziku sebevraždy (archivní kopie)",
+    "url": "https://web.archive.org/web/20261124144137/https://sebevrazdy.nudz.cz/wp-content/uploads/2023/09/Manual-pomoci-pri-riziku-sebevrazdy.pdf",
+    "datum": "září 2023"
+   },
+   {
+    "nazev": "ČT edu a dětský ochránce práv: prevence sebevražd",
+    "url": "https://edu.ceskatelevize.cz/storage/worksheet/ochrance/prevence-sebevrazd-u-deti-a-mladistvych.pdf",
+    "datum": "12. 4. 2021"
+   },
+   {
+    "nazev": "Portál veřejné správy: čísla 116",
+    "url": "https://portal.gov.cz/informace/cisla-116-harmonizovane-sluzby-se-socialni-hodnotou-INF-415",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "72 hodin (Ministerstvo vnitra a hasiči): příručka (praktický návrh Archy, ne rada úřadu: odejít od léků a ostrých věcí do jiné místnosti)",
+    "url": "https://www.72h.gov.cz/public/files/2025-09/72-hodin-Jak-se-pripravit-na-krizove-situace-a-spolecne-je-zvladnout_.pdf",
+    "datum": "září 2025"
+   }
+  ]
+ },
+ "zpravy": {
+  "nadpis": "Co je pravda?",
+  "veta": "Archa neví, co se děje venku. Zapněte rádio a poslouchejte Radiožurnál.",
+  "kroky": [
+   {
+    "t": "Zapněte rádio. Nalaďte stanici pro svou obec.",
+    "jinak": "Nemáte rádio? Jde vám internet? Otevřete stránky Českého rozhlasu, hasičů nebo své obce. Jinak se zeptejte souseda."
+   },
+   {
+    "t": "Zeptejte se: kdo to říká? Je to úřad, hasiči nebo rozhlas?",
+    "proc": "Když nevíte, kdo to říká, zatím tomu nevěřte."
+   },
+   {
+    "t": "Řekl to i druhý důvěryhodný zdroj? Počkejte na něj.",
+    "proc": "Při siréně, kouři nebo velké vodě nečekejte a jednejte hned."
+   },
+   {
+    "t": "Straší vás ta zpráva, nebo spěchá? Neposílejte ji dál.",
+    "proc": "Lživé zprávy sázejí na strach a vztek."
+   }
+  ],
+  "otazka": "Co dál?",
+  "volby": [
+   {
+    "t": "Číslo rádia pro moji obec",
+    "kam": "#radio"
+   },
+   {
+    "t": "Slyším sirénu nebo vidím nebezpečí",
+    "kam": "nevim"
+   },
+   {
+    "t": "Falešné zprávy a válka",
+    "kam": "#plan/valecny-stav-a-dezinformace"
+   },
+   {
+    "t": "Někdo po mně chce peníze",
+    "kam": "podvod"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "72 hodin (Ministerstvo vnitra): informace",
+    "url": "https://www.72h.gov.cz/cs/informace-komunikace",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Hasiči ČR: kde sledovat oficiální informace",
+    "url": "https://hzscr.gov.cz/rady-obyvatelstvu/soubory/V%C3%BDpadek%20elekt%C5%99iny%20-%20Kde%20sledovat%20ofici%C3%A1ln%C3%AD%20informace.pdf",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Hasiči Jihomoravského kraje: blackout",
+    "url": "https://www.krizport.cz/rady/rady-pro-obcany-blackout",
+    "datum": "otevřeno 25. 12. 2026"
+   }
+  ]
+ },
+ "podvod": {
+  "nadpis": "Volá nebo klepe někdo cizí",
+  "veta": "Chce peníze nebo kód? Zavěste, nebo neotvírejte. Nic se nestane a je to správně.",
+  "nikdy": [
+   "Nikdy neříkejte heslo, PIN ani kód z telefonu. Banka ani policie je po vás nechce.",
+   "Nikdy neposílejte peníze na „bezpečný účet“ a nevybírejte pro nikoho hotovost. Takový účet neexistuje.",
+   "Nikdy neinstalujte program, který vám volající nadiktuje. Mohl by ovládnout váš přístroj."
+  ],
+  "otazka": "Už jste něco poslali nebo řekli kód?",
+  "volby": [
+   {
+    "t": "Ano, už má peníze nebo kód",
+    "p": "Jednejte hned",
+    "kam": "podvod-stalo"
+   },
+   {
+    "t": "Ne, volá „banka“ nebo „policie“",
+    "kam": "podvod-telefon"
+   },
+   {
+    "t": "Ne, někdo klepe na dveře",
+    "kam": "podvod-dvere"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "Česká národní banka: online podvody",
+    "url": "https://www.cnb.cz/cs/dohled-financni-trh/ochrana-spotrebitele/online-podvody-chrante-sve-penize/index.html",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Air Bank v Českých novinách: falešný bankéř",
+    "url": "https://www.ceskenoviny.cz/tiskove/zpravy/falesny-banker-proc-muze-podvodny-hovor-pusobit-tak-duveryhodne/2872647",
+    "datum": "10. 9. 2026"
+   },
+   {
+    "nazev": "Komerční banka: falešné telefonáty",
+    "url": "https://www.kb.cz/cs/o-bance/novinky/bezpecnost/falesne-telefonaty-a-utoky-podvodniku-cili-nejen-na-firmy-a-podnikatele",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Evropský orgán pro bankovnictví: podvody na internetu",
+    "url": "https://www.eba.europa.eu/sites/default/files/2026-01/fa63af9a-bafd-4821-baee-48c7c8fb6490/Online%20financial%20frauds%20and%20scams%20in%20an%20AI%20world_CS.pdf",
+    "datum": "2025"
+   }
+  ]
+ },
+ "podvod-telefon": {
+  "nadpis": "Podezřelý telefonát",
+  "veta": "Zavěste. Nic se nestane. Je to správně.",
+  "kroky": [
+   {
+    "t": "Zavěste, i když volající naléhá.",
+    "proc": "Strach a spěch jsou jeho nástroj.",
+    "jinak": "Bojíte se zavěsit? Řekněte: „Ověřím si to na 158.“ A položte telefon. Skutečný policista to pochopí."
+   },
+   {
+    "t": "Zavolejte sami do banky. Číslo je na vaší platební kartě.",
+    "proc": "Číslo na displeji umí podvodník napodobit. Zpátky na něj nevolejte.",
+    "jinak": "Nemáte kartu u sebe? Číslo je ve smlouvě s bankou."
+   },
+   {
+    "t": "Volal „policista“? Ověřte si to na lince 158."
+   },
+   {
+    "t": "Volal o peníze „vnuk“ nebo „vnučka“? Zavolejte jim na číslo, které znáte.",
+    "jinak": "Neberou to? Peníze nedávejte a zeptejte se někoho z rodiny."
+   },
+   {
+    "t": "Řekněte o hovoru někomu, komu věříte.",
+    "jinak": "Nikdo tu není? Zavolejte příbuznému."
+   }
+  ],
+  "otazka": "Co dál?",
+  "volby": [
+   {
+    "t": "Už má peníze nebo kód",
+    "p": "Jednejte hned",
+    "kam": "podvod-stalo"
+   },
+   {
+    "t": "Nic nemá, zpět na začátek",
+    "kam": "domu"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "Air Bank v Českých novinách: falešný bankéř",
+    "url": "https://www.ceskenoviny.cz/tiskove/zpravy/falesny-banker-proc-muze-podvodny-hovor-pusobit-tak-duveryhodne/2872647",
+    "datum": "10. 9. 2026"
+   },
+   {
+    "nazev": "Komerční banka: falešné telefonáty",
+    "url": "https://www.kb.cz/cs/o-bance/novinky/bezpecnost/falesne-telefonaty-a-utoky-podvodniku-cili-nejen-na-firmy-a-podnikatele",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Česká národní banka: online podvody",
+    "url": "https://www.cnb.cz/cs/dohled-financni-trh/ochrana-spotrebitele/online-podvody-chrante-sve-penize/index.html",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Policie Moravskoslezského kraje: rady seniorům (praktický návrh Archy, ne rada úřadu: říct o hovoru blízkému)",
+    "url": "https://novaves.ostrava.cz/cs/o-nove-vsi/aktualne/pozor-na-podvodniky/prevencesenioi7.10.16.pdf",
+    "datum": "7. 10. 2016"
+   }
+  ]
+ },
+ "podvod-dvere": {
+  "nadpis": "Klepe někdo cizí",
+  "veta": "Neotvírejte. Mluvte přes zavřené dveře.",
+  "nikdy": [
+   "Nikdy nedávejte cizímu člověku peníze, kartu ani klíče."
+  ],
+  "kroky": [
+   {
+    "t": "Zeptejte se přes dveře: kdo jste a kdo vás posílá?"
+   },
+   {
+    "t": "Říká hasič nebo policista, že musíte ven? Podívejte se z okna, nebo volejte 112.",
+    "proc": "Je cítit kouř nebo houká siréna? Nečekejte a jednejte hned."
+   },
+   {
+    "t": "Chtějte vidět průkaz přes řetízek nebo kukátko. Řetízek nesundávejte.",
+    "jinak": "Nemáte řetízek ani kukátko? Neotvírejte a zavolejte tam, odkud prý přišel."
+   },
+   {
+    "t": "Nevěříte mu, nebo naléhá? Neotvírejte a volejte 158.",
+    "jinak": "Nejde telefon? Volejte nahlas na sousedy."
+   },
+   {
+    "t": "Neříkejte, že jste doma sami."
+   },
+   {
+    "t": "Nabízí cizí člověk pomoc? Ať ho představí soused, kterého znáte."
+   }
+  ],
+  "otazka": "Co se děje?",
+  "volby": [
+   {
+    "t": "Je cítit kouř nebo plyn",
+    "kam": "ohen"
+   },
+   {
+    "t": "Úřad mě vyzývá odejít",
+    "kam": "odejit"
+   },
+   {
+    "t": "Už má peníze nebo klíče",
+    "p": "Jednejte hned",
+    "kam": "podvod-stalo"
+   },
+   {
+    "t": "Odešel, zpět na začátek",
+    "kam": "domu"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "Policie Moravskoslezského kraje: rady seniorům (praktický návrh Archy, ne rada úřadu: kukátko, neříkat, že jste sami, ověření přes souseda a na lince 112)",
+    "url": "https://novaves.ostrava.cz/cs/o-nove-vsi/aktualne/pozor-na-podvodniky/prevencesenioi7.10.16.pdf",
+    "datum": "7. 10. 2016"
+   }
+  ]
+ },
+ "podvod-stalo": {
+  "nadpis": "Už má peníze nebo kód",
+  "veta": "Zavěste, hned. Pak volejte svou banku, ať zablokuje účet i kartu. Může se to stát každému.",
+  "volat": [
+   "158"
+  ],
+  "rekni": [
+   "Stal se mi podvod. Zablokujte prosím účet i kartu.",
+   "Kolik peněz nebo jaké údaje má a kdy se to stalo."
+  ],
+  "nikdy": [
+   "Nikdy neposílejte další peníze, ani když slibuje, že vám ty první vrátí."
+  ],
+  "kroky": [
+   {
+    "t": "Zavěste. S podvodníkem už nemluvte ani si nepište.",
+    "proc": "Každou další minutou z vás může dostat víc."
+   },
+   {
+    "t": "Zavolejte bance. Číslo je na vaší platební kartě.",
+    "proc": "Čím dřív zavoláte, tím větší je šance platbu zastavit.",
+    "jinak": "Nemáte kartu u sebe? Číslo je ve smlouvě s bankou. Nenajdete ho? Volejte rovnou 158."
+   },
+   {
+    "t": "Řekněte: „Stal se mi podvod. Zablokujte prosím účet i kartu.“"
+   },
+   {
+    "t": "Nechal vás něco nainstalovat? Řekněte to bance a do bankovnictví na tom přístroji nechoďte.",
+    "proc": "Mohl by dál vidět vaši obrazovku.",
+    "jinak": "Máte po ruce jiný telefon? Volejte raději z něj."
+   },
+   {
+    "t": "Zavolejte policii na 158.",
+    "proc": "Dali jste mu peníze nebo klíče u dveří? Volejte 158 jako první."
+   },
+   {
+    "t": "Změňte hesla. Požádejte o pomoc někoho, komu věříte.",
+    "jinak": "Nejde to teď? Zeptejte se v bance, jestli to počká."
+   }
+  ],
+  "otazka": "Co dál?",
+  "volby": [
+   {
+    "t": "Je mi z toho zle",
+    "p": "Strach, stud nebo smutek",
+    "kam": "strach-kroky"
+   },
+   {
+    "t": "Volá mi znovu",
+    "kam": "podvod-telefon"
+   },
+   {
+    "t": "Zpět na začátek",
+    "kam": "domu"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "Air Bank v Českých novinách: falešný bankéř",
+    "url": "https://www.ceskenoviny.cz/tiskove/zpravy/falesny-banker-proc-muze-podvodny-hovor-pusobit-tak-duveryhodne/2872647",
+    "datum": "10. 9. 2026"
+   },
+   {
+    "nazev": "Komerční banka: falešné telefonáty",
+    "url": "https://www.kb.cz/cs/o-bance/novinky/bezpecnost/falesne-telefonaty-a-utoky-podvodniku-cili-nejen-na-firmy-a-podnikatele",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Česká národní banka: online podvody",
+    "url": "https://www.cnb.cz/cs/dohled-financni-trh/ochrana-spotrebitele/online-podvody-chrante-sve-penize/index.html",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Evropský orgán pro bankovnictví: podvody na internetu (praktický návrh Archy, ne rada úřadu: jiný telefon a nechodit na tom přístroji do bankovnictví)",
+    "url": "https://www.eba.europa.eu/sites/default/files/2026-01/fa63af9a-bafd-4821-baee-48c7c8fb6490/Online%20financial%20frauds%20and%20scams%20in%20an%20AI%20world_CS.pdf",
+    "datum": "2025"
+   }
+  ]
+ },
+ "blizci": {
+  "nadpis": "Blízcí a sousedé",
+  "veta": "Nejdřív se postarejte o vlastní bezpečí. Pak o ostatní.",
+  "otazka": "Co potřebujete?",
+  "volby": [
+   {
+    "t": "Dát vědět rodině, že žiju",
+    "kam": "blizci-zprava"
+   },
+   {
+    "t": "Volám mámě nebo tátovi",
+    "p": "Co jim říct do telefonu",
+    "kam": "blizci-volam"
+   },
+   {
+    "t": "Soused neotvírá",
+    "kam": "soused"
+   },
+   {
+    "t": "Obejít dům a pomoci",
+    "kam": "obchuzka"
+   },
+   {
+    "t": "Můj blízký nechce odejít",
+    "kam": "odejit-nechce"
+   },
+   {
+    "t": "Sejít se, když nejdou telefony",
+    "kam": "#plan/domluva-rodiny-bez-siti"
+   },
+   {
+    "t": "Nepřišla pečovatelka",
+    "kam": "#plan/kdyz-pecujici-neprijde"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "Hasiči ČR: pomoc sousedům a blízkým",
+    "url": "https://hzscr.gov.cz/rady-obyvatelstvu/soubory/V%C3%BDpadek%20elekt%C5%99iny%20-%20Pomoc%20soused%C5%AFm%20a%20bl%C3%ADzk%C3%BDm.pdf",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "72 hodin (Ministerstvo vnitra): sousedé (praktický návrh Archy, ne rada úřadu: pořadí nejdřív já, pak ostatní)",
+    "url": "https://www.72h.gov.cz/cs/sousedi",
+    "datum": "otevřeno 25. 12. 2026"
+   }
+  ]
+ },
+ "blizci-zprava": {
+  "nadpis": "Dejte rodině vědět",
+  "veta": "Pošlete jednu krátkou zprávu. Projde snáz než hovor.",
+  "rekni": [
+   "Jsem doma a v pořádku.",
+   "Když se neozvu, nejde signál. Zůstaňte, kde jste.",
+   "Až to půjde bezpečně, sejdeme se tady: místo a čas."
+  ],
+  "kroky": [
+   {
+    "t": "Napište, kde jste a jak vám je. Přidejte domluvené místo a čas setkání.",
+    "jinak": "Nemáte domluvené místo? Napište jen, kde jste a že tam zůstáváte."
+   },
+   {
+    "t": "Chvíli počkejte na odpověď. Pak telefon šetřete.",
+    "proc": "Baterii budete potřebovat na pomoc."
+   },
+   {
+    "t": "Zpráva neodešla? Zkuste ji později poslat znovu."
+   },
+   {
+    "t": "Neozývají se? Zkuste jejich souseda nebo příbuzného z jiného města.",
+    "proc": "Tam může signál fungovat.",
+    "jinak": "Nikdo se neozývá? Může to být jen signálem. Zůstaňte v bezpečí a zkoušejte to dál."
+   }
+  ],
+  "otazka": "Co dál?",
+  "volby": [
+   {
+    "t": "Máma nebo táta nezvedá",
+    "kam": "blizci-nezveda"
+   },
+   {
+    "t": "Sejít se, když nejdou telefony",
+    "kam": "#plan/domluva-rodiny-bez-siti"
+   },
+   {
+    "t": "Zpět",
+    "kam": "blizci"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "72 hodin (Ministerstvo vnitra): informace",
+    "url": "https://www.72h.gov.cz/cs/informace-komunikace",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Hasiči ČR: příprava na výpadek digitálních služeb",
+    "url": "https://hzscr.gov.cz/rady-obyvatelstvu/soubory/Jak%20se%20p%C5%99ipravit%20na%20v%C3%BDpadek%20digit%C3%A1ln%C3%ADch%20slu%C5%BEeb.pdf",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Hasiči ČR: mobilní telefon a elektrické spotřebiče",
+    "url": "https://hzscr.gov.cz/rady-obyvatelstvu/soubory/V%C3%BDpadek%20elekt%C5%99iny%20-%20Mobiln%C3%AD%20telefon%20a%20elektrick%C3%A9%20spot%C5%99ebi%C4%8De.pdf",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Americký úřad Ready.gov: zprávy projdou snáz než hovory (praktický návrh Archy, ne rada úřadu: znění zprávy a dotaz přes příbuzného z jiného města)",
+    "url": "https://www.ready.gov/get-tech-ready",
+    "datum": "otevřeno 25. 12. 2026"
+   }
+  ]
+ },
+ "blizci-volam": {
+  "nadpis": "Volám mámě nebo tátovi",
+  "veta": "Nejdřív vytočte číslo, pak čtěte. Mluvte krátce, signál může zmizet.",
+  "rekni": [
+   "Jsi v pořádku? Nespadla nebo nespadl jsi? Necítíš plyn nebo kouř?",
+   "Rozsviť baterku a sedni si.",
+   "Máš doma přístroj na dýchání? Pak volej 155.",
+   "Vypni sporák a žehličku.",
+   "Napusť studenou vodu do hrnců, dokud teče.",
+   "Zapni rádio a zaťukej na souseda, kterého znáš.",
+   "Když se neozvu, nejde signál. Zůstaň, kde jsi."
+  ],
+  "otazka": "Co se děje?",
+  "volby": [
+   {
+    "t": "Nezvedá telefon",
+    "kam": "blizci-nezveda"
+   },
+   {
+    "t": "Je v pořádku",
+    "kam": "blizci"
+   },
+   {
+    "t": "Je mu nebo jí zle",
+    "kam": "zdravi"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "72 hodin (Ministerstvo vnitra): bez elektřiny",
+    "url": "https://www.72h.gov.cz/cs/bez-elektriny",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "72 hodin (Ministerstvo vnitra): voda",
+    "url": "https://www.72h.gov.cz/cs/voda",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "72 hodin (Ministerstvo vnitra): informace",
+    "url": "https://www.72h.gov.cz/cs/informace-komunikace",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Hasiči ČR: mobilní telefon a elektrické spotřebiče",
+    "url": "https://hzscr.gov.cz/rady-obyvatelstvu/soubory/V%C3%BDpadek%20elekt%C5%99iny%20-%20Mobiln%C3%AD%20telefon%20a%20elektrick%C3%A9%20spot%C5%99ebi%C4%8De.pdf",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Hasiči ČR: pomoc sousedům a blízkým (praktický návrh Archy, ne rada úřadu: pořadí otázek a znění vět)",
+    "url": "https://hzscr.gov.cz/rady-obyvatelstvu/soubory/V%C3%BDpadek%20elekt%C5%99iny%20-%20Pomoc%20soused%C5%AFm%20a%20bl%C3%ADzk%C3%BDm.pdf",
+    "datum": "otevřeno 25. 12. 2026"
+   }
+  ]
+ },
+ "blizci-nezveda": {
+  "nadpis": "Máma nebo táta nezvedá",
+  "veta": "Může mít jen vybitý telefon nebo být bez signálu. Požádejte někoho, ať zaklepe.",
+  "kroky": [
+   {
+    "t": "Zavolejte sousedovi: „Zaklepejte tam prosím a zavolejte mi.“",
+    "jinak": "Nemáte na něj číslo? Zkuste příbuzného nebo známého, který bydlí blízko."
+   },
+   {
+    "t": "Pošlete zprávu. Zkuste volat znovu za hodinu."
+   },
+   {
+    "t": "Je nemocný nebo na přístroji a nikdo k němu nemůže? Volejte 155 nebo 112.",
+    "proc": "Řekněte adresu, patro a co mu je.",
+    "jinak": "Nedovoláte se? Pošlete někoho na nejbližší hasičskou stanici."
+   },
+   {
+    "t": "Bydlí daleko? Nejezděte za nimi, dokud nevíte, že je cesta volná.",
+    "proc": "Zavolejte nejdřív někomu, kdo bydlí blízko nich."
+   }
+  ],
+  "otazka": "Co se děje?",
+  "volby": [
+   {
+    "t": "Soused klepal a nikdo neotvírá",
+    "kam": "soused"
+   },
+   {
+    "t": "Jak zavolat pomoc",
+    "p": "Co říct do telefonu",
+    "kam": "pomoc-volat"
+   },
+   {
+    "t": "Nedovolám se",
+    "p": "Nejde signál nebo to nikdo nebere",
+    "kam": "pomoc-nejde"
+   },
+   {
+    "t": "Už se ozval nebo ozvala",
+    "kam": "blizci"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "Hasiči ČR: pomoc sousedům a blízkým",
+    "url": "https://hzscr.gov.cz/rady-obyvatelstvu/soubory/V%C3%BDpadek%20elekt%C5%99iny%20-%20Pomoc%20soused%C5%AFm%20a%20bl%C3%ADzk%C3%BDm.pdf",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "72 hodin (Ministerstvo vnitra): sousedé",
+    "url": "https://www.72h.gov.cz/cs/sousedi",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "72 hodin (Ministerstvo vnitra a hasiči): příručka (praktický návrh Archy, ne rada úřadu: klepnutí přes souseda a hodina čekání)",
+    "url": "https://www.72h.gov.cz/public/files/2025-09/72-hodin-Jak-se-pripravit-na-krizove-situace-a-spolecne-je-zvladnout_.pdf",
+    "datum": "září 2025"
+   }
+  ]
+ },
+ "soused": {
+  "nadpis": "Soused neotvírá",
+  "veta": "Nejdřív přičichněte a poslouchejte. Teprve pak klepejte.",
+  "otazka": "Je cítit plyn nebo kouř, běží centrála, bolí v domě někoho hlava?",
+  "volby": [
+   {
+    "t": "Cítím plyn",
+    "p": "Nechoďte dovnitř. Nezvoňte",
+    "kam": "ohen-plyn-ano"
+   },
+   {
+    "t": "Cítím nebo vidím kouř",
+    "p": "Nechoďte dovnitř",
+    "kam": "ohen-kour"
+   },
+   {
+    "t": "Běží centrála nebo bolí hlava",
+    "p": "Může to být jedovatý plyn. Jděte ven",
+    "kam": "ohen-co"
+   },
+   {
+    "t": "Nic z toho",
+    "kam": "soused-klepat"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "Hasiči Jihomoravského kraje: únik zemního plynu",
+    "url": "https://www.krizport.cz/system/files/files/download/17-unik-zemniho-plynu-1.pdf",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Hasiči Jihomoravského kraje: únik oxidu uhelnatého (praktický návrh Archy, ne rada úřadu: nejdřív přičichnout, pak klepat)",
+    "url": "https://www.krizport.cz/system/files/files/download/16-unik-oxidu-uhelnateho-1.pdf",
+    "datum": "otevřeno 25. 12. 2026"
+   }
+  ]
+ },
+ "soused-klepat": {
+  "nadpis": "Klepejte a volejte jménem",
+  "veta": "Chvíli poslouchejte. Kdo spadl, může odpovídat jen slabě.",
+  "kroky": [
+   {
+    "t": "Slyšíte volání o pomoc, sténání nebo pád? Volejte hned 112.",
+    "proc": "Linka 112 pošle hasiče, záchranku i policii, koho bude potřeba.",
+    "jinak": "Telefon nejde? Pošlete někoho k hasičům nebo na policii."
+   },
+   {
+    "t": "Je ticho? Zavolejte mu a zeptejte se vedle, kdy ho kdo viděl a kdo má klíč."
+   },
+   {
+    "t": "Máte klíč? Běžte dovnitř ve dvou, s baterkou, a hlaste se jménem.",
+    "proc": "Rozbolí vás hlava? Hned ven."
+   },
+   {
+    "t": "Nemáte klíč a bojíte se o něj? Volejte 112 a řekněte proč.",
+    "proc": "Třeba: je nemocný, je doma a od včera ho nikdo neviděl.",
+    "jinak": "Telefon nejde? Pošlete někoho k hasičům nebo na policii."
+   },
+   {
+    "t": "Nejspíš odešel? Dejte pod dveře lístek a vraťte se za hodinu."
+   }
+  ],
+  "otazka": "Co se stalo?",
+  "volby": [
+   {
+    "t": "Je mu zle",
+    "p": "Dostali jsme se k němu",
+    "kam": "zdravi"
+   },
+   {
+    "t": "Jak zavolat pomoc",
+    "p": "Co říct do telefonu",
+    "kam": "pomoc-volat"
+   },
+   {
+    "t": "Je v pořádku",
+    "kam": "obchuzka"
+   },
+   {
+    "t": "Nedovolám se",
+    "p": "Nejde signál nebo to nikdo nebere",
+    "kam": "pomoc-nejde"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "72 hodin (Ministerstvo vnitra): sousedé",
+    "url": "https://www.72h.gov.cz/cs/sousedi",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Hasiči ČR: pomoc sousedům a blízkým",
+    "url": "https://hzscr.gov.cz/rady-obyvatelstvu/soubory/V%C3%BDpadek%20elekt%C5%99iny%20-%20Pomoc%20soused%C5%AFm%20a%20bl%C3%ADzk%C3%BDm.pdf",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Hasiči Jihomoravského kraje: únik oxidu uhelnatého",
+    "url": "https://www.krizport.cz/system/files/files/download/16-unik-oxidu-uhelnateho-1.pdf",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "ČTK: kdy volat 112 a kdy otevírat byt (praktický návrh Archy, ne rada úřadu: pořadí kroků, klíč, jít ve dvou, lístek pod dveře)",
+    "url": "https://www.ceskenoviny.cz/zpravy/2477684",
+    "datum": "10. 2. 2024"
+   }
+  ]
+ },
+ "obchuzka": {
+  "nadpis": "Jak obejít dům",
+  "veta": "Choďte ve dvou a s baterkou. U každého bytu zapište čas.",
+  "kroky": [
+   {
+    "t": "V každém patře zaklepejte na výtah.",
+    "proc": "Někdo může být uvnitř.",
+    "jinak": "Nezvládnete schody? Vezměte si jen své patro a zbytek rozdělte."
+   },
+   {
+    "t": "Nejdřív jděte k lidem s přístrojem a k ležícím."
+   },
+   {
+    "t": "Pak k tomu, koho nikdo neviděl nejdéle.",
+    "proc": "Ticho neznamená klid. Nenavštívený byt pište jako NEVÍME."
+   },
+   {
+    "t": "Ptejte se: Máte vodu na dnešek? Na kolik dní máte léky? Sejdete schody?",
+    "proc": "Na jasnou otázku se odpovídá snáz než na „Potřebujete něco?“.",
+    "jinak": "Bolí je hlava, nebo jim běží centrála? Všichni hned ven a volejte 112."
+   },
+   {
+    "t": "Domluvte, že přijdete ráno a večer. Určete, kdo vás zastoupí.",
+    "proc": "Seznam bytů noste u sebe. Na dveře ani na nástěnku ho nevěšte."
+   },
+   {
+    "t": "Obcházejte ještě dva dny po návratu proudu."
+   }
+  ],
+  "otazka": "Co se děje?",
+  "volby": [
+   {
+    "t": "Někdo neotvírá",
+    "kam": "soused"
+   },
+   {
+    "t": "Někdo je ve výtahu",
+    "kam": "vytah"
+   },
+   {
+    "t": "Bolí je hlava, běží centrála",
+    "kam": "ohen-co"
+   },
+   {
+    "t": "Někomu je zle",
+    "kam": "zdravi"
+   },
+   {
+    "t": "Ležícímu nepřišla pečovatelka",
+    "kam": "#plan/kdyz-pecujici-neprijde"
+   },
+   {
+    "t": "Vytisknout list na obchůzku",
+    "kam": "#list/obchuzka"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "72 hodin (Ministerstvo vnitra): sousedé",
+    "url": "https://www.72h.gov.cz/cs/sousedi",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Hasiči ČR: pomoc sousedům a blízkým",
+    "url": "https://hzscr.gov.cz/rady-obyvatelstvu/soubory/V%C3%BDpadek%20elekt%C5%99iny%20-%20Pomoc%20soused%C5%AFm%20a%20bl%C3%ADzk%C3%BDm.pdf",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Hasiči Jihomoravského kraje: blackout (praktický návrh Archy, ne rada úřadu: celý postup obchůzky, zdroje radí jen sousedy navštívit a zeptat se)",
+    "url": "https://www.krizport.cz/rady/rady-pro-obcany-blackout",
+    "datum": "otevřeno 25. 12. 2026"
+   }
+  ]
+ },
+ "pomoc-volat": {
+  "nadpis": "Volám pomoc",
+  "veta": "Archa sama nevolá. Vezměte telefon a vytočte 112.",
+  "volat": [
+   "112",
+   "155",
+   "150",
+   "158"
+  ],
+  "rekni": [
+   "Kde jsem: obec, ulice, číslo domu, patro a jméno na zvonku.",
+   "Co se stalo a co vidím.",
+   "Kolik lidí potřebuje pomoc.",
+   "Moje jméno.",
+   "Nejde proud: zvonek nefunguje a vchod je zamčený.",
+   "Jsem tu sám nebo sama, když nikdo jiný není."
+  ],
+  "kroky": [
+   {
+    "t": "Řekněte nejdřív, kde jste: obec, ulice, číslo domu, patro.",
+    "proc": "Kdyby hovor spadl, vědí aspoň kam jet.",
+    "jinak": "Nejde volat? Pošlete na 112 SMS: kde jste a co se stalo."
+   },
+   {
+    "t": "Řekněte, co se stalo a kolik lidí potřebuje pomoc. Popište, co vidíte."
+   },
+   {
+    "t": "Řekněte svoje jméno a odpovídejte na otázky. Zavěste, až vám to dovolí operátor."
+   },
+   {
+    "t": "Je tu ještě někdo? Pošlete ho dolů s baterkou otevřít vchod.",
+    "proc": "Bez proudu nemusí fungovat zvonky ani elektrické zámky.",
+    "jinak": "Jste sami? Řekněte to do telefonu. Odemkněte byt, jen pokud to zvládnete."
+   },
+   {
+    "t": "Připravte léky a doklady nemocného."
+   },
+   {
+    "t": "Telefon nechte zapnutý a volný.",
+    "proc": "Operátor vám může volat zpátky."
+   }
+  ],
+  "otazka": "Co se děje?",
+  "volby": [
+   {
+    "t": "Nedovolám se",
+    "p": "Nejde signál nebo to nikdo nebere",
+    "kam": "pomoc-nejde"
+   },
+   {
+    "t": "Někomu je zle",
+    "p": "Co dělat, než přijedou",
+    "kam": "zdravi"
+   },
+   {
+    "t": "Hoří nebo je cítit plyn",
+    "kam": "ohen"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "72 hodin (Ministerstvo vnitra a hasiči): příručka",
+    "url": "https://www.72h.gov.cz/public/files/2025-09/72-hodin-Jak-se-pripravit-na-krizove-situace-a-spolecne-je-zvladnout_.pdf",
+    "datum": "září 2025"
+   },
+   {
+    "nazev": "Hasiči ČR: jak správně kontaktovat linku 112",
+    "url": "https://hzscr.gov.cz/rady-obyvatelstvu/soubory/T%C3%ADs%C5%88ov%C3%A1%20linka%20112%20-%20Jak%20spr%C3%A1vn%C4%9B%20kontaktovat%20linku%20112.pdf",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Hasiči Jihomoravského kraje: tísňové volání",
+    "url": "https://www.krizport.cz/rady/chytre-blondynky-radi/tisnove-volani",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Záchranná služba hl. m. Prahy: volání na linku 155",
+    "url": "https://www.zzshmp.cz/prvni-pomoc/volani-na-linku-155/",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Hasiči Jihomoravského kraje: blackout (praktický návrh Archy, ne rada úřadu: adresa jako úplně první, poslat někoho otevřít vchod, připravit léky a doklady)",
+    "url": "https://www.krizport.cz/rady/rady-pro-obcany-blackout",
+    "datum": "otevřeno 25. 12. 2026"
+   }
+  ]
+ },
+ "pomoc-nejde": {
+  "nadpis": "Nedovolám se na 155 ani 112",
+  "veta": "Nedýchá, nebo jen lapá po dechu? Hned mu tlačte na hrudník. Jinak zkoušejte 112 pořád dokola a křičte na sousedy.",
+  "volat": [
+   "112",
+   "155"
+  ],
+  "kroky": [
+   {
+    "t": "Vytočte 112. Nejde to? Zkuste to u okna nebo v jiné místnosti.",
+    "proc": "Spojí se i přes síť jiného operátora, když tam signál je.",
+    "jinak": "Zkuste telefon souseda nebo pevnou linku."
+   },
+   {
+    "t": "Pošlete SMS na 112 nebo 155: kde jste, patro, co se stalo, jméno.",
+    "proc": "Krátká zpráva může projít, i když hovor ne.",
+    "jinak": "SMS neodešla? Zkuste ji poslat znovu od okna."
+   },
+   {
+    "t": "Křičte z okna i na chodbu: „Pomoc!“ Řekněte patro a jméno.",
+    "jinak": "Nemůžete křičet? Bouchejte do zdi, do topení nebo na dveře."
+   },
+   {
+    "t": "Pošlete někoho na nejbližší hasičskou stanici, do nemocnice, na policii nebo na obecní úřad.",
+    "proc": "Dejte mu na papíře adresu, patro a co se stalo.",
+    "jinak": "Jste sami a dospělý nedýchá? Rychle doběhněte pro pomoc a hned se vraťte tlačit. Dítě nejdřív minutu oživujte. Jinak zůstaňte a dál zkoušejte telefon i okno."
+   },
+   {
+    "t": "Mezitím pomáhejte podle kroků v Arše. Každých pár minut zkuste znovu 112."
+   }
+  ],
+  "otazka": "Co potřebujete teď?",
+  "volby": [
+   {
+    "t": "Dospělý nedýchá",
+    "p": "Hned tlačit na hrudník",
+    "kam": "zdravi-ozivovani"
+   },
+   {
+    "t": "Dítě nedýchá",
+    "p": "Začít hned",
+    "kam": "zdravi-dite"
+   },
+   {
+    "t": "Pomáhám a nikdo tu není",
+    "kam": "zdravi-sam-pomaham"
+   },
+   {
+    "t": "Je mi zle a nikdo tu není",
+    "p": "Je mi zle a nikdo tu není",
+    "kam": "zdravi-sam-ja"
+   },
+   {
+    "t": "Najít hasiče nebo nemocnici",
+    "p": "Mapa funguje i bez internetu",
+    "kam": "#mapa"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "Hasiči ČR: linka 112 při výpadku operátora",
+    "url": "https://hzscr.gov.cz/tisnova-linka-112-zustava-dostupna/",
+    "datum": "18. 12. 2026"
+   },
+   {
+    "nazev": "Hasiči Jihomoravského kraje: tísňové volání",
+    "url": "https://www.krizport.cz/rady/chytre-blondynky-radi/tisnove-volani",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "72 hodin (Ministerstvo vnitra a hasiči): příručka",
+    "url": "https://www.72h.gov.cz/public/files/2025-09/72-hodin-Jak-se-pripravit-na-krizove-situace-a-spolecne-je-zvladnout_.pdf",
+    "datum": "září 2025"
+   },
+   {
+    "nazev": "Americký úřad Ready.gov: zprávy projdou snáz než hovory (praktický návrh Archy, ne rada úřadu: jiné okno, křik na sousedy, poslat někoho pro pomoc)",
+    "url": "https://www.ready.gov/get-tech-ready",
+    "datum": "otevřeno 25. 12. 2026"
+   }
+  ]
+ },
+ "pripravit": {
+  "nadpis": "Připravit se v klidu",
+  "veta": "Stačí jedna věc denně. Začněte tou první.",
+  "otazka": "Co si dnes připravíte?",
+  "volby": [
+   {
+    "t": "Vodu, světlo a rádio",
+    "p": "Tři věci na začátek",
+    "kam": "pripravit-tri"
+   },
+   {
+    "t": "Papír s čísly na lednici",
+    "kam": "proud-papir"
+   },
+   {
+    "t": "Domluvu se sousedem",
+    "kam": "pripravit-soused"
+   },
+   {
+    "t": "Jak zavolat pomoc",
+    "p": "Co říct do telefonu",
+    "kam": "pomoc-volat"
+   },
+   {
+    "t": "Kartu pro celou rodinu",
+    "kam": "#moje"
+   },
+   {
+    "t": "Všechny krizové plány",
+    "kam": "#plany"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "72 hodin (Ministerstvo vnitra): nouzové zásoby",
+    "url": "https://www.72h.gov.cz/cs/nouzove-zasoby",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "72 hodin (Ministerstvo vnitra): informace (praktický návrh Archy, ne rada úřadu: jedna věc denně)",
+    "url": "https://www.72h.gov.cz/cs/informace-komunikace",
+    "datum": "otevřeno 25. 12. 2026"
+   }
+  ]
+ },
+ "pripravit-tri": {
+  "nadpis": "Tři věci na začátek",
+  "veta": "Voda, světlo a rádio. S nimi se první dny zvládají líp.",
+  "kroky": [
+   {
+    "t": "Kupte balenou vodu: dva litry na osobu a den, aspoň na tři dny.",
+    "jinak": "Je těžká? Kupujte pokaždé jen dvě lahve navíc."
+   },
+   {
+    "t": "Dejte baterku k posteli a k ní náhradní baterie.",
+    "proc": "Svíčka může zapálit byt. Baterka je bezpečnější."
+   },
+   {
+    "t": "Zapněte rádio na baterie a nalaďte Radiožurnál.",
+    "proc": "Vyzkoušejte ho teď, dokud proud jde.",
+    "jinak": "Nemáte ho? Domluvte se zatím se sousedem, který ho má."
+   },
+   {
+    "t": "Dejte stranou trochu hotovosti v drobných.",
+    "proc": "Bez proudu nejdou karty ani bankomaty."
+   }
+  ],
+  "otazka": "Výborně. Co dál?",
+  "volby": [
+   {
+    "t": "Papír s čísly na lednici",
+    "kam": "proud-papir"
+   },
+   {
+    "t": "Domluva se sousedem",
+    "kam": "pripravit-soused"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "72 hodin (Ministerstvo vnitra): nouzové zásoby",
+    "url": "https://www.72h.gov.cz/cs/nouzove-zasoby",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "72 hodin (Ministerstvo vnitra): voda",
+    "url": "https://www.72h.gov.cz/cs/voda",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "72 hodin (Ministerstvo vnitra): informace",
+    "url": "https://www.72h.gov.cz/cs/informace-komunikace",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "72 hodin (Ministerstvo vnitra): bez elektřiny",
+    "url": "https://www.72h.gov.cz/cs/bez-elektriny",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Hasiči ČR: příprava na výpadek digitálních služeb",
+    "url": "https://hzscr.gov.cz/rady-obyvatelstvu/soubory/Jak%20se%20p%C5%99ipravit%20na%20v%C3%BDpadek%20digit%C3%A1ln%C3%ADch%20slu%C5%BEeb.pdf",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Hasiči Jihomoravského kraje: blackout (praktický návrh Archy, ne rada úřadu: baterka u postele a nákup vody po dvou lahvích)",
+    "url": "https://www.krizport.cz/rady/rady-pro-obcany-blackout",
+    "datum": "otevřeno 25. 12. 2026"
+   }
+  ]
+ },
+ "pripravit-soused": {
+  "nadpis": "Domluva se sousedem",
+  "veta": "Stačí jeden člověk, kterého znáte. Řekněte mu: „Můžeme se ráno a večer zkontrolovat?“",
+  "kroky": [
+   {
+    "t": "Vyměňte si telefonní čísla na papíře."
+   },
+   {
+    "t": "Domluvte si znamení jen mezi vámi dvěma, třeba žaluzie vytažené do devíti ráno.",
+    "proc": "Znamení chybí? Druhý jde zaklepat."
+   },
+   {
+    "t": "Znamení nikomu dalšímu neříkejte. Na dveře nic nevěšte.",
+    "proc": "Cizí člověk nemá vědět, že jste doma sami."
+   },
+   {
+    "t": "Náhradní klíč dejte jen člověku, kterému věříte. Cizímu člověku klíče nedávejte.",
+    "jinak": "Nemáte nikoho takového? Klíč nechte někomu z rodiny."
+   },
+   {
+    "t": "Zeptejte se správce: otevřou se dveře od vchodu, když nejde proud?",
+    "proc": "Zámek na čip nemusí fungovat. Mějte i kovový klíč."
+   }
+  ],
+  "otazka": "Co dál?",
+  "volby": [
+   {
+    "t": "Papír s čísly na lednici",
+    "kam": "proud-papir"
+   },
+   {
+    "t": "Zpět na začátek",
+    "kam": "domu"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "72 hodin (Ministerstvo vnitra): sousedé",
+    "url": "https://www.72h.gov.cz/cs/sousedi",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Hasiči ČR: příprava na výpadek digitálních služeb",
+    "url": "https://hzscr.gov.cz/rady-obyvatelstvu/soubory/Jak%20se%20p%C5%99ipravit%20na%20v%C3%BDpadek%20digit%C3%A1ln%C3%ADch%20slu%C5%BEeb.pdf",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Policie Moravskoslezského kraje: rady seniorům (praktický návrh Archy, ne rada úřadu: znamení mezi byty a náhradní klíč)",
+    "url": "https://novaves.ostrava.cz/cs/o-nove-vsi/aktualne/pozor-na-podvodniky/prevencesenioi7.10.16.pdf",
+    "datum": "7. 10. 2016"
+   }
+  ]
+ },
+ "nasili": {
+  "nadpis": "Doma mi někdo ubližuje",
+  "veta": "Hrozí to teď? Odejděte k sousedům a volejte 158. Jinak volejte 116 006, ve dne i v noci.",
+  "volat": [
+   "158",
+   "116 006",
+   "112"
+  ],
+  "rekni": [
+   "Doma mi někdo ubližuje.",
+   "Jsem na adrese: ulice, číslo domu, obec a patro.",
+   "Jestli jsou tu děti nebo jestli má zbraň."
+  ],
+  "kroky": [
+   {
+    "t": "Hrozí to teď? Odejděte s dětmi k sousedům nebo mezi lidi. Věci nechte být.",
+    "jinak": "Nemůžete ven? Běžte do místnosti, kde jde zamknout nebo je okno. Nechoďte do kuchyně."
+   },
+   {
+    "t": "Volejte 158 a řekněte adresu.",
+    "proc": "Policie přijede i v noci.",
+    "jinak": "Nemůžete mluvit? Pošlete SMS na 158: adresa a „pomoc, násilí doma“."
+   },
+   {
+    "t": "Zavolejte Linku pomoci obětem 116 006.",
+    "proc": "Je zdarma, ve dne i v noci. Poradí i tomu, kdo zatím nechce volat policii."
+   },
+   {
+    "t": "Řekněte to jednomu člověku, kterému věříte. Domluvte si s ním heslo pro „zavolej policii“."
+   },
+   {
+    "t": "Dejte si stranou doklady, léky, klíče a peníze.",
+    "proc": "Kdybyste museli rychle odejít."
+   }
+  ],
+  "otazka": "Co teď?",
+  "volby": [
+   {
+    "t": "Jsem zraněný nebo zraněná",
+    "kam": "zdravi"
+   },
+   {
+    "t": "Bojím se, že si něco udělám",
+    "kam": "strach-krize"
+   },
+   {
+    "t": "Nedovolám se",
+    "kam": "pomoc-nejde"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "Bílý kruh bezpečí: Linka pomoci obětem 116 006 (rady o místnosti, hesle a dokladech jsou praktický návrh Archy)",
+    "url": "https://www.linka-pomoci.cz/",
+    "datum": "otevřeno 25. 12. 2026"
+   }
+  ]
+ }
+}

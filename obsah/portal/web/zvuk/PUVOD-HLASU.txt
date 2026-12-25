@@ -1,0 +1,7 @@
+Nahrávky v této složce namluvil počítačový hlas, ne člověk.
+
+Program: Piper 1.9.2 (použit jen při přípravě, v Arše není).
+Hlas: cs_CZ-jirka-medium. České nahrávky pro výcvik hlasu: OHF-Voice/voice-datasets, licence CC0.
+Základ hlasu: hifi_tts_92, čtečka Cori Samuel ze sady Hi-Fi TTS, licence CC BY 4.0.
+Texty: vlastní texty Archy.
+Název souboru je otisk přečtené věty (viz obsah/hlas/cteni.py, funkce klic).

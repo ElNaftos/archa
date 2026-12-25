@@ -13,12 +13,13 @@
   <a class="znacka" href="#domu"><img src="/web/znak.svg" alt="" width="30" height="30">Archa</a>
   <nav id="nav" aria-label="Hlavní nabídka"></nav>
   <div class="nastroje">
-    <button class="ikona" id="hledej" aria-label="Hledat"><svg><use href="/web/ikony.svg#search"/></svg></button>
-    <button class="ikona" id="pismo" aria-label="Větší písmo" aria-pressed="false"><svg><use href="/web/ikony.svg#type"/></svg></button>
-    <button class="ikona" id="tema" aria-label="Tmavý vzhled" aria-pressed="false"><svg><use href="/web/ikony.svg#moon"/></svg></button>
+    <button class="ikona" id="hledej" ><svg aria-hidden="true"><use href="/web/ikony.svg#search"/></svg><span>Hledat</span></button>
+    <button class="ikona" id="pismo" aria-pressed="false"><svg aria-hidden="true"><use href="/web/ikony.svg#type"/></svg><span>Větší písmo</span></button>
+    <button class="ikona" id="tema" aria-pressed="false"><svg aria-hidden="true"><use href="/web/ikony.svg#moon"/></svg><span>Tmavý</span></button>
     <a class="tisen" href="#cisla" aria-label="Tísňová čísla"><svg><use href="/web/ikony.svg#phone"/></svg>112</a>
   </div>
 </header>
+<div class="zpet-rada bezTisku"><button class="tl" id="zpet-vse" type="button"><svg aria-hidden="true"><use href="/web/ikony.svg#arrow-left"/></svg>Zpět</button></div>
 <main id="obsah" tabindex="-1"><p class="nacitam">Otevírám Archu…</p></main>
 <div id="oznameni" role="status" aria-live="polite"></div>
 <audio id="zvuk" preload="none"></audio>

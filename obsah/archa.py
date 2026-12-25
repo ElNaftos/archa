@@ -5,8 +5,10 @@
 #   python3 obsah/archa.py kontrola     # overi index a soubory (bez site)
 #   python3 obsah/archa.py aktualizace  # rucni stazeni zprav z RSS/Atom
 #   python3 obsah/archa.py aktualizace --vzorek obsah/vzorky/zpravy.xml  # import mimo ostry balicek
-import sys, os, json, re, zlib, struct, hashlib, tempfile, datetime
+import sys, os, json, re, html, zlib, struct, hashlib, tempfile, datetime
 import urllib.request, urllib.error, xml.etree.ElementTree as ET
+from concurrent.futures import ThreadPoolExecutor
+from email.utils import parsedate_to_datetime
 
 ROOT = os.path.dirname(os.path.abspath(__file__))          # .../obsah
 BALICEK = os.path.join(ROOT, "balicek")                    # adresar indexu
@@ -27,7 +29,8 @@ MAGIE = {".pdf": b"%PDF", ".png": b"\x89PNG\r\n\x1a\n",
 LIMIT_SOUBOR = 2 * 1024 * 1024      # max 2 MB na jedno stazeni
 LIMIT_BALICEK = 50 * 1024 * 1024    # max 50 MB cely balicek
 LIMIT_CAS = 10                      # s na jeden pozadavek
-MAX_ZPRAV = 20                      # max novych zprav na beh
+MAX_ZPRAV = 20                      # max zprav z jednoho zdroje na beh (zdroj muze mit mensi limit)
+MAX_CELKEM = 80                     # max zprav na beh ze vsech zdroju
 MAX_TEXT = 800                      # max znaku shrnuti zpravy
 
 
@@ -361,7 +364,34 @@ def _cas_rss(s):
             return d.astimezone(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
         except ValueError:
             continue
-    return None
+    try:                                    # napr. "Thu, 24 Dec 2026 14:39:34 GMT"
+        d = parsedate_to_datetime(s)
+        if d.tzinfo is None:
+            d = d.replace(tzinfo=datetime.timezone.utc)
+        return d.astimezone(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    except (ValueError, TypeError, IndexError):
+        return None
+
+
+def _parse_cap(xml_bytes, zdroj, web):
+    """Vystrahy CHMU (format CAP): jen ceske a jen skutecne vystrahy, stejny jev spojeny do jedne zpravy."""
+    N = "{urn:oasis:names:tc:emergency:cap:1.2}"
+    k = ET.fromstring(xml_bytes); vydano = _cas_rss(_text(k, N + "sent")); skup = {}
+    ident = _text(k, N + "identifier")
+    if not vydano or _text(k, N + "status") != "Actual" or _text(k, N + "msgType") == "Cancel":
+        return []
+    for i in k.iter(N + "info"):
+        jev = _text(i, N + "event")
+        if not _text(i, N + "language").startswith("cs") or not jev or jev.startswith("Žádn") or _text(i, N + "responseType") == "None":
+            continue
+        od, do = (_text(i, N + x)[:16].replace("T", " ") for x in ("onset", "expires"))
+        s = skup.setdefault((jev, od, do), {"kde": [], "text": _text(i, N + "description"), "rada": _text(i, N + "instruction")})
+        s["kde"] += [_text(a, N + "areaDesc") for a in i.iter(N + "area")]
+    def den(t):
+        return f"{int(t[8:10])}. {int(t[5:7])}. {t[11:16]}" if len(t) == 16 else "odvolání"
+    return [{"nazev": f"Výstraha: {jev}, od {den(od)} do {den(do)}", "url": f"{web}#{ident}-{n}", "vydano": vydano, "zdroj": zdroj,
+             "popis": f"Kde: {', '.join(dict.fromkeys(x for x in s['kde'] if x))}. {s['text']} {s['rada']}"}
+            for n, ((jev, od, do), s) in enumerate(skup.items())]
 
 
 def _parse_feed(xml_bytes, zdroj):
@@ -395,7 +425,8 @@ def _stahni(url):
 
 
 def _ocisti(s):
-    s = re.sub(r"<[^>]+>", " ", s or "")
+    s = html.unescape(re.sub(r"<[^>]+>", " ", s or ""))
+    s = re.split(r"\s*The post .{0,300}(?:appeared first on|$)", s)[0]     # paticka redakcniho systemu
     s = re.sub(r"\s+", " ", s).strip()
     return s[:MAX_TEXT]
 
@@ -426,13 +457,25 @@ def aktualizace(vzorek=None):
             print(f"  - {z['vydano']} | {z['nazev'][:70]} | {z['url'][:60]}")
         return 0
 
-    for z in cfg.get("zdroje", []):
+    zdroje = cfg.get("zdroje", [])
+
+    def stahni(z):
         try:
-            data = _stahni(z["url"])
+            return _stahni(z["url"])
+        except (urllib.error.URLError, OSError) as e:
+            return e
+    with ThreadPoolExecutor(8) as ex:       # zdroje najednou, at se na vypadek jednoho neceka
+        stazene = list(ex.map(stahni, zdroje))
+    for z, data in zip(zdroje, stazene):
+        try:
+            if isinstance(data, Exception):
+                raise data
             if len(data) > LIMIT_SOUBOR:
                 print(f"PRESKOCENO {z['nazev']}: prekrocen limit {LIMIT_SOUBOR} B"); continue
-            nove += [(z["nazev"], p) for p in _parse_feed(data, z["nazev"])]
-            print(f"Zdroj {z['nazev']}: {len(nove)} zprav zatim")
+            zpr = _parse_cap(data, z["nazev"], z.get("web", z["url"])) if z.get("format") == "cap" else _parse_feed(data, z["nazev"])
+            zpr = sorted(zpr, key=lambda p: p["vydano"], reverse=True)[:min(z.get("limit", MAX_ZPRAV), MAX_ZPRAV)]
+            nove += [(z["nazev"], p) for p in zpr]
+            print(f"Zdroj {z['nazev']}: {len(zpr)} zprav")
         except (urllib.error.URLError, OSError, ET.ParseError) as e:
             print(f"Zdroj {z['nazev']} nedostupny ({e.__class__.__name__}): zachovavam posledni obsah.")
     if not nove:
@@ -453,7 +496,7 @@ def aktualizace(vzorek=None):
                 os.remove(cil)
 
     try:
-        for zdroj_jmeno, z in nove[:MAX_ZPRAV]:
+        for zdroj_jmeno, z in nove[:MAX_CELKEM]:
             ident = "zprava-" + hashlib.sha1(z["url"].encode()).hexdigest()[:12]
             rel = f"data/zpravy/{ident}.txt"
             if ident in podle_id and os.path.isfile(os.path.join(BALICEK, rel)):

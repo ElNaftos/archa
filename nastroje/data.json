@@ -103,6 +103,15 @@
    "velikost": 4261438116,
    "sha256": "42a7940cd71c44468055fd7d40837d45e51f2762a4e7da33a28f7ee3e2e6e003",
    "sada": "vse"
+  },
+  {
+   "nazev": "Wikipedie s obrázky",
+   "kam": "obsah/knihovna.nosync/wikipedia_cs_all_maxi_2026-09.zim",
+   "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_cs_all_maxi_2026-09.zim",
+   "velikost": 9994267407,
+   "sha256": "a42079a63a68e961e9f31bd1cd0c6271d8a463f6ce5321d5f2917a6f93184b83",
+   "sada": "obrazky",
+   "misto": "Wikipedie"
   }
  ],
  "knihy": {

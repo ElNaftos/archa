@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """ARCHA portál: místní web bez internetu. Spuštění: python3 -B portal.py [--lan] [--port 8765]"""
 import sys; sys.dont_write_bytecode=True
-import argparse, gzip, ipaddress, json, re, socket, sqlite3, subprocess, threading, webbrowser, zlib
+import unicodedata, argparse, gzip, ipaddress, json, re, socket, sqlite3, subprocess, threading, webbrowser, zlib
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, unquote, urlsplit
@@ -11,8 +11,8 @@ TADY=Path(__file__).resolve().parent; WEB=TADY/'web'; DATA=TADY/'data'
 APP=TADY.parent.parent/'aplikace'; sys.path.append(str(APP))
 import server as puvodni, maps as puvodni_mapy          # jen čtení: katalog, návody, obce, QR kód
 MIME={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8',
-      '.json':'application/json; charset=utf-8','.woff2':'font/woff2','.pbf':'application/x-protobuf','.png':'image/png','.jpg':'image/jpeg','.svg':'image/svg+xml','.txt':'text/plain; charset=utf-8','.pdf':'application/pdf'}
-CSP="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; worker-src 'self' blob:; media-src https://rozhlas.stream https://*.rozhlas.stream; object-src 'none'; base-uri 'none'; frame-ancestors 'self'"
+      '.json':'application/json; charset=utf-8','.woff2':'font/woff2','.pbf':'application/x-protobuf','.png':'image/png','.jpg':'image/jpeg','.svg':'image/svg+xml','.txt':'text/plain; charset=utf-8','.pdf':'application/pdf','.m4a':'audio/mp4'}
+CSP="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; worker-src 'self' blob:; media-src 'self' https://rozhlas.stream https://*.rozhlas.stream; object-src 'none'; base-uri 'none'; frame-ancestors 'self'"
 CSP_KNIHA="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self'; frame-ancestors 'self'"
 _zpravy=threading.Lock()
 
@@ -24,6 +24,9 @@ def bod(q,s=''): return round(cislo(q,'x'+s,4,26)*1e5),round(cislo(q,'y'+s,45,57
 def mista(q):
     t=q['q'][0][:80]; out=[]
     if len(t.strip())<2: return out
+    if 'cz' not in mapy.zeme():
+        h=lambda x:unicodedata.normalize('NFD',x.lower()).encode('ascii','ignore'); q1=h(t.strip())
+        return [{'n':n,'o':'město','x':x,'y':y,'z':13} for n,(x,y) in mesta().items() if h(n).startswith(q1)][:6]
     for k,x,y,n,z in puvodni_mapy.search({'q':[t]})[:6]: out.append({'n':n,'o':{1:'velké město',2:'město',3:'obec',4:'část obce'}.get(k,'')+('' if z=='CZ' else ' · '+z),'x':x/1e5,'y':y/1e5,'z':{1:12,2:13,3:14}.get(k,15)})
     for n,o,x,y in mapy.ulice(t,7): out.append({'n':n,'o':'ulice · '+o,'x':x/1e5,'y':y/1e5,'z':16})
     return out
@@ -34,9 +37,14 @@ KOPCE={'Cukrák':(14.355,49.934),'Krásné':(15.766,49.819),'Krašov':(13.087,49
  'Hošťálkovice':(18.205,49.866),'Tlustá hora':(17.64,49.207),'Radhošť':(18.222,49.492),'Javorový':(18.63,49.64),'Dyleň':(12.503,49.967),'Svatobor':(13.49,49.232)}
 ZKRATKY={'Bystřice n. Pernšt.':'Bystřice nad Pernštejnem','Rychnov n.Kněžnou':'Rychnov nad Kněžnou','Vrbno p. Pradědem':'Vrbno pod Pradědem'}
 _vys=[]
+def mesta():
+    """Města s vysílačem. Díky nim jde naladit rádio a zvolit domov i bez stažené mapy."""
+    return json.loads((TADY/'data/mesta.json').read_text('utf-8'))
 def vysilace():
     if not _vys:
-        with mapy.db('cz') as d: m={n:(x/1e5,y/1e5) for k,x,y,n in d.execute('select k,x,y,n from p where k<5 order by k desc')}
+        m=mesta()
+        if 'cz' in mapy.zeme():
+            with mapy.db('cz') as d: m={n:(x/1e5,y/1e5) for k,x,y,n in d.execute('select k,x,y,n from p where k<5 order by k desc')}
         for mesto,misto,st,f in json.loads((APP/'web'/'radio.json').read_text('utf8')):
             kop=KOPCE.get(misto) or KOPCE.get(mesto+'|'+misto); b=kop or m.get(ZKRATKY.get(mesto,mesto))
             _vys.append(dict(mesto=ZKRATKY.get(mesto,mesto),misto=misto,stanice=st,f=f,b=b,silny=bool(kop)))
@@ -90,9 +98,10 @@ class Obsluha(BaseHTTPRequestHandler):
                 return self.soubor(p) if p else self.chyba(404)
             if c=='/qr.png' and self.server.sdileni: return self.posli(puvodni.qr_png(self.server.sdileni),'image/png')
             f={'/api/stav':self.a_stav,'/api/hledat':lambda q:{'mista':mista(q)[:4],'knihy':{k:knihovna.hledej(k,q['q'][0][:100],int(cislo(q,'n',1,30)) if 'n' in q else 5) for k in (q['k'] if 'k' in q else knihovna.KNIHY) if k in knihovna.KNIHY}},
-               '/api/mista':mista,'/api/radio':radio,'/api/navody':lambda q:puvodni.guides(),'/api/archiv':lambda q:puvodni.catalog(puvodni.REAL)[0],
+               '/api/mista':mista,'/api/radio':radio,'/api/navody':lambda q:puvodni.guides(),'/api/zdroje':lambda q:json.loads((TADY.parent/'zdroje.json').read_text('utf-8'))['zdroje'],'/api/archiv':lambda q:puvodni.catalog(puvodni.REAL)[0],
                '/api/body':lambda q:mapy.body(q['zeme'][0],int(q['k'][0])),
                '/api/nejblizsi':lambda q:mapy.nejblizsi(*bod(q),[int(k) for k in q['k'][0].split(',')][:11]),
+               '/api/clanky':lambda q:knihovna.na_mape(*(cislo(q,k,a,b) for k,a,b in(('x0',4,26),('y0',45,57),('x1',4,26),('y1',45,57)))),
                '/api/trasa':lambda q:mapy.trasa(*bod(q,'1'),*bod(q,'2'),q['rezim'][0])}.get(c)
             if not f: return self.chyba(404)
             self.posli(json.dumps(f(q),ensure_ascii=False,separators=(',',':')).encode(),MIME['.json'])
@@ -115,7 +124,15 @@ class Obsluha(BaseHTTPRequestHandler):
     def uvnitr(self,koren,rel,cache='no-cache'):
         p=(koren/rel).resolve()
         if not p.is_relative_to(koren) or not p.is_file() or p.suffix not in MIME: return self.chyba(404)
+        if p.suffix=='.m4a': return self.zvuk(p)
         self.soubor(p,cache)
+    def zvuk(self,p):
+        """Nahrávky hlasu. iPhone si zvuk žádá po částech (hlavička Range), jinak ho nepřehraje."""
+        d=p.read_bytes(); h={'Accept-Ranges':'bytes','Cache-Control':'max-age=86400'}; m=re.fullmatch(r'bytes=(\d*)-(\d*)',self.headers.get('Range','').strip())
+        if not m or not(m[1] or m[2]): return self.posli(d,MIME['.m4a'],hlav=h)
+        a=int(m[1]) if m[1] else max(0,len(d)-int(m[2])); b=min(int(m[2]),len(d)-1) if m[1] and m[2] else len(d)-1
+        if a>b: return self.posli(b'',MIME['.m4a'],kod=416,hlav={**h,'Content-Range':f'bytes */{len(d)}'})
+        self.posli(d[a:b+1],MIME['.m4a'],kod=206,hlav={**h,'Content-Range':f'bytes {a}-{b}/{len(d)}'})
     def soubor(self,p,cache='no-cache'): self.posli(p.read_bytes(),MIME[p.suffix.lower()],hlav={'Cache-Control':cache})
     def chyba(self,kod,t=''): self.posli(json.dumps({'chyba':t or kod}).encode(),MIME['.json'],kod=kod)
     def posli(self,data,mime,kod=200,hlav=None,csp=CSP,komprimuj=True):

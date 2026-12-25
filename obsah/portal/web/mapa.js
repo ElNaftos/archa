@@ -5,7 +5,7 @@ ML.setWorkerUrl('/web/vendor/maplibre-gl-worker.mjs')
 await new Promise((ok,ne)=>{const s=document.createElement('script');s.src='/web/vendor/basemaps.js';s.onload=ok;s.onerror=ne;document.head.append(s)})
 
 export const DRUHY={8:['Nemocnice','#c8321f','Nemocnice'],9:['Lékárny','#187a4b','Lékárna'],14:['Defibrilátory','#d1467a','Defibrilátor (AED)'],6:['Prameny a studny','#1c6fb8','Pramen nebo studna'],5:['Pítka','#3b9fd8','Pítko'],
- 13:['Hasiči','#d9691e','Hasičská zbrojnice'],12:['Policie','#3b4bb0','Policie'],7:['Kryty','#6b4a1f','Objekt s krytem'],10:['Přístřešky','#8a6a3a','Přístřešek'],11:['Čerpací stanice','#7a3f94','Čerpací stanice'],15:['Nádraží','#4a5560','Nádraží']}
+ 13:['Hasiči','#d9691e','Hasičská zbrojnice'],12:['Policie','#3b4bb0','Policie'],7:['Kryty','#6b4a1f','Objekt s krytem'],10:['Přístřešky','#8a6a3a','Přístřešek'],11:['Čerpací stanice','#7a3f94','Čerpací stanice'],15:['Nádraží','#4a5560','Nádraží'],99:['Místa z Wikipedie','#5b3fa0','Článek ve Wikipedii']}
 const POZN={6:'Pitnost není zaručená. Vodu upravte.',5:'Pitnost ani provoz nejsou ověřené.',7:'Údaj jen o objektu. Vstup a stav ověřte u obce.',10:'Chrání před deštěm, ne před výbuchem.',11:'Bez proudu většina stojanů nečerpá.',13:'Dobrovolní hasiči tam nemusí být trvale.'}
 const DEN={background:'#dfe4dc',earth:'#eff0ea',water:'#9cc9e6',wood_a:'#c3dcb8',wood_b:'#b4d3a7',park_a:'#d3e6c8',park_b:'#c4dfb6',scrub_a:'#d5e2c4',scrub_b:'#c9dab4',buildings:'#d6cfc4',industrial:'#e3e0de',hospital:'#f6d9d4',school:'#ece5d2',pedestrian:'#ebe6d9',
  other:'#ffffff',minor_service:'#ffffff',minor_a:'#ffffff',minor_b:'#ffffff',minor_casing:'#b9b4a8',minor_service_casing:'#cbc6ba',link:'#f7c66f',link_casing:'#b98323',major:'#fbdc86',major_casing_early:'#c29a3a',major_casing_late:'#c29a3a',highway:'#ee8a4a',highway_casing_early:'#a9501c',highway_casing_late:'#a9501c',
@@ -48,7 +48,8 @@ export function mapa(koren,par){
   m.addControl(new ML.NavigationControl({visualizePitch:false}),'top-right');m.addControl(new ML.ScaleControl({maxWidth:130}),'bottom-left')
   m.touchPitch.disable();m.dragRotate.disable()
   m.on('moveend',()=>{const c=m.getCenter();uloz('pohled',[c.lng,c.lat,m.getZoom()]);nactiVrstvy()})
-  m.on('load',()=>{nactiVrstvy();kresliTrasu();if(bodP)otevri({lng:bodP[1],lat:bodP[0]},cis[3]?{k:cis[3]}:null)})
+  m.on('load',()=>{nactiVrstvy();kresliTrasu();if(!bodP)return;if(cis[3]!==99){otevri({lng:bodP[1],lat:bodP[0]},cis[3]?{k:cis[3]}:null);return}
+   vrstvy.add(99);nactiClanky(m.getBounds()).then(r=>{const cl=decodeURIComponent(par.split(',').slice(4).join(',')),c=r?.find(x=>x.cesta===cl)||r?.sort((a,b)=>vzd([a.x,a.y],stred)-vzd([b.x,b.y],stred))[0];if(c&&zive)otevri({lng:c.x,lat:c.y},{k:99,n:c.titul,d:'',cesta:c.cesta})})})
   m.on('click',e=>{const f=m.queryRenderedFeatures([[e.point.x-9,e.point.y-9],[e.point.x+9,e.point.y+9]]).find(f=>f.source.startsWith('b-'));
    if(f?.properties.cluster){m.getSource(f.source).getClusterExpansionZoom(f.properties.cluster_id).then(z=>m.easeTo({center:f.geometry.coordinates,zoom:z+.3}));return}
    f?otevri({lng:f.geometry.coordinates[0],lat:f.geometry.coordinates[1]},f.properties):otevri(e.lngLat)})
@@ -56,7 +57,7 @@ export function mapa(koren,par){
  // --- bublina ---
  function otevri(p,f){
   pop?.remove();const druh=f?.k&&DRUHY[f.k],el=document.createElement('div')
-  el.innerHTML=`<h3>${esc(f?.n||druh?.[2]||'Zvolené místo')}</h3>${f?.n&&druh?`<div>${esc(druh[2])}${f.d?', '+esc(f.d):''}</div>`:''}${POZN[f?.k]?`<div style="color:var(--ink2);margin-top:.3rem">${POZN[f.k]}</div>`:''}<div class="mono" style="color:var(--ink2);margin-top:.3rem">${p.lat.toFixed(5)}, ${p.lng.toFixed(5)}</div><div class="rada"><button class="tl hlavni" data-a="sem">Trasa sem</button><button class="tl" data-a="odtud">Odtud</button><button class="tl" data-a="okoli">Co je blízko</button><button class="tl" data-a="uloz">Uložit bod</button></div>`
+  el.innerHTML=`<h3>${esc(f?.n||druh?.[2]||'Zvolené místo')}</h3>${f?.n&&druh?`<div>${f.cesta?esc(f.d||druh[2]):esc(druh[2])+(f.d?', '+esc(f.d):'')}</div>`:''}${POZN[f?.k]?`<div style="color:var(--ink2);margin-top:.3rem">${POZN[f.k]}</div>`:''}<div class="mono" style="color:var(--ink2);margin-top:.3rem">${p.lat.toFixed(5)}, ${p.lng.toFixed(5)}</div><div class="rada">${f?.cesta?`<a class="tl hlavni" href="#clanek/wiki/${esc(encodeURIComponent(f.cesta))}">${ik('book-open')}Přečíst článek</a>`:''}<button class="tl ${f?.cesta?'':'hlavni'}" data-a="sem">Trasa sem</button><button class="tl" data-a="odtud">Odtud</button><button class="tl" data-a="okoli">Co je blízko</button><button class="tl" data-a="uloz">Uložit bod</button></div>`
   const misto={n:f?.n||druh?.[2]||p.lat.toFixed(4)+', '+p.lng.toFixed(4),x:p.lng,y:p.lat}
   el.onclick=e=>{const a=e.target.closest('[data-a]')?.dataset.a;if(!a)return
    if(a==='sem'){od.kam=misto;prepni('trasa');spocti()}if(a==='odtud'){od.misto=misto;prepni('trasa');if(od.kam)spocti()}
@@ -70,7 +71,9 @@ export function mapa(koren,par){
  async function nactiVrstvy(){
   if(!m||!m.isStyleLoaded()&&!m.loaded()&&!m.getStyle())return
   const b=m.getBounds()
+  nactiClanky(b)
   for(const k of Object.keys(DRUHY)){
+   if(k==='99')continue
    for(const z of k==='7'?['ochrana']:Object.keys(HRAN)){
     const id='b-'+z+'-'+k,h=HRAN[z],vidi=vrstvy.has(+k)&&(!h||z==='cz'||(m.getZoom()>8.5&&b.getWest()<h[2]&&b.getEast()>h[0]&&b.getSouth()<h[3]&&b.getNorth()>h[1]))
     if(m.getSource(id)){for(const s of['','-s','-t','-n'])m.setLayoutProperty(id+s,'visibility',vrstvy.has(+k)?'visible':'none');continue}
@@ -83,6 +86,20 @@ export function mapa(koren,par){
     m.addLayer({id:id+'-n',type:'symbol',source:id,minzoom:13.5,filter:['!',['has','point_count']],layout:{'text-field':['get','n'],'text-font':font,'text-size':13,'text-offset':[0,1.2],'text-anchor':'top','text-max-width':9},paint:{'text-color':c,'text-halo-color':'#fff','text-halo-width':1.8}})
    }
   }
+ }
+ // Články Wikipedie ve výřezu, nejdřív ty nejdelší. Načítají se až při větším přiblížení.
+ let clk=0
+ async function nactiClanky(b){
+  const id='b-wiki',zap=vrstvy.has(99)&&m.getZoom()>9.5,ja=++clk
+  const r=zap?await api(`/api/clanky?x0=${Math.max(4,b.getWest())}&x1=${Math.min(26,b.getEast())}&y0=${Math.max(45,b.getSouth())}&y1=${Math.min(57,b.getNorth())}`).catch(()=>[]):[]
+  if(!zive||ja!==clk)return
+  const g={type:'FeatureCollection',features:r.map(c=>({type:'Feature',properties:{k:99,n:c.titul,d:c.uryvek,cesta:c.cesta},geometry:{type:'Point',coordinates:[c.x,c.y]}}))}
+  if(m.getSource(id)){m.getSource(id).setData(g);return r}
+  if(!zap)return r
+  m.addSource(id,{type:'geojson',data:g})
+  m.addLayer({id,type:'circle',source:id,paint:{'circle-color':'#5b3fa0','circle-radius':7,'circle-stroke-width':2.5,'circle-stroke-color':'#fff'}})
+  m.addLayer({id:id+'-n',type:'symbol',source:id,minzoom:12,layout:{'text-field':['get','n'],'text-font':['Noto Sans Medium'],'text-size':13,'text-offset':[0,1],'text-anchor':'top','text-max-width':9},paint:{'text-color':'#4a2f8c','text-halo-color':'#fff','text-halo-width':1.8}})
+  return r
  }
  // --- trasa ---
  const FC=(g)=>({type:'Feature',properties:{},geometry:g})
@@ -112,6 +129,7 @@ export function mapa(koren,par){
    const ja=++okoli
    api(`/api/nejblizsi?x=${stred[0]}&y=${stred[1]}&k=8,9,14,6,5,13,12,11,15,7`).then(n=>{if(!zive||zal!=='nejblizsi'||ja!==okoli)return
     const poradi=[8,9,14,6,5,13,12,11,15,7].filter(k=>n[k]?.length)
+    if(!poradi.length){$('#nej').innerHTML='<p><b>Mapa v tomto počítači ještě není.</b></p><p>Dokud jde internet, otevřete ve složce Archy „Stahnout dalsi data“. Než se stáhne, použijte papírovou mapu nebo <a href="#znalosti">mapu Česka k vytištění</a>.</p>';return}
     $('#nej').innerHTML=poradi.map(k=>`<section style="margin-top:1.1rem"><h2 style="font-size:1rem;display:flex;gap:.55rem;align-items:center"><i class="tecka" style="--b:${DRUHY[k][1]}"></i>${DRUHY[k][0]}</h2><ul class="seznam" style="margin-top:.4rem">${n[k].slice(0,2).map((b,i)=>`<li><button class="radek" data-b="${k},${i}" style="min-height:50px"><span><b>${esc(b.n||DRUHY[k][2])}</b><small>${smer(b.smer)}${b.d?', '+esc(b.d):''}</small></span><span class="smer" style="flex:none">${delka(b.m)}</span></button></li>`).join('')}</ul></section>`).join('')+'<p class="poz">Vzdálenosti jsou vzdušnou čarou. Data OpenStreetMap, 20. 12. 2026. Otevření a stav nikdo neověřil.</p>'
     $('#nej').onclick=e=>{const b=e.target.closest('[data-b]')?.dataset.b.split(',');if(!b)return;const p=n[b[0]][b[1]];vrstvy.add(+b[0]);uloz('vrstvy2',[...vrstvy]);if(m){m.jumpTo({center:[p.x,p.y],zoom:16});nactiVrstvy();otevri({lng:p.x,lat:p.y},{k:b[0],n:p.n,d:p.d});if(innerWidth<861)$('.plocha').scrollIntoView()}}
    }).catch(()=>{if(zive&&$('#nej'))$('#nej').innerHTML='<p class="poz">Místa se nepodařilo načíst.</p>'})

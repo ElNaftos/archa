@@ -1,0 +1,3828 @@
+{
+ "zdravi": {
+  "nadpis": "Někdo je zraněný nebo je mu zle",
+  "veta": "Je zle vám? Volejte 155. Je zle jinému? Oslovte ho nahlas a jemně mu zatřeste ramenem.",
+  "otazka": "Co je nejhorší?",
+  "volby": [
+   {
+    "t": "Nereaguje nebo divně dýchá",
+    "p": "Neodpovídá, nehýbe se, lapá po dechu",
+    "kam": "zdravi-nereaguje"
+   },
+   {
+    "t": "Silně krvácí",
+    "p": "Krev teče proudem nebo stříká",
+    "kam": "zdravi-krvaceni"
+   },
+   {
+    "t": "Dusí se nebo těžko dýchá",
+    "p": "Zaskočilo mu jídlo nebo nemůže popadnout dech",
+    "kam": "zdravi-dech"
+   },
+   {
+    "t": "Bolest na hrudi, ochrnutí, zmatenost",
+    "p": "Také křeče, alergie, cukrovka a horečka",
+    "kam": "zdravi-nahle"
+   },
+   {
+    "t": "Pád, popálenina, zima nebo horko",
+    "p": "Také úraz elektřinou",
+    "kam": "zdravi-uraz"
+   },
+   {
+    "t": "Otrava, porod, plyn nebo léky",
+    "p": "Také přístroj bez proudu",
+    "kam": "zdravi-jine"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "Český červený kříž: Standardy první pomoci",
+    "url": "https://www.cervenykriz.eu/files/files/cz/standardy/standardy-prvni-pomoci-2023-ZL2026.pdf",
+    "datum": "1. 1. 2026"
+   },
+   {
+    "nazev": "Český červený kříž: Resuscitace dospělých",
+    "url": "https://www.cervenykriz.eu/files/files/nastenka/ZMEN_LIST_SPP/2_1_KPR_dospely.pdf",
+    "datum": "1. 1. 2026"
+   }
+  ]
+ },
+ "zdravi-nereaguje": {
+  "nadpis": "Nereaguje",
+  "veta": "Cítíte plyn, je tu kouř, nebo leží u drátu? Nechoďte k němu a volejte 112. Jinak hned volejte 155 na hlasitý odposlech.",
+  "volat": [
+   "155",
+   "112"
+  ],
+  "rekni": [
+   "Člověk nereaguje.",
+   "Jsem na adrese: ulice, číslo domu, obec, patro a jméno na zvonku."
+  ],
+  "otazka": "Kdo to je a co dělá?",
+  "volby": [
+   {
+    "t": "Dospělý nedýchá nebo lapá po dechu",
+    "p": "Hned tlačit na hrudník",
+    "kam": "zdravi-ozivovani"
+   },
+   {
+    "t": "Dospělý, nevím jestli dýchá",
+    "kam": "zdravi-dospely"
+   },
+   {
+    "t": "Dítě",
+    "p": "Miminko i starší dítě",
+    "kam": "zdravi-dite"
+   },
+   {
+    "t": "Škube sebou, má křeče",
+    "kam": "zdravi-krece"
+   },
+   {
+    "t": "Nedovolám se",
+    "p": "Nejde signál nebo to nikdo nebere",
+    "kam": "pomoc-nejde"
+   },
+   {
+    "t": "Jsem na to sám nebo sama",
+    "p": "Pomáhám a nikdo další tu není",
+    "kam": "zdravi-sam-pomaham"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "ZACHRANNASLUZBA.CZ: Základní resuscitace podle evropských doporučení 2025",
+    "url": "https://zachrannasluzba.cz/wp-content/uploads/2025/10/BLS_2025.pdf",
+    "datum": "říjen 2025"
+   },
+   {
+    "nazev": "Český červený kříž: Resuscitace dospělých",
+    "url": "https://www.cervenykriz.eu/files/files/nastenka/ZMEN_LIST_SPP/2_1_KPR_dospely.pdf",
+    "datum": "1. 1. 2026"
+   },
+   {
+    "nazev": "Český červený kříž: Resuscitace dětí",
+    "url": "https://www.cervenykriz.eu/files/files/nastenka/ZMEN_LIST_SPP/2_2_KPR_deti.pdf",
+    "datum": "1. 1. 2026"
+   },
+   {
+    "nazev": "Britská rada pro resuscitaci: Resuscitace dospělých",
+    "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines",
+    "datum": "27. 10. 2025"
+   },
+   {
+    "nazev": "Záchranná služba hl. m. Prahy: Volání na linku 155",
+    "url": "https://www.zzshmp.cz/prvni-pomoc/volani-na-linku-155/",
+    "datum": "otevřeno 24. 12. 2026"
+   }
+  ]
+ },
+ "zdravi-dospely": {
+  "nadpis": "Dýchá ten dospělý normálně?",
+  "veta": "Zakloňte mu hlavu a zvedněte bradu. Nejvýš 10 vteřin sledujte hrudník a poslouchejte dech. Lapání po dechu není dýchání.",
+  "volat": [
+   "155",
+   "112"
+  ],
+  "otazka": "Dýchá normálně?",
+  "volby": [
+   {
+    "t": "Ne, nebo nevím",
+    "p": "Nedýchá, lapá po dechu, chrčí",
+    "kam": "zdravi-ozivovani"
+   },
+   {
+    "t": "Ano, dýchá normálně",
+    "p": "Hrudník se klidně a pravidelně zvedá",
+    "kam": "zdravi-dycha"
+   },
+   {
+    "t": "Nedovolám se",
+    "p": "Nejde signál nebo to nikdo nebere",
+    "kam": "pomoc-nejde"
+   },
+   {
+    "t": "Jsem na to sám nebo sama",
+    "p": "Pomáhám a nikdo další tu není",
+    "kam": "zdravi-sam-pomaham"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "Český červený kříž: Resuscitace dospělých",
+    "url": "https://www.cervenykriz.eu/files/files/nastenka/ZMEN_LIST_SPP/2_1_KPR_dospely.pdf",
+    "datum": "1. 1. 2026"
+   },
+   {
+    "nazev": "ZACHRANNASLUZBA.CZ: Základní resuscitace podle evropských doporučení 2025",
+    "url": "https://zachrannasluzba.cz/wp-content/uploads/2025/10/BLS_2025.pdf",
+    "datum": "říjen 2025"
+   }
+  ]
+ },
+ "zdravi-dite": {
+  "nadpis": "Dýchá to dítě normálně?",
+  "veta": "Mírně mu zakloňte hlavu, dítěti do 1 roku ji nechte rovně. Nejvýš 10 vteřin sledujte dech. Lapání po dechu není dýchání.",
+  "volat": [
+   "155",
+   "112"
+  ],
+  "otazka": "Dýchá normálně?",
+  "volby": [
+   {
+    "t": "Ne, miminko do 1 roku",
+    "p": "Nedýchá, nebo nevím",
+    "kam": "zdravi-ozivovani-kojenec"
+   },
+   {
+    "t": "Ne, starší dítě",
+    "p": "Nedýchá, nebo nevím",
+    "kam": "zdravi-ozivovani-dite"
+   },
+   {
+    "t": "Škube sebou, má křeče",
+    "kam": "zdravi-krece-dite"
+   },
+   {
+    "t": "Ano, dýchá normálně",
+    "p": "Hrudník se klidně a pravidelně zvedá",
+    "kam": "zdravi-dycha"
+   },
+   {
+    "t": "Nedovolám se",
+    "p": "Nejde signál nebo to nikdo nebere",
+    "kam": "pomoc-nejde"
+   },
+   {
+    "t": "Jsem na to sám nebo sama",
+    "p": "Pomáhám a nikdo další tu není",
+    "kam": "zdravi-sam-pomaham"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "Český červený kříž: Resuscitace dětí",
+    "url": "https://www.cervenykriz.eu/files/files/nastenka/ZMEN_LIST_SPP/2_2_KPR_deti.pdf",
+    "datum": "1. 1. 2026"
+   },
+   {
+    "nazev": "Britská rada pro resuscitaci: Resuscitace dětí",
+    "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/paediatric-basic-life-support-guidelines",
+    "datum": "27. 10. 2025"
+   }
+  ]
+ },
+ "zdravi-ozivovani": {
+  "nadpis": "Oživování dospělého",
+  "veta": "Tlačte oběma rukama doprostřed hrudníku. Tlačte silně, skoro dvakrát za vteřinu. Nepřestávejte, dokud nepřijede záchranka.",
+  "volat": [
+   "155",
+   "112"
+  ],
+  "nikdy": [
+   "Nepřestávejte, když občas lapne po dechu. To není normální dýchání."
+  ],
+  "kroky": [
+   {
+    "t": "Položte ho na záda na pevnou zem. Klekněte si vedle něj.",
+    "jinak": "Leží na schodech? Stáhněte ho na nejbližší rovné místo. Je v posteli? Tlačte hned na posteli, jen hlouběji."
+   },
+   {
+    "t": "Dejte dlaň doprostřed hrudníku. Druhou dlaň položte na ni a propleťte prsty."
+   },
+   {
+    "t": "Napněte lokty. Stlačujte hrudník 5 až 6 centimetrů hluboko, skoro dvakrát za vteřinu.",
+    "proc": "Tak se krev dostane do mozku."
+   },
+   {
+    "t": "Po každém stlačení hrudník úplně uvolněte. Ruce nechte na místě a hned tlačte znovu."
+   },
+   {
+    "t": "Je vás víc? Střídejte se v tlačení a nedělejte přestávky.",
+    "jinak": "Nikdo další tu není? Tlačte dál a křičte o pomoc."
+   },
+   {
+    "t": "Pošlete někoho pro přístroj AED. Zapněte ho a dělejte, co přístroj říká.",
+    "proc": "AED dává srdci elektrický výboj. Mluví na vás a vede vás.",
+    "jinak": "Nemáte koho poslat? Od člověka neodcházejte a tlačte dál."
+   },
+   {
+    "t": "Přestaňte, až se začne hýbat, otevře oči a normálně dýchá, nebo až ho převezme záchranka."
+   }
+  ],
+  "otazka": "Co se změnilo?",
+  "volby": [
+   {
+    "t": "Už normálně dýchá",
+    "kam": "zdravi-dycha"
+   },
+   {
+    "t": "Ukázat oživování podrobně",
+    "kam": "#postup/resuscitace"
+   },
+   {
+    "t": "Nedovolám se",
+    "p": "Nejde signál nebo to nikdo nebere",
+    "kam": "pomoc-nejde"
+   },
+   {
+    "t": "Jsem na to sám nebo sama",
+    "p": "Pomáhám a nikdo další tu není",
+    "kam": "zdravi-sam-pomaham"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "Český červený kříž: Resuscitace dospělých",
+    "url": "https://www.cervenykriz.eu/files/files/nastenka/ZMEN_LIST_SPP/2_1_KPR_dospely.pdf",
+    "datum": "1. 1. 2026"
+   },
+   {
+    "nazev": "ZACHRANNASLUZBA.CZ: Základní resuscitace podle evropských doporučení 2025",
+    "url": "https://zachrannasluzba.cz/wp-content/uploads/2025/10/BLS_2025.pdf",
+    "datum": "říjen 2025"
+   },
+   {
+    "nazev": "Záchranná služba hl. m. Prahy: Bezvědomí a resuscitace",
+    "url": "https://www.zzshmp.cz/prvni-pomoc/bezvedomi-resuscitace/",
+    "datum": "otevřeno 24. 12. 2026"
+   },
+   {
+    "nazev": "Záchranná služba hl. m. Prahy: Automatizovaný externí defibrilátor",
+    "url": "https://www.zzshmp.cz/prvni-pomoc/automatizovany-externi-defibrilator-aed/",
+    "datum": "otevřeno 24. 12. 2026"
+   },
+   {
+    "nazev": "Britská rada pro resuscitaci: Resuscitace dospělých",
+    "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines",
+    "datum": "27. 10. 2025"
+   }
+  ]
+ },
+ "zdravi-ozivovani-dite": {
+  "nadpis": "Oživování dítěte",
+  "veta": "Dýchněte dítěti pětkrát do úst. Pak 30krát stlačte hrudník a dvakrát dýchněte. Opakujte to, dokud nepřijede záchranka.",
+  "volat": [
+   "155",
+   "112"
+  ],
+  "nikdy": [
+   "Nepřestávejte, když občas lapne po dechu. To není normální dýchání."
+  ],
+  "kroky": [
+   {
+    "t": "Položte dítě na záda na pevnou podložku. Mírně mu zakloňte hlavu a zvedněte bradu.",
+    "jinak": "Je mu méně než 1 rok? Vraťte se a zvolte miminko."
+   },
+   {
+    "t": "Stiskněte mu nos, obemkněte ústy jeho ústa a pětkrát dýchněte. Hrudník se musí zvednout.",
+    "proc": "Dětem nejčastěji chybí vzduch.",
+    "jinak": "Hrudník se nezvedá? Vyndejte z úst jen to, co vidíte, a znovu srovnejte hlavu."
+   },
+   {
+    "t": "Třicetkrát stlačte dolní část hrudní kosti, do třetiny hloubky hrudníku. Skoro dvakrát za vteřinu.",
+    "jinak": "Malé dítě stlačujte jednou dlaní, větší oběma."
+   },
+   {
+    "t": "Dvakrát dýchněte. Pak zase třicetkrát tlačte. Takhle pořád dokola.",
+    "jinak": "Nemůžete dýchat do úst? Tlačte bez přestávky."
+   },
+   {
+    "t": "Je vás víc? Střídejte se. Jeden ať přinese přístroj AED, je-li blízko.",
+    "proc": "AED dává srdci elektrický výboj a sám radí, co dělat.",
+    "jinak": "Nikdo další tu není? Pro přístroj nechoďte a pokračujte."
+   },
+   {
+    "t": "Přestaňte, až se dítě začne hýbat a normálně dýchat, nebo až ho převezme záchranka."
+   }
+  ],
+  "otazka": "Co se změnilo?",
+  "volby": [
+   {
+    "t": "Je to miminko do 1 roku",
+    "kam": "zdravi-ozivovani-kojenec"
+   },
+   {
+    "t": "Už normálně dýchá",
+    "kam": "zdravi-dycha"
+   },
+   {
+    "t": "Nedovolám se",
+    "p": "Nejde signál nebo to nikdo nebere",
+    "kam": "pomoc-nejde"
+   },
+   {
+    "t": "Jsem na to sám nebo sama",
+    "p": "Pomáhám a nikdo další tu není",
+    "kam": "zdravi-sam-pomaham"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "Český červený kříž: Resuscitace dětí",
+    "url": "https://www.cervenykriz.eu/files/files/nastenka/ZMEN_LIST_SPP/2_2_KPR_deti.pdf",
+    "datum": "1. 1. 2026"
+   },
+   {
+    "nazev": "Britská rada pro resuscitaci: Resuscitace dětí",
+    "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/paediatric-basic-life-support-guidelines",
+    "datum": "27. 10. 2025"
+   },
+   {
+    "nazev": "ZACHRANNASLUZBA.CZ: Základní resuscitace podle evropských doporučení 2025",
+    "url": "https://zachrannasluzba.cz/wp-content/uploads/2025/10/BLS_2025.pdf",
+    "datum": "říjen 2025"
+   }
+  ]
+ },
+ "zdravi-dycha": {
+  "nadpis": "Nereaguje, ale dýchá",
+  "veta": "Volejte 155. Zůstaňte u něj a pořád hlídejte dech. Když přestane normálně dýchat, hned oživujte.",
+  "volat": [
+   "155",
+   "112"
+  ],
+  "rekni": [
+   "Nereaguje, ale dýchá.",
+   "Jsem na adrese: ulice, číslo domu, obec, patro a jméno na zvonku."
+  ],
+  "nikdy": [
+   "Nedávejte mu nic do úst, ani vodu, ani léky.",
+   "Nepodkládejte mu hlavu. Zavřela by se cesta pro vzduch."
+  ],
+  "kroky": [
+   {
+    "t": "Volejte 155 a zapněte hlasitý odposlech. Dělejte, co vám řeknou.",
+    "proc": "Budete mít volné ruce.",
+    "jinak": "Zkuste 112. Spojí se i přes jinou síť, když ta vaše nemá signál. Nebo pošlete SMS na 155. Nejde nic? Pošlete souseda na hasičskou stanici, na záchranku nebo do nemocnice."
+   },
+   {
+    "t": "Mírně mu zakloňte hlavu a zvedněte bradu.",
+    "proc": "Vzduch tak má volnou cestu.",
+    "jinak": "Dítěti do 1 roku nechte hlavu rovně a jen lehce zvedněte bradu."
+   },
+   {
+    "t": "Zvrací, krvácí z úst, otrávil se, měl křeče, nebo od něj musíte odejít? Otočte ho na bok.",
+    "proc": "Na boku mu z úst vyteče, co by vdechl.",
+    "jinak": "Nevíte jak? Dole je tlačítko „Jak ho otočit na bok“. Spadl z výšky nebo měl nehodu? Hýbejte s ním co nejméně."
+   },
+   {
+    "t": "Přikryjte ho dekou.",
+    "proc": "Rychle prochladne."
+   },
+   {
+    "t": "Dívejte se na hrudník a poslouchejte dech, dokud nepřijede záchranka.",
+    "jinak": "Zhoršil se? Volejte 155 znovu."
+   }
+  ],
+  "otazka": "Co se děje teď?",
+  "volby": [
+   {
+    "t": "Dospělý už normálně nedýchá",
+    "kam": "zdravi-ozivovani"
+   },
+   {
+    "t": "Dítě už normálně nedýchá",
+    "kam": "zdravi-dite"
+   },
+   {
+    "t": "Jak ho otočit na bok",
+    "kam": "zdravi-na-bok"
+   },
+   {
+    "t": "Byla tam kamna nebo karma",
+    "p": "Může to být jedovatý plyn",
+    "kam": "zdravi-plyn"
+   },
+   {
+    "t": "Nedovolám se",
+    "p": "Nejde signál nebo to nikdo nebere",
+    "kam": "pomoc-nejde"
+   },
+   {
+    "t": "Jsem na to sám nebo sama",
+    "p": "Pomáhám a nikdo další tu není",
+    "kam": "zdravi-sam-pomaham"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "Český červený kříž: Bezvědomí",
+    "url": "https://www.cervenykriz.eu/files/files/nastenka/ZMEN_LIST_SPP/2_4_Bezvedomi.pdf",
+    "datum": "1. 1. 2026"
+   },
+   {
+    "nazev": "Český červený kříž: Resuscitace dětí",
+    "url": "https://www.cervenykriz.eu/files/files/nastenka/ZMEN_LIST_SPP/2_2_KPR_deti.pdf",
+    "datum": "1. 1. 2026"
+   },
+   {
+    "nazev": "Záchranná služba hl. m. Prahy: Bezvědomí",
+    "url": "https://www.zzshmp.cz/prvni-pomoc/bezvedomi/",
+    "datum": "otevřeno 24. 12. 2026"
+   },
+   {
+    "nazev": "ZACHRANNASLUZBA.CZ: První pomoc v doporučeních 2025",
+    "url": "https://zachrannasluzba.cz/prvni-pomoc-v-guidelines-2025/",
+    "datum": "3. 11. 2025"
+   },
+   {
+    "nazev": "NZIP: Zdravotnická záchranná služba",
+    "url": "https://www.nzip.cz/clanek/205-zdravotnicka-zachranna-sluzba",
+    "datum": "29. 2. 2024"
+   },
+   {
+    "nazev": "Hasiči Jihomoravského kraje: Tísňové volání",
+    "url": "https://www.krizport.cz/rady/chytre-blondynky-radi/tisnove-volani",
+    "datum": "otevřeno 24. 12. 2026"
+   }
+  ]
+ },
+ "zdravi-krvaceni": {
+  "nadpis": "Silně krvácí",
+  "veta": "Nejdřív tlačte silně přímo na ránu. Pak volejte 155 na hlasitý odposlech. Tlačte dál a nepouštějte.",
+  "volat": [
+   "155",
+   "112"
+  ],
+  "rekni": [
+   "Člověk silně krvácí, krev teče proudem.",
+   "Jsem na adrese: ulice, číslo domu, obec, patro a jméno na zvonku."
+  ],
+  "nikdy": [
+   "Nevytahujte z rány nůž, sklo ani jiný předmět.",
+   "Slyšíte výbuchy? Neošetřujte u okna. Nejdřív se dostaňte za zeď."
+  ],
+  "kroky": [
+   {
+    "t": "Tlačte rukou přímo na ránu, silně. Trčí z ní sklo, nůž nebo kost? Nechte je tam a tlačte těsně vedle.",
+    "proc": "Bez tlaku může člověk rychle vykrvácet.",
+    "jinak": "Rukavice nemáte? Tlačte i tak, třeba přes čistou látku."
+   },
+   {
+    "t": "Volejte 155 na hlasitý odposlech. Je-li vás víc, ať volá druhý.",
+    "jinak": "Jste na to sám nebo sama? Tlačte a zavolejte, jakmile krev zpomalí. Nejde 155? Zkuste 112. Spojí se i přes jinou síť, když ta vaše nemá signál. Nebo pošlete SMS na 155. Nejde nic? Pošlete souseda na hasičskou stanici, na záchranku nebo do nemocnice."
+   },
+   {
+    "t": "Posaďte ho nebo položte. Tlačte pořád."
+   },
+   {
+    "t": "Dejte na ránu čistou látku a tlačte přes ni dál.",
+    "jinak": "Trčí něco z rány? Obložte to látkou kolem dokola, ať se to nehýbe. Nemáte obvaz? Stačí čistý ručník nebo tričko."
+   },
+   {
+    "t": "Krev už neteče? Ránu přes látku pevně ovažte a přikryjte ho dekou."
+   }
+  ],
+  "otazka": "Teče krev dál proudem z ruky nebo nohy?",
+  "volby": [
+   {
+    "t": "Ano, z ruky nebo nohy",
+    "p": "Tlak rukou nestačí",
+    "kam": "zdravi-skrtidlo"
+   },
+   {
+    "t": "Ano, ale odjinud",
+    "p": "Krk, hrudník, břicho, záda, podpaží nebo tříslo",
+    "kam": "zdravi-krvaceni-telo"
+   },
+   {
+    "t": "Krvácím já a nikdo tu není",
+    "kam": "zdravi-krvaceni-ja"
+   },
+   {
+    "t": "Už nereaguje",
+    "p": "Nehýbe se a neodpovídá",
+    "kam": "zdravi-nereaguje"
+   },
+   {
+    "t": "Nedovolám se",
+    "p": "Nejde signál nebo to nikdo nebere",
+    "kam": "pomoc-nejde"
+   },
+   {
+    "t": "Jsem na to sám nebo sama",
+    "p": "Raněný tu má jen mě",
+    "kam": "zdravi-sam-pomaham"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "Záchranná služba hl. m. Prahy: Krvácení",
+    "url": "https://www.zzshmp.cz/prvni-pomoc/krvaceni/",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Český červený kříž: Masivní krvácení",
+    "url": "https://www.cervenykriz.eu/files/files/nastenka/ZMEN_LIST_SPP/2_5_Masivni_krvaceni.pdf",
+    "datum": "1. 1. 2026"
+   },
+   {
+    "nazev": "Český červený kříž: Standardy první pomoci",
+    "url": "https://www.cervenykriz.eu/files/files/cz/standardy/standardy-prvni-pomoci-2023-ZL2026.pdf",
+    "datum": "1. 1. 2026"
+   },
+   {
+    "nazev": "ZACHRANNASLUZBA.CZ: První pomoc v doporučeních 2025",
+    "url": "https://zachrannasluzba.cz/prvni-pomoc-v-guidelines-2025/",
+    "datum": "3. 11. 2025"
+   },
+   {
+    "nazev": "Britská rada pro resuscitaci: První pomoc",
+    "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+    "datum": "27. 10. 2025"
+   },
+   {
+    "nazev": "NZIP: Zdravotnická záchranná služba",
+    "url": "https://www.nzip.cz/clanek/205-zdravotnicka-zachranna-sluzba",
+    "datum": "29. 2. 2024"
+   },
+   {
+    "nazev": "Hasiči Jihomoravského kraje: Tísňové volání",
+    "url": "https://www.krizport.cz/rady/chytre-blondynky-radi/tisnove-volani",
+    "datum": "otevřeno 24. 12. 2026"
+   },
+   {
+    "nazev": "Britský Červený kříž: Silné krvácení",
+    "url": "https://www.redcross.org.uk/first-aid/learn-first-aid/bleeding-heavily",
+    "datum": "otevřeno 25. 12. 2026"
+   }
+  ]
+ },
+ "zdravi-skrtidlo": {
+  "nadpis": "Škrtidlo na ruku nebo nohu",
+  "veta": "Použijte ho jen, když tlak na ránu nestačí. Dejte ho nad ránu a utahujte, dokud krev nepřestane téct. Zapište čas.",
+  "volat": [
+   "155",
+   "112"
+  ],
+  "rekni": [
+   "Dali jsme škrtidlo v tolik a tolik hodin.",
+   "Jsem na adrese: ulice, číslo domu, obec, patro a jméno na zvonku."
+  ],
+  "nikdy": [
+   "Nikdy škrtidlo nepovolujte. Sundá ho až zdravotník.",
+   "Nedávejte škrtidlo na krk, trup, tříslo, loket ani koleno."
+  ],
+  "kroky": [
+   {
+    "t": "Omotejte škrtidlo 5 až 7 centimetrů nad ránu, blíž k tělu.",
+    "proc": "Škrtidlo je pevný pás, který zastaví krev.",
+    "jinak": "Škrtidlo nemáte? Tlačte do rány dál, jak nejsilněji můžete. Jak ho nouzově vyrobit, je v plánu Těžké krvácení."
+   },
+   {
+    "t": "Utahujte, dokud krev nepřestane téct. Bude to bolet.",
+    "proc": "Málo utažené škrtidlo může krvácení zhoršit."
+   },
+   {
+    "t": "Napište na ruku nebo nohu čas, kdy jste škrtidlo utáhli.",
+    "jinak": "Nemáte čím psát? Zapamatujte si čas a řekněte ho do telefonu."
+   },
+   {
+    "t": "Krev pořád teče? Dejte druhé škrtidlo hned nad první.",
+    "jinak": "Druhé nemáte? Tlačte dál do rány."
+   },
+   {
+    "t": "Volejte 155, jestli jste to ještě neudělali. Přikryjte ho a hlídejte dech.",
+    "jinak": "Zkuste 112. Spojí se i přes jinou síť, když ta vaše nemá signál. Nebo pošlete SMS na 155. Nejde nic? Pošlete souseda na hasičskou stanici, na záchranku nebo do nemocnice."
+   }
+  ],
+  "otazka": "Co teď?",
+  "volby": [
+   {
+    "t": "Nemám škrtidlo",
+    "p": "Podrobný plán s nouzovým škrtidlem",
+    "kam": "#plan/tezke-krvaceni-strepiny"
+   },
+   {
+    "t": "Už nereaguje",
+    "p": "Nehýbe se a neodpovídá",
+    "kam": "zdravi-nereaguje"
+   },
+   {
+    "t": "Nedovolám se",
+    "p": "Nejde signál nebo to nikdo nebere",
+    "kam": "pomoc-nejde"
+   },
+   {
+    "t": "Pomáhám a nikdo tu není",
+    "kam": "zdravi-sam-pomaham"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "Český červený kříž: Masivní krvácení",
+    "url": "https://www.cervenykriz.eu/files/files/nastenka/ZMEN_LIST_SPP/2_5_Masivni_krvaceni.pdf",
+    "datum": "1. 1. 2026"
+   },
+   {
+    "nazev": "ZACHRANNASLUZBA.CZ: První pomoc v doporučeních 2025",
+    "url": "https://zachrannasluzba.cz/prvni-pomoc-v-guidelines-2025/",
+    "datum": "3. 11. 2025"
+   },
+   {
+    "nazev": "Britská rada pro resuscitaci: První pomoc",
+    "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+    "datum": "27. 10. 2025"
+   },
+   {
+    "nazev": "72 hodin, Ministerstvo vnitra a hasiči",
+    "url": "https://www.72h.gov.cz/public/files/2025-09/72-hodin-Jak-se-pripravit-na-krizove-situace-a-spolecne-je-zvladnout_.pdf",
+    "datum": "září 2025"
+   },
+   {
+    "nazev": "NZIP: Zdravotnická záchranná služba",
+    "url": "https://www.nzip.cz/clanek/205-zdravotnicka-zachranna-sluzba",
+    "datum": "29. 2. 2024"
+   },
+   {
+    "nazev": "Hasiči Jihomoravského kraje: Tísňové volání",
+    "url": "https://www.krizport.cz/rady/chytre-blondynky-radi/tisnove-volani",
+    "datum": "otevřeno 24. 12. 2026"
+   }
+  ]
+ },
+ "zdravi-krvaceni-telo": {
+  "nadpis": "Krvácí krk, trup nebo tříslo",
+  "veta": "Krk, podpaží nebo tříslo: tlačte přímo do rány. Volejte 155 na hlasitý odposlech. Škrtidlo sem nepatří.",
+  "volat": [
+   "155",
+   "112"
+  ],
+  "rekni": [
+   "Člověk silně krvácí a řeknu odkud.",
+   "Jsem na adrese: ulice, číslo domu, obec, patro a jméno na zvonku."
+  ],
+  "nikdy": [
+   "Nevytahujte z rány nůž, sklo ani jiný předmět. Tlačte těsně vedle.",
+   "Nedávejte škrtidlo na krk, trup ani tříslo.",
+   "Neutěsňujte ránu na hrudníku igelitem ani náplastí."
+  ],
+  "kroky": [
+   {
+    "t": "Krk, podpaží nebo tříslo? Přitlačte na ránu silně čistou látku a nepouštějte.",
+    "proc": "Škrtidlo tu použít nejde, krev zastaví jen tlak.",
+    "jinak": "Krvácí silně záda nebo břicho? Přitlačte látku na místo, které krvácí."
+   },
+   {
+    "t": "Rána na hrudníku? Nic do ní necpěte a nechte ji otevřenou.",
+    "proc": "Uzavřená rána na hrudníku může zhoršit dýchání.",
+    "jinak": "Teče z ní hodně krve? Tlačte jen na místo, které krvácí."
+   },
+   {
+    "t": "Vylezlo z břicha střevo? Netlačte na něj a nevracejte ho. Přikryjte ho vlhkou čistou látkou."
+   },
+   {
+    "t": "Volejte 155 na hlasitý odposlech. Tlačte přitom dál.",
+    "jinak": "Zkuste 112. Spojí se i přes jinou síť, když ta vaše nemá signál. Nebo pošlete SMS na 155. Nejde nic? Pošlete souseda na hasičskou stanici, na záchranku nebo do nemocnice."
+   },
+   {
+    "t": "Těžko se mu dýchá? Nechte ho napůl sedět a opřít se o ruce."
+   },
+   {
+    "t": "Přikryjte ho a dejte pod něj deku. Tlačte, dokud ho nepřevezme záchranka.",
+    "proc": "Zraněný rychle prochladne."
+   }
+  ],
+  "otazka": "Co teď?",
+  "volby": [
+   {
+    "t": "Už nereaguje",
+    "p": "Nehýbe se a neodpovídá",
+    "kam": "zdravi-nereaguje"
+   },
+   {
+    "t": "Podrobný plán krvácení",
+    "kam": "#plan/tezke-krvaceni-strepiny"
+   },
+   {
+    "t": "Nedovolám se",
+    "p": "Nejde signál nebo to nikdo nebere",
+    "kam": "pomoc-nejde"
+   },
+   {
+    "t": "Jsem na to sám nebo sama",
+    "p": "Pomáhám a nikdo další tu není",
+    "kam": "zdravi-sam-pomaham"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "Český červený kříž: Masivní krvácení",
+    "url": "https://www.cervenykriz.eu/files/files/nastenka/ZMEN_LIST_SPP/2_5_Masivni_krvaceni.pdf",
+    "datum": "1. 1. 2026"
+   },
+   {
+    "nazev": "Český červený kříž: Standardy první pomoci",
+    "url": "https://www.cervenykriz.eu/files/files/cz/standardy/standardy-prvni-pomoci-2023-ZL2026.pdf",
+    "datum": "1. 1. 2026"
+   },
+   {
+    "nazev": "ZACHRANNASLUZBA.CZ: První pomoc v doporučeních 2025",
+    "url": "https://zachrannasluzba.cz/prvni-pomoc-v-guidelines-2025/",
+    "datum": "3. 11. 2025"
+   },
+   {
+    "nazev": "Britská rada pro resuscitaci: První pomoc",
+    "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+    "datum": "27. 10. 2025"
+   },
+   {
+    "nazev": "72 hodin, Ministerstvo vnitra a hasiči",
+    "url": "https://www.72h.gov.cz/public/files/2025-09/72-hodin-Jak-se-pripravit-na-krizove-situace-a-spolecne-je-zvladnout_.pdf",
+    "datum": "září 2025"
+   },
+   {
+    "nazev": "NZIP: Zdravotnická záchranná služba",
+    "url": "https://www.nzip.cz/clanek/205-zdravotnicka-zachranna-sluzba",
+    "datum": "29. 2. 2024"
+   },
+   {
+    "nazev": "Hasiči Jihomoravského kraje: Tísňové volání",
+    "url": "https://www.krizport.cz/rady/chytre-blondynky-radi/tisnove-volani",
+    "datum": "otevřeno 24. 12. 2026"
+   }
+  ]
+ },
+ "zdravi-dech": {
+  "nadpis": "Dusí se nebo těžko dýchá",
+  "veta": "Vyberte, co se stalo.",
+  "otazka": "Co se děje?",
+  "volby": [
+   {
+    "t": "Dusí se miminko do 1 roku",
+    "p": "Nemůže plakat ani kašlat",
+    "kam": "zdravi-duseni-kojenec"
+   },
+   {
+    "t": "Zaskočilo jídlo, starší než 1 rok",
+    "p": "Nemůže mluvit ani kašlat",
+    "kam": "zdravi-duseni"
+   },
+   {
+    "t": "Nemůže popadnout dech",
+    "p": "Astma, srdce, nemoc",
+    "kam": "zdravi-dusnost"
+   },
+   {
+    "t": "Přístroj na dýchání nejede",
+    "p": "Není proud nebo dochází baterie",
+    "kam": "zdravi-pristroj"
+   },
+   {
+    "t": "Byla tam kamna nebo karma",
+    "p": "Může to být jedovatý plyn",
+    "kam": "zdravi-plyn"
+   },
+   {
+    "t": "Otéká mu obličej nebo krk",
+    "p": "Alergie",
+    "kam": "zdravi-alergie"
+   },
+   {
+    "t": "Už nereaguje",
+    "p": "Nehýbe se a neodpovídá",
+    "kam": "zdravi-nereaguje"
+   }
+  ]
+ },
+ "zdravi-duseni": {
+  "nadpis": "Dusí se jídlem",
+  "veta": "Nemůže mluvit ani kašlat? Předkloňte ho a pětkrát ho silně udeřte mezi lopatky. Volejte 155, když to nepomůže.",
+  "volat": [
+   "155",
+   "112"
+  ],
+  "nikdy": [
+   "Nehledejte sousto v ústech naslepo prstem. Vyndejte jen to, co vidíte.",
+   "Nestlačujte břicho těhotné ženě ani dítěti do 1 roku."
+  ],
+  "kroky": [
+   {
+    "t": "Kašle silně? Nechte ho kašlat a zůstaňte u něj.",
+    "proc": "Kašel pomáhá víc než údery.",
+    "jinak": "Nemůže kašlat ani mluvit? Hned přejděte na další krok."
+   },
+   {
+    "t": "Stoupněte si vedle něj, předkloňte ho a pětkrát ho silně udeřte dlaní mezi lopatky."
+   },
+   {
+    "t": "Nepomohlo to? Zezadu ho obejměte a pětkrát prudce stlačte břicho nad pupkem, dovnitř a nahoru.",
+    "proc": "Miminku do 1 roku nikdy břicho nestlačujte. Vyberte tlačítko „Je to miminko“.",
+    "jinak": "Je to těhotná žena nebo ho neobejmete? Opakujte údery mezi lopatky a hned volejte 155."
+   },
+   {
+    "t": "Pořád se dusí? Volejte 155 na hlasitý odposlech. Střídejte pět úderů a pět stlačení.",
+    "jinak": "Zkuste 112. Spojí se i přes jinou síť, když ta vaše nemá signál. Nebo pošlete SMS na 155. Nejde nic? Pošlete souseda na hasičskou stanici, na záchranku nebo do nemocnice."
+   },
+   {
+    "t": "Přestal reagovat? Položte ho na zem a hned začněte oživovat."
+   },
+   {
+    "t": "Sousto je venku? Po stlačení břicha musí k lékaři, i když je mu dobře.",
+    "proc": "Stlačení může poranit břicho uvnitř."
+   }
+  ],
+  "otazka": "Co se děje teď?",
+  "volby": [
+   {
+    "t": "Dospělý nereaguje",
+    "p": "Hned oživovat",
+    "kam": "zdravi-ozivovani"
+   },
+   {
+    "t": "Dítě nereaguje",
+    "p": "Hned oživovat",
+    "kam": "zdravi-ozivovani-dite"
+   },
+   {
+    "t": "Je to miminko do 1 roku",
+    "kam": "zdravi-duseni-kojenec"
+   },
+   {
+    "t": "Nedovolám se",
+    "p": "Nejde signál nebo to nikdo nebere",
+    "kam": "pomoc-nejde"
+   },
+   {
+    "t": "Pomáhám a nikdo tu není",
+    "kam": "zdravi-sam-pomaham"
+   },
+   {
+    "t": "Dusím se a nikdo tu není",
+    "kam": "zdravi-duseni-ja"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "Český červený kříž: Standardy první pomoci",
+    "url": "https://www.cervenykriz.eu/files/files/cz/standardy/standardy-prvni-pomoci-2023-ZL2026.pdf",
+    "datum": "1. 1. 2026"
+   },
+   {
+    "nazev": "ZACHRANNASLUZBA.CZ: První pomoc v doporučeních 2025",
+    "url": "https://zachrannasluzba.cz/prvni-pomoc-v-guidelines-2025/",
+    "datum": "3. 11. 2025"
+   },
+   {
+    "nazev": "Britská rada pro resuscitaci: První pomoc",
+    "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+    "datum": "27. 10. 2025"
+   },
+   {
+    "nazev": "NZIP: Zásady první pomoci",
+    "url": "https://www.nzip.cz/clanek/227-zasady-prvni-pomoci",
+    "datum": "29. 8. 2024"
+   },
+   {
+    "nazev": "NZIP: Zdravotnická záchranná služba",
+    "url": "https://www.nzip.cz/clanek/205-zdravotnicka-zachranna-sluzba",
+    "datum": "29. 2. 2024"
+   },
+   {
+    "nazev": "Hasiči Jihomoravského kraje: Tísňové volání",
+    "url": "https://www.krizport.cz/rady/chytre-blondynky-radi/tisnove-volani",
+    "datum": "otevřeno 24. 12. 2026"
+   }
+  ]
+ },
+ "zdravi-duseni-kojenec": {
+  "nadpis": "Dusí se dítě do 1 roku",
+  "veta": "Nemůže plakat ani kašlat? Položte ho obličejem dolů na své předloktí. Pětkrát ho udeřte dlaní mezi lopatky.",
+  "volat": [
+   "155",
+   "112"
+  ],
+  "nikdy": [
+   "Nikdy mu nestlačujte břicho.",
+   "Nehledejte sousto v ústech naslepo prstem. Vyndejte jen to, co vidíte."
+  ],
+  "kroky": [
+   {
+    "t": "Kašle nebo pláče silně? Nechte ho a pořád ho sledujte.",
+    "jinak": "Nemůže kašlat, plakat ani dýchat? Hned přejděte na další krok."
+   },
+   {
+    "t": "Položte ho obličejem dolů na předloktí, hlavou níž. Držte mu čelist.",
+    "jinak": "Dávejte pozor, ať mu netlačíte na krk. Předloktí si opřete o stehno."
+   },
+   {
+    "t": "Pětkrát ho silně udeřte dlaní mezi lopatky."
+   },
+   {
+    "t": "Nepomohlo to? Otočte ho na záda a pětkrát mu dvěma palci prudce stlačte hrudník uprostřed."
+   },
+   {
+    "t": "Pořád se dusí? Volejte 155 na hlasitý odposlech. Střídejte pět úderů a pět stlačení.",
+    "jinak": "Zkuste 112. Spojí se i přes jinou síť, když ta vaše nemá signál. Nebo pošlete SMS na 155. Nejde nic? Pošlete souseda na hasičskou stanici, na záchranku nebo do nemocnice."
+   },
+   {
+    "t": "Sousto je venku? Dítě musí vždycky vidět lékař."
+   }
+  ],
+  "otazka": "Co se děje teď?",
+  "volby": [
+   {
+    "t": "Dítě nereaguje",
+    "p": "Hned oživovat",
+    "kam": "zdravi-ozivovani-kojenec"
+   },
+   {
+    "t": "Nedovolám se",
+    "p": "Nejde signál nebo to nikdo nebere",
+    "kam": "pomoc-nejde"
+   },
+   {
+    "t": "Jsem na to sám nebo sama",
+    "p": "Pomáhám a nikdo další tu není",
+    "kam": "zdravi-sam-pomaham"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "Český červený kříž: Standardy první pomoci",
+    "url": "https://www.cervenykriz.eu/files/files/cz/standardy/standardy-prvni-pomoci-2023-ZL2026.pdf",
+    "datum": "1. 1. 2026"
+   },
+   {
+    "nazev": "Britská rada pro resuscitaci: Resuscitace dětí",
+    "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/paediatric-basic-life-support-guidelines",
+    "datum": "27. 10. 2025"
+   },
+   {
+    "nazev": "NZIP: Zdravotnická záchranná služba",
+    "url": "https://www.nzip.cz/clanek/205-zdravotnicka-zachranna-sluzba",
+    "datum": "29. 2. 2024"
+   },
+   {
+    "nazev": "Hasiči Jihomoravského kraje: Tísňové volání",
+    "url": "https://www.krizport.cz/rady/chytre-blondynky-radi/tisnove-volani",
+    "datum": "otevřeno 24. 12. 2026"
+   }
+  ]
+ },
+ "zdravi-dusnost": {
+  "nadpis": "Nemůže popadnout dech",
+  "veta": "Posaďte ho do mírného předklonu, ruce ať má opřené. Volejte 155 hned, když nedořekne větu, modrá nebo je zmatený.",
+  "volat": [
+   "155",
+   "112"
+  ],
+  "rekni": [
+   "Člověk se dusí a nedořekne větu.",
+   "Jsem na adrese: ulice, číslo domu, obec, patro a jméno na zvonku."
+  ],
+  "nikdy": [
+   "Nepokládejte ho. Vleže se dech zhorší a může se zastavit srdce."
+  ],
+  "kroky": [
+   {
+    "t": "Posaďte ho do mírného předklonu. Ruce ať si opře o stůl nebo o kolena."
+   },
+   {
+    "t": "Volejte 155 a zapněte hlasitý odposlech. Dělejte, co vám řeknou.",
+    "proc": "Budete mít volné ruce.",
+    "jinak": "Zkuste 112. Spojí se i přes jinou síť, když ta vaše nemá signál. Nebo pošlete SMS na 155. Nejde nic? Pošlete souseda na hasičskou stanici, na záchranku nebo do nemocnice."
+   },
+   {
+    "t": "Povolte mu límec a pásek. Otevřete okno."
+   },
+   {
+    "t": "Má na dech svůj předepsaný lék nebo inhalátor? Podejte mu ho.",
+    "jinak": "Nedávejte víc, než dovoluje příbalový leták. Cizí léky nedávejte."
+   },
+   {
+    "t": "Zůstaňte u něj a hlídejte, jestli dýchá a odpovídá.",
+    "jinak": "Zhoršil se? Volejte 155 znovu."
+   }
+  ],
+  "otazka": "Je tu ještě něco?",
+  "volby": [
+   {
+    "t": "Už nereaguje",
+    "p": "Nehýbe se a neodpovídá",
+    "kam": "zdravi-nereaguje"
+   },
+   {
+    "t": "Tlačí ho na hrudi",
+    "kam": "zdravi-hrud"
+   },
+   {
+    "t": "Má horečku nebo zápal plic",
+    "kam": "zdravi-infekce"
+   },
+   {
+    "t": "Byla tam kamna nebo karma",
+    "p": "Může to být jedovatý plyn",
+    "kam": "zdravi-plyn"
+   },
+   {
+    "t": "Nedovolám se",
+    "p": "Nejde signál nebo to nikdo nebere",
+    "kam": "pomoc-nejde"
+   },
+   {
+    "t": "Pomáhám a nikdo tu není",
+    "kam": "zdravi-sam-pomaham"
+   },
+   {
+    "t": "Zle je mně",
+    "p": "A nikdo tu není",
+    "kam": "zdravi-sam-ja"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "Český červený kříž: Standardy první pomoci",
+    "url": "https://www.cervenykriz.eu/files/files/cz/standardy/standardy-prvni-pomoci-2023-ZL2026.pdf",
+    "datum": "1. 1. 2026"
+   },
+   {
+    "nazev": "Záchranná služba hl. m. Prahy: Dušnost",
+    "url": "https://www.zzshmp.cz/prvni-pomoc/dusnost/",
+    "datum": "otevřeno 24. 12. 2026"
+   },
+   {
+    "nazev": "ZACHRANNASLUZBA.CZ: Základy první pomoci",
+    "url": "https://zachrannasluzba.cz/zaklady-prvni-pomoci/",
+    "datum": "otevřeno 24. 12. 2026"
+   },
+   {
+    "nazev": "ZACHRANNASLUZBA.CZ: První pomoc v doporučeních 2025",
+    "url": "https://zachrannasluzba.cz/prvni-pomoc-v-guidelines-2025/",
+    "datum": "3. 11. 2025"
+   },
+   {
+    "nazev": "NZIP: Zdravotnická záchranná služba",
+    "url": "https://www.nzip.cz/clanek/205-zdravotnicka-zachranna-sluzba",
+    "datum": "29. 2. 2024"
+   },
+   {
+    "nazev": "Hasiči Jihomoravského kraje: Tísňové volání",
+    "url": "https://www.krizport.cz/rady/chytre-blondynky-radi/tisnove-volani",
+    "datum": "otevřeno 24. 12. 2026"
+   }
+  ]
+ },
+ "zdravi-nahle": {
+  "nadpis": "Přišlo to náhle",
+  "veta": "Vyberte, co je nejhorší. Když si nejste jistí, volejte 155.",
+  "volat": [
+   "155",
+   "112"
+  ],
+  "otazka": "Co se děje?",
+  "volby": [
+   {
+    "t": "Bolest nebo tlak na hrudi",
+    "p": "Svírá, pálí, bolí do ruky nebo čelisti",
+    "kam": "zdravi-hrud"
+   },
+   {
+    "t": "Křivá ústa, slabá ruka, řeč",
+    "p": "Může to být mozková mrtvice",
+    "kam": "zdravi-mrtvice"
+   },
+   {
+    "t": "Má křeče a škube sebou",
+    "kam": "zdravi-krece"
+   },
+   {
+    "t": "Otéká, má vyrážku, dusí se",
+    "p": "Alergie na jídlo, lék nebo žihadlo",
+    "kam": "zdravi-alergie"
+   },
+   {
+    "t": "Náhle je zmatený",
+    "p": "Neví, kde je nebo co je za den",
+    "kam": "zdravi-zmateny"
+   },
+   {
+    "t": "Má cukrovku",
+    "p": "Třese se, potí se, je divný",
+    "kam": "zdravi-cukr"
+   },
+   {
+    "t": "Má horečku a těžko dýchá",
+    "p": "Zápal plic nebo jiná infekce",
+    "kam": "zdravi-infekce"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "NZIP: Zdravotnická záchranná služba",
+    "url": "https://www.nzip.cz/clanek/205-zdravotnicka-zachranna-sluzba",
+    "datum": "29. 2. 2024"
+   },
+   {
+    "nazev": "Český červený kříž: Standardy první pomoci",
+    "url": "https://www.cervenykriz.eu/files/files/cz/standardy/standardy-prvni-pomoci-2023-ZL2026.pdf",
+    "datum": "1. 1. 2026"
+   }
+  ]
+ },
+ "zdravi-hrud": {
+  "nadpis": "Bolest nebo tlak na hrudi",
+  "veta": "Tlačí nebo svírá vás na hrudi? Volejte 155 hned. Patří k tomu i dušnost, studený pot, bolest do ruky, krku nebo čelisti.",
+  "volat": [
+   "155",
+   "112"
+  ],
+  "rekni": [
+   "Mám tlak na hrudi, může to být infarkt.",
+   "Řeknu, jestli mám dušnost, studený pot nebo bolest do ruky, krku či čelisti.",
+   "Nejde-li proud: nejede výtah ani zvonek.",
+   "Jsem na adrese: ulice, číslo domu, obec, patro a jméno na zvonku."
+  ],
+  "nikdy": [
+   "Nechoďte nikam pěšky a neřiďte auto."
+  ],
+  "kroky": [
+   {
+    "t": "Volejte 155 a zapněte hlasitý odposlech. Dělejte, co vám řeknou.",
+    "proc": "Budete mít volné ruce.",
+    "jinak": "Zkuste 112. Spojí se i přes jinou síť, když ta vaše nemá signál. Nebo pošlete SMS na 155. Nejde nic? Pošlete souseda na hasičskou stanici, na záchranku nebo do nemocnice."
+   },
+   {
+    "t": "Posaďte se a opřete si záda. Nikam nechoďte.",
+    "proc": "Námaha srdce ještě víc zatíží.",
+    "jinak": "Neudržíte se na židli? Sedněte si na zem, pokrčte kolena a opřete se o zeď."
+   },
+   {
+    "t": "Povolte si límec a pásek. Ať někdo otevře okno."
+   },
+   {
+    "t": "Máte od lékaře lék na bolest na hrudi? Vezměte si ho, jak vám ho předepsal.",
+    "jinak": "Cizí léky na srdce si neberte."
+   },
+   {
+    "t": "Zeptejte se na lince 155, jestli rozkousat jednu tabletu Aspirinu nebo Acylpyrinu. Při alergii ne.",
+    "jinak": "Nedovoláte se a na tyto léky alergii nemáte? Rozkousejte jednu tabletu, nejvýš 500 miligramů. Nejste si jistí, nebo máte křivá ústa či slabou ruku? Neberte nic."
+   },
+   {
+    "t": "Ať u vás někdo zůstane. Když přestanete reagovat a normálně dýchat, musí začít oživovat.",
+    "jinak": "Jste sám nebo sama? Jsou-li dveře pár kroků, odemkněte je a hned si sedněte. Jinak seďte a řekněte do telefonu, že máte zamčeno."
+   }
+  ],
+  "otazka": "Co teď?",
+  "volby": [
+   {
+    "t": "Už nereaguje",
+    "p": "Nehýbe se a neodpovídá",
+    "kam": "zdravi-nereaguje"
+   },
+   {
+    "t": "Křivá ústa, slabá ruka, řeč",
+    "kam": "zdravi-mrtvice"
+   },
+   {
+    "t": "Těžko se dýchá",
+    "kam": "zdravi-dusnost"
+   },
+   {
+    "t": "Nedovolám se",
+    "p": "Nejde signál nebo to nikdo nebere",
+    "kam": "pomoc-nejde"
+   },
+   {
+    "t": "Jsem na to sám nebo sama",
+    "p": "Je mi zle a nikdo tu není",
+    "kam": "zdravi-sam-ja"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "Český červený kříž: Standardy první pomoci",
+    "url": "https://www.cervenykriz.eu/files/files/cz/standardy/standardy-prvni-pomoci-2023-ZL2026.pdf",
+    "datum": "1. 1. 2026"
+   },
+   {
+    "nazev": "ZACHRANNASLUZBA.CZ: První pomoc v doporučeních 2025",
+    "url": "https://zachrannasluzba.cz/prvni-pomoc-v-guidelines-2025/",
+    "datum": "3. 11. 2025"
+   },
+   {
+    "nazev": "NZIP: Akutní infarkt myokardu",
+    "url": "https://www.nzip.cz/clanek/955-akutni-infarkt-myokardu",
+    "datum": "4. 8. 2021"
+   },
+   {
+    "nazev": "Britská zdravotní služba NHS: Infarkt",
+    "url": "https://www.nhs.uk/conditions/heart-attack/",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Záchranná služba Moravskoslezského kraje: Bolest na hrudi",
+    "url": "https://www.zzsmsk.cz/Default.aspx?clanek=4821",
+    "datum": "5. 12. 2008"
+   },
+   {
+    "nazev": "Evropská resuscitační rada: Příručka pro veřejnost",
+    "url": "https://www.erc.edu/media/p5ymaeej/gl2025_layperson_book_ipdf-v11-e.pdf",
+    "datum": "2025"
+   },
+   {
+    "nazev": "NZIP: Zdravotnická záchranná služba",
+    "url": "https://www.nzip.cz/clanek/205-zdravotnicka-zachranna-sluzba",
+    "datum": "29. 2. 2024"
+   },
+   {
+    "nazev": "Hasiči Jihomoravského kraje: Tísňové volání",
+    "url": "https://www.krizport.cz/rady/chytre-blondynky-radi/tisnove-volani",
+    "datum": "otevřeno 24. 12. 2026"
+   }
+  ]
+ },
+ "zdravi-mrtvice": {
+  "nadpis": "Křivá ústa, slabá ruka, řeč",
+  "veta": "Stačí jedno z toho a volejte 155 hned. Může to být mozková mrtvice. Volejte, i když to přejde.",
+  "volat": [
+   "155",
+   "112"
+  ],
+  "rekni": [
+   "Může to být mrtvice. Začalo to v tolik hodin.",
+   "Jsem na adrese: ulice, číslo domu, obec, patro a jméno na zvonku."
+  ],
+  "nikdy": [
+   "Nedávejte mu jíst, pít ani žádné léky, ani Aspirin nebo Acylpyrin."
+  ],
+  "kroky": [
+   {
+    "t": "Požádejte ho: usmějte se, předpažte obě ruce, řekněte celou větu.",
+    "proc": "Křivá ústa, klesající ruka nebo zmatená řeč ukazují na mrtvici.",
+    "jinak": "Nerozumí vám nebo to nedokáže? Berte to jako mrtvici a volejte."
+   },
+   {
+    "t": "Volejte 155 a zapněte hlasitý odposlech. Dělejte, co vám řeknou.",
+    "proc": "Budete mít volné ruce.",
+    "jinak": "Zkuste 112. Spojí se i přes jinou síť, když ta vaše nemá signál. Nebo pošlete SMS na 155. Nejde nic? Pošlete souseda na hasičskou stanici, na záchranku nebo do nemocnice."
+   },
+   {
+    "t": "Zapište si, kdy to začalo.",
+    "proc": "Léčba závisí na tom, kolik času uběhlo.",
+    "jinak": "Nevíte kdy? Řekněte to záchrance taky."
+   },
+   {
+    "t": "Je při vědomí? Podložte mu hlavu a ramena polštáři a povolte oblečení.",
+    "jinak": "Zvrací nebo usíná? Otočte ho na bok a hlídejte dech."
+   },
+   {
+    "t": "Přikryjte ho a nenechávejte ho samotného.",
+    "jinak": "Zhoršil se? Volejte 155 znovu."
+   }
+  ],
+  "otazka": "Co teď?",
+  "volby": [
+   {
+    "t": "Už nereaguje",
+    "p": "Nehýbe se a neodpovídá",
+    "kam": "zdravi-nereaguje"
+   },
+   {
+    "t": "Má cukrovku",
+    "p": "Nízký cukr vypadá podobně",
+    "kam": "zdravi-cukr"
+   },
+   {
+    "t": "Nedovolám se",
+    "p": "Nejde signál nebo to nikdo nebere",
+    "kam": "pomoc-nejde"
+   },
+   {
+    "t": "Pomáhám a nikdo tu není",
+    "kam": "zdravi-sam-pomaham"
+   },
+   {
+    "t": "Stalo se to mně",
+    "p": "Jsem sám nebo sama",
+    "kam": "zdravi-sam-ja"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "Český červený kříž: Standardy první pomoci",
+    "url": "https://www.cervenykriz.eu/files/files/cz/standardy/standardy-prvni-pomoci-2023-ZL2026.pdf",
+    "datum": "1. 1. 2026"
+   },
+   {
+    "nazev": "NZIP: Akutní cévní mozková příhoda",
+    "url": "https://www.nzip.cz/clanek/983-akutni-cevni-mozkova-prihoda-co-to-je",
+    "datum": "19. 12. 2021"
+   },
+   {
+    "nazev": "NZIP: Jak poznat cévní mozkovou příhodu",
+    "url": "https://www.nzip.cz/clanek/981-cevni-mozkova-prihoda-jak-ji-poznat",
+    "datum": "15. 4. 2023"
+   },
+   {
+    "nazev": "ZACHRANNASLUZBA.CZ: První pomoc v doporučeních 2025",
+    "url": "https://zachrannasluzba.cz/prvni-pomoc-v-guidelines-2025/",
+    "datum": "3. 11. 2025"
+   },
+   {
+    "nazev": "NZIP: Zdravotnická záchranná služba",
+    "url": "https://www.nzip.cz/clanek/205-zdravotnicka-zachranna-sluzba",
+    "datum": "29. 2. 2024"
+   },
+   {
+    "nazev": "Hasiči Jihomoravského kraje: Tísňové volání",
+    "url": "https://www.krizport.cz/rady/chytre-blondynky-radi/tisnove-volani",
+    "datum": "otevřeno 24. 12. 2026"
+   }
+  ]
+ },
+ "zdravi-zmateny": {
+  "nadpis": "Náhle je zmatený",
+  "veta": "Volejte 155 hned. Zůstaňte u něj a mluvte krátkými větami.",
+  "volat": [
+   "155",
+   "112"
+  ],
+  "rekni": [
+   "Člověk je náhle zmatený. Začalo to v tolik hodin.",
+   "Řeknu, jaké bere léky a jestli má cukrovku.",
+   "Jsem na adrese: ulice, číslo domu, obec, patro a jméno na zvonku."
+  ],
+  "kroky": [
+   {
+    "t": "Zeptejte se ho na jméno, kde je a co je za den.",
+    "proc": "Když neodpoví správně, potřebuje pomoc."
+   },
+   {
+    "t": "Volejte 155 a zapněte hlasitý odposlech. Dělejte, co vám řeknou.",
+    "proc": "Budete mít volné ruce.",
+    "jinak": "Zkuste 112. Spojí se i přes jinou síť, když ta vaše nemá signál. Nebo pošlete SMS na 155. Nejde nic? Pošlete souseda na hasičskou stanici, na záchranku nebo do nemocnice."
+   },
+   {
+    "t": "Topíte kamny nebo karmou, nebo je zle víc lidem? Hned všichni ven.",
+    "proc": "Může to být otrava plynem, který není cítit."
+   },
+   {
+    "t": "Nedržte ho násilím. Jen hlídejte, ať si neublíží a neodejde."
+   },
+   {
+    "t": "Připravte pro záchranku jeho léky nebo jejich seznam."
+   }
+  ],
+  "otazka": "Je tu něco z toho?",
+  "volby": [
+   {
+    "t": "Křivá ústa, slabá ruka, řeč",
+    "kam": "zdravi-mrtvice"
+   },
+   {
+    "t": "Má cukrovku",
+    "kam": "zdravi-cukr"
+   },
+   {
+    "t": "Topí se kamny nebo karmou",
+    "kam": "zdravi-plyn"
+   },
+   {
+    "t": "Má horečku nebo těžko dýchá",
+    "kam": "zdravi-infekce"
+   },
+   {
+    "t": "Nedovolám se",
+    "p": "Nejde signál nebo to nikdo nebere",
+    "kam": "pomoc-nejde"
+   },
+   {
+    "t": "Jsem na to sám nebo sama",
+    "p": "Pomáhám a nikdo další tu není",
+    "kam": "zdravi-sam-pomaham"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "Britská zdravotní služba NHS: Náhlá zmatenost",
+    "url": "https://www.nhs.uk/symptoms/confusion/",
+    "datum": "28. 5. 2024"
+   },
+   {
+    "nazev": "Český červený kříž: Standardy první pomoci",
+    "url": "https://www.cervenykriz.eu/files/files/cz/standardy/standardy-prvni-pomoci-2023-ZL2026.pdf",
+    "datum": "1. 1. 2026"
+   },
+   {
+    "nazev": "Hasiči Jihomoravského kraje: Únik oxidu uhelnatého",
+    "url": "https://www.krizport.cz/system/files/files/download/16-unik-oxidu-uhelnateho-1.pdf",
+    "datum": "otevřeno 24. 12. 2026"
+   },
+   {
+    "nazev": "NZIP: Zdravotnická záchranná služba",
+    "url": "https://www.nzip.cz/clanek/205-zdravotnicka-zachranna-sluzba",
+    "datum": "29. 2. 2024"
+   },
+   {
+    "nazev": "Hasiči Jihomoravského kraje: Tísňové volání",
+    "url": "https://www.krizport.cz/rady/chytre-blondynky-radi/tisnove-volani",
+    "datum": "otevřeno 24. 12. 2026"
+   }
+  ]
+ },
+ "zdravi-cukr": {
+  "nadpis": "Má cukrovku a je mu zle",
+  "veta": "Udrží sám sklenici a napije se? Dejte mu sklenici džusu nebo slazené limonády. Když ne, volejte 155.",
+  "volat": [
+   "155",
+   "112"
+  ],
+  "rekni": [
+   "Má cukrovku a je zmatený nebo nereaguje.",
+   "Jsem na adrese: ulice, číslo domu, obec, patro a jméno na zvonku."
+  ],
+  "nikdy": [
+   "Nedávejte nic do úst tomu, kdo nereaguje nebo neudrží sklenici.",
+   "Nepíchejte mu inzulin, když nevíte, co se děje."
+  ],
+  "kroky": [
+   {
+    "t": "Dejte mu čtvrt litru sladkého nápoje. Ne limonádu bez cukru.",
+    "proc": "Třes, pot, hlad a zmatenost bývají z nízkého cukru.",
+    "jinak": "Nemáte sladké pití? Dejte mu pět kostek cukru nebo bonbony. Neudrží je sám? Nedávejte nic a volejte 155."
+   },
+   {
+    "t": "Změřte mu cukr, když má přístroj. Pod 4 je to nízký cukr.",
+    "jinak": "Přístroj není? Nečekejte, sladké dejte i tak."
+   },
+   {
+    "t": "Nelepší se do několika minut, nebo se to horší? Volejte 155.",
+    "jinak": "Zkuste 112. Spojí se i přes jinou síť, když ta vaše nemá signál. Nebo pošlete SMS na 155. Nejde nic? Pošlete souseda na hasičskou stanici, na záchranku nebo do nemocnice."
+   },
+   {
+    "t": "Čtvrt hodiny po prvním nápoji pořád není dobře? Dejte mu sladké znovu.",
+    "jinak": "Už sám sklenici neudrží? Nedávejte mu nic."
+   },
+   {
+    "t": "Je mu líp? Dejte mu rohlík nebo chleba a zůstaňte u něj.",
+    "proc": "Cukr by mohl zase klesnout."
+   }
+  ],
+  "otazka": "Co teď?",
+  "volby": [
+   {
+    "t": "Už nereaguje",
+    "p": "Nehýbe se a neodpovídá",
+    "kam": "zdravi-nereaguje"
+   },
+   {
+    "t": "Došel inzulin nebo léky",
+    "p": "I inzulin bez lednice",
+    "kam": "#plan/leky-pri-vypadku"
+   },
+   {
+    "t": "Křivá ústa, slabá ruka, řeč",
+    "kam": "zdravi-mrtvice"
+   },
+   {
+    "t": "Nedovolám se",
+    "p": "Nejde signál nebo to nikdo nebere",
+    "kam": "pomoc-nejde"
+   },
+   {
+    "t": "Jsem na to sám nebo sama",
+    "p": "Pomáhám a nikdo další tu není",
+    "kam": "zdravi-sam-pomaham"
+   },
+   {
+    "t": "Zle je mně",
+    "p": "Jsem sám nebo sama",
+    "kam": "zdravi-cukr-ja"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "Český červený kříž: Standardy první pomoci",
+    "url": "https://www.cervenykriz.eu/files/files/cz/standardy/standardy-prvni-pomoci-2023-ZL2026.pdf",
+    "datum": "1. 1. 2026"
+   },
+   {
+    "nazev": "ZACHRANNASLUZBA.CZ: První pomoc v doporučeních 2025",
+    "url": "https://zachrannasluzba.cz/prvni-pomoc-v-guidelines-2025/",
+    "datum": "3. 11. 2025"
+   },
+   {
+    "nazev": "NZIP: Nízký cukr u diabetiků",
+    "url": "https://www.nzip.cz/clanek/505-uprava-hypoglykemie-u-diabetiku",
+    "datum": "16. 9. 2020"
+   },
+   {
+    "nazev": "Záchranná služba Moravskoslezského kraje: Cukrovka",
+    "url": "https://www.zzsmsk.cz/Default.aspx?clanek=2702",
+    "datum": "11. 6. 2008"
+   },
+   {
+    "nazev": "NZIP: Zdravotnická záchranná služba",
+    "url": "https://www.nzip.cz/clanek/205-zdravotnicka-zachranna-sluzba",
+    "datum": "29. 2. 2024"
+   },
+   {
+    "nazev": "Hasiči Jihomoravského kraje: Tísňové volání",
+    "url": "https://www.krizport.cz/rady/chytre-blondynky-radi/tisnove-volani",
+    "datum": "otevřeno 24. 12. 2026"
+   }
+  ]
+ },
+ "zdravi-infekce": {
+  "nadpis": "Horečka a těžký dech",
+  "veta": "Je náhle zmatený, modrají mu rty nebo těžko dýchá? Volejte 155 hned.",
+  "volat": [
+   "155",
+   "112"
+  ],
+  "rekni": [
+   "Má horečku a těžko dýchá, je zmatený nebo mu modrají rty.",
+   "Jsem na adrese: ulice, číslo domu, obec, patro a jméno na zvonku."
+  ],
+  "nikdy": [
+   "Nepokládejte ho, když se mu těžko dýchá."
+  ],
+  "kroky": [
+   {
+    "t": "Volejte 155 a zapněte hlasitý odposlech. Dělejte, co vám řeknou.",
+    "proc": "Budete mít volné ruce.",
+    "jinak": "Zkuste 112. Spojí se i přes jinou síť, když ta vaše nemá signál. Nebo pošlete SMS na 155. Nejde nic? Pošlete souseda na hasičskou stanici, na záchranku nebo do nemocnice."
+   },
+   {
+    "t": "Posaďte ho do mírného předklonu, ruce ať si opře. Povolte mu oblečení.",
+    "proc": "Vsedě se dýchá líp."
+   },
+   {
+    "t": "Připravte jeho léky nebo jejich seznam a zůstaňte u něj."
+   },
+   {
+    "t": "Nic z toho nemá, ale má horečku a kašle? Zavolejte ještě dnes jeho lékaři.",
+    "proc": "Starším lidem hrozí těžký průběh.",
+    "jinak": "Lékař to nebere a stav se horší? Volejte 155."
+   }
+  ],
+  "otazka": "Co teď?",
+  "volby": [
+   {
+    "t": "Už nereaguje",
+    "p": "Nehýbe se a neodpovídá",
+    "kam": "zdravi-nereaguje"
+   },
+   {
+    "t": "Náhle je zmatený",
+    "kam": "zdravi-zmateny"
+   },
+   {
+    "t": "Nedovolám se",
+    "p": "Nejde signál nebo to nikdo nebere",
+    "kam": "pomoc-nejde"
+   },
+   {
+    "t": "Pomáhám a nikdo tu není",
+    "kam": "zdravi-sam-pomaham"
+   },
+   {
+    "t": "Zle je mně",
+    "p": "A nikdo tu není",
+    "kam": "zdravi-sam-ja"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "Britská zdravotní služba NHS: Zápal plic",
+    "url": "https://www.nhs.uk/conditions/pneumonia/",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Britská zdravotní služba NHS: Náhlá zmatenost",
+    "url": "https://www.nhs.uk/symptoms/confusion/",
+    "datum": "28. 5. 2024"
+   },
+   {
+    "nazev": "Český červený kříž: Standardy první pomoci",
+    "url": "https://www.cervenykriz.eu/files/files/cz/standardy/standardy-prvni-pomoci-2023-ZL2026.pdf",
+    "datum": "1. 1. 2026"
+   },
+   {
+    "nazev": "NZIP: Zdravotnická záchranná služba",
+    "url": "https://www.nzip.cz/clanek/205-zdravotnicka-zachranna-sluzba",
+    "datum": "29. 2. 2024"
+   },
+   {
+    "nazev": "Hasiči Jihomoravského kraje: Tísňové volání",
+    "url": "https://www.krizport.cz/rady/chytre-blondynky-radi/tisnove-volani",
+    "datum": "otevřeno 24. 12. 2026"
+   }
+  ]
+ },
+ "zdravi-uraz": {
+  "nadpis": "Pád, popálenina, zima nebo horko",
+  "veta": "Vyberte, co se stalo.",
+  "otazka": "Co se stalo?",
+  "volby": [
+   {
+    "t": "Pád, nejde vstát",
+    "p": "Mně nebo někomu jinému",
+    "kam": "zdravi-pad"
+   },
+   {
+    "t": "Zlomenina ruky nebo nohy",
+    "kam": "zdravi-zlomenina"
+   },
+   {
+    "t": "Popálenina nebo opaření",
+    "kam": "zdravi-popalenina"
+   },
+   {
+    "t": "Prochladnutí nebo omrzliny",
+    "p": "Je ospalý, zmatený, třese se",
+    "kam": "zdravi-podchlazeni"
+   },
+   {
+    "t": "Kopla ho elektřina",
+    "kam": "zdravi-elektrina"
+   },
+   {
+    "t": "Přehřátí z horka",
+    "p": "Je zmatený a horký",
+    "kam": "vedro-upal"
+   },
+   {
+    "t": "Uvíznutí pod troskami",
+    "p": "Něco těžkého leží na těle",
+    "kam": "#plan/zavaleni-crush-syndrom"
+   }
+  ]
+ },
+ "zdravi-pad": {
+  "nadpis": "Pád, nejde vstát",
+  "veta": "Hned nevstávejte a nikoho nezvedejte.",
+  "otazka": "Kdo spadl?",
+  "volby": [
+   {
+    "t": "Já",
+    "p": "Ležím a nemůžu vstát",
+    "kam": "zdravi-pad-ja"
+   },
+   {
+    "t": "Pomáhám někomu",
+    "kam": "zdravi-pad-nekdo"
+   },
+   {
+    "t": "Po pádu nereaguje",
+    "kam": "zdravi-nereaguje"
+   },
+   {
+    "t": "Po pádu silně krvácí",
+    "kam": "zdravi-krvaceni"
+   },
+   {
+    "t": "Nedovolám se",
+    "p": "Nejde signál nebo to nikdo nebere",
+    "kam": "pomoc-nejde"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "Britská zdravotní služba NHS: Pády",
+    "url": "https://www.nhs.uk/conditions/falls/",
+    "datum": "6. 3. 2025"
+   },
+   {
+    "nazev": "Záchranná služba hl. m. Prahy: Závažný úraz",
+    "url": "https://www.zzshmp.cz/prvni-pomoc/zavazny-uraz/",
+    "datum": "otevřeno 24. 12. 2026"
+   }
+  ]
+ },
+ "zdravi-pad-ja": {
+  "nadpis": "Ležím a nemůžu vstát",
+  "veta": "Zatím nevstávejte. Hýbněte prsty na rukou i nohou a zkuste, co bolí.",
+  "volat": [
+   "155",
+   "112"
+  ],
+  "rekni": [
+   "Jsem po pádu na zemi a nemůžu vstát.",
+   "Řeknu, co mě bolí a jestli mám zamčeno.",
+   "Jsem na adrese: ulice, číslo domu, obec, patro a jméno na zvonku."
+  ],
+  "otazka": "Bolí hlava, krk, záda nebo kyčel? Nejde něčím hýbat? Omdleli jste?",
+  "volby": [
+   {
+    "t": "Ano, nebo nevím",
+    "p": "Zůstat ležet a zavolat pomoc",
+    "kam": "zdravi-pad-lezim"
+   },
+   {
+    "t": "Ne, nic z toho",
+    "p": "Ukážeme, jak bezpečně vstát",
+    "kam": "zdravi-pad-vstat"
+   },
+   {
+    "t": "Telefon nemám u sebe",
+    "p": "Jak přivolat pomoc ze země",
+    "kam": "zdravi-pad-lezim/2"
+   },
+   {
+    "t": "Krvácím",
+    "kam": "zdravi-krvaceni-ja"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "Britská zdravotní služba NHS: Pády",
+    "url": "https://www.nhs.uk/conditions/falls/",
+    "datum": "6. 3. 2025"
+   },
+   {
+    "nazev": "Nemocnice Guy’s and St Thomas’: Co dělat po pádu",
+    "url": "https://www.guysandstthomas.nhs.uk/health-information/falls/what-do-if-you-fall",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Nemocnice Wye Valley: Co dělat po pádu",
+    "url": "https://www.wyevalley.nhs.uk/services/community-services/falls-service/what-to-do-if-you-have-a-fall.aspx",
+    "datum": "otevřeno 25. 12. 2026"
+   }
+  ]
+ },
+ "zdravi-pad-nekdo": {
+  "nadpis": "Někdo spadl a nevstane",
+  "veta": "Nezvedejte ho. Volejte 155, když ho bolí hlava, krk, záda nebo kyčel, nebo když sám nevstane.",
+  "volat": [
+   "155",
+   "112"
+  ],
+  "rekni": [
+   "Člověk spadl a nemůže vstát. Řeknu, co ho bolí.",
+   "Jsem na adrese: ulice, číslo domu, obec, patro a jméno na zvonku."
+  ],
+  "nikdy": [
+   "Nehýbejte mu hlavou ani krkem, když ho bolí krk nebo záda."
+  ],
+  "kroky": [
+   {
+    "t": "Zeptejte se ho, co ho bolí. Prohlédněte, jestli nekrvácí.",
+    "jinak": "Neodpovídá? Vraťte se na začátek a zvolte Nereaguje."
+   },
+   {
+    "t": "Bolí ho hlava, krk, záda nebo kyčel? Nechte ho ležet a volejte 155.",
+    "jinak": "Zkuste 112. Spojí se i přes jinou síť, když ta vaše nemá signál. Nebo pošlete SMS na 155. Nejde nic? Pošlete souseda na hasičskou stanici, na záchranku nebo do nemocnice."
+   },
+   {
+    "t": "Přikryjte ho vším teplým, co máte po ruce.",
+    "proc": "Na zemi rychle prochladne."
+   },
+   {
+    "t": "Nic ho nebolí a chce vstát? Přistavte pevnou židli. Ať vstává vlastní silou.",
+    "jinak": "Nejde to? Netahejte ho a volejte 155."
+   },
+   {
+    "t": "Uhodil se do hlavy a zvrací, je zmatený nebo ospalý? Volejte 155.",
+    "proc": "Může mít zraněný mozek."
+   }
+  ],
+  "otazka": "Co teď?",
+  "volby": [
+   {
+    "t": "Už nereaguje",
+    "p": "Nehýbe se a neodpovídá",
+    "kam": "zdravi-nereaguje"
+   },
+   {
+    "t": "Silně krvácí",
+    "kam": "zdravi-krvaceni"
+   },
+   {
+    "t": "Je prochladlý",
+    "kam": "zdravi-podchlazeni"
+   },
+   {
+    "t": "Nedovolám se",
+    "p": "Nejde signál nebo to nikdo nebere",
+    "kam": "pomoc-nejde"
+   },
+   {
+    "t": "Jsem na to sám nebo sama",
+    "p": "Pomáhám a nikdo další tu není",
+    "kam": "zdravi-sam-pomaham"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "Britská zdravotní služba NHS: Pády",
+    "url": "https://www.nhs.uk/conditions/falls/",
+    "datum": "6. 3. 2025"
+   },
+   {
+    "nazev": "Záchranná služba hl. m. Prahy: Závažný úraz",
+    "url": "https://www.zzshmp.cz/prvni-pomoc/zavazny-uraz/",
+    "datum": "otevřeno 24. 12. 2026"
+   },
+   {
+    "nazev": "Český červený kříž: Standardy první pomoci",
+    "url": "https://www.cervenykriz.eu/files/files/cz/standardy/standardy-prvni-pomoci-2023-ZL2026.pdf",
+    "datum": "1. 1. 2026"
+   },
+   {
+    "nazev": "ZACHRANNASLUZBA.CZ: První pomoc v doporučeních 2025",
+    "url": "https://zachrannasluzba.cz/prvni-pomoc-v-guidelines-2025/",
+    "datum": "3. 11. 2025"
+   },
+   {
+    "nazev": "NZIP: Zdravotnická záchranná služba",
+    "url": "https://www.nzip.cz/clanek/205-zdravotnicka-zachranna-sluzba",
+    "datum": "29. 2. 2024"
+   },
+   {
+    "nazev": "Hasiči Jihomoravského kraje: Tísňové volání",
+    "url": "https://www.krizport.cz/rady/chytre-blondynky-radi/tisnove-volani",
+    "datum": "otevřeno 24. 12. 2026"
+   }
+  ]
+ },
+ "zdravi-popalenina": {
+  "nadpis": "Popálenina nebo opaření",
+  "veta": "Hned chlaďte chladnou tekoucí vodou. Malou popáleninu aspoň 20 minut, velkou jen krátce. U velké a u dětí volejte 155.",
+  "volat": [
+   "155",
+   "112"
+  ],
+  "rekni": [
+   "Řeknu, co je popálené a jak velké to je.",
+   "Jsem na adrese: ulice, číslo domu, obec, patro a jméno na zvonku."
+  ],
+  "nikdy": [
+   "Nedávejte na popáleninu led, mast, tuk ani zásyp.",
+   "Nestrhávejte přiškvařené oblečení a nepropichujte puchýře."
+  ],
+  "kroky": [
+   {
+    "t": "Hoří na něm oblečení? Položte ho na zem a válejte ho, dokud oheň nezhasne.",
+    "jinak": "Nehoří? Přejděte na další krok."
+   },
+   {
+    "t": "Hned chlaďte chladnou tekoucí vodou. Popáleninu do pěti dlaní aspoň 20 minut, větší jen krátce.",
+    "proc": "Velké chlazení by ho podchladilo.",
+    "jinak": "Neteče voda? Ponořte místo do čisté vody z lahve nebo přikládejte mokrou čistou látku."
+   },
+   {
+    "t": "Je větší než pět dlaní, nebo se popálilo dítě? Volejte 155 hned, ještě při chlazení.",
+    "jinak": "Zkuste 112. Spojí se i přes jinou síť, když ta vaše nemá signál. Nebo pošlete SMS na 155. Nejde nic? Pošlete souseda na hasičskou stanici, na záchranku nebo do nemocnice."
+   },
+   {
+    "t": "Sundejte prstýnky, hodinky a mokré oblečení. Co se přilepilo, nechte být.",
+    "proc": "Místo rychle oteče.",
+    "jinak": "Opařené oblečení nepřetahujte přes hlavu. Rozstřihněte ho."
+   },
+   {
+    "t": "Je popálenina velká? Chlaďte hlavně obličej a krk. Zbytek těla přikryjte.",
+    "proc": "Rychle prochladne."
+   },
+   {
+    "t": "Zakryjte popáleninu volně čistou suchou látkou.",
+    "proc": "Chrání ji před špínou."
+   }
+  ],
+  "otazka": "Co teď?",
+  "volby": [
+   {
+    "t": "Těžko dýchá po kouři",
+    "p": "Kašle nebo chraptí",
+    "kam": "zdravi-dusnost"
+   },
+   {
+    "t": "Podrobný plán popálenin",
+    "kam": "#plan/popaleniny-a-tlakova-vlna"
+   },
+   {
+    "t": "Už nereaguje",
+    "p": "Nehýbe se a neodpovídá",
+    "kam": "zdravi-nereaguje"
+   },
+   {
+    "t": "Nedovolám se",
+    "p": "Nejde signál nebo to nikdo nebere",
+    "kam": "pomoc-nejde"
+   },
+   {
+    "t": "Pomáhám a nikdo tu není",
+    "kam": "zdravi-sam-pomaham"
+   },
+   {
+    "t": "Zle je mně",
+    "p": "A nikdo tu není",
+    "kam": "zdravi-sam-ja"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "ZACHRANNASLUZBA.CZ: První pomoc v evropských doporučeních 2021",
+    "url": "https://zachrannasluzba.cz/prvni-pomoc-v-erc-guidelines-2021/",
+    "datum": "2021"
+   },
+   {
+    "nazev": "Záchranná služba hl. m. Prahy: Popáleniny a opařeniny",
+    "url": "https://www.zzshmp.cz/prvni-pomoc/popaleniny-opareniny/",
+    "datum": "otevřeno 24. 12. 2026"
+   },
+   {
+    "nazev": "Český červený kříž: Standardy první pomoci",
+    "url": "https://www.cervenykriz.eu/files/files/cz/standardy/standardy-prvni-pomoci-2023-ZL2026.pdf",
+    "datum": "1. 1. 2026"
+   },
+   {
+    "nazev": "NZIP: Prevence popálenin",
+    "url": "https://www.nzip.cz/clanek/324-prevence-popalenin",
+    "datum": "14. 10. 2024"
+   },
+   {
+    "nazev": "ZACHRANNASLUZBA.CZ: Základy první pomoci",
+    "url": "https://zachrannasluzba.cz/zaklady-prvni-pomoci/",
+    "datum": "otevřeno 24. 12. 2026"
+   },
+   {
+    "nazev": "Záchranná služba Moravskoslezského kraje: Popáleniny",
+    "url": "https://www.zzsmsk.cz/Tisk.aspx?clanek=1701",
+    "datum": "21. 3. 2008"
+   },
+   {
+    "nazev": "NZIP: Zdravotnická záchranná služba",
+    "url": "https://www.nzip.cz/clanek/205-zdravotnicka-zachranna-sluzba",
+    "datum": "29. 2. 2024"
+   },
+   {
+    "nazev": "Hasiči Jihomoravského kraje: Tísňové volání",
+    "url": "https://www.krizport.cz/rady/chytre-blondynky-radi/tisnove-volani",
+    "datum": "otevřeno 24. 12. 2026"
+   }
+  ]
+ },
+ "zdravi-podchlazeni": {
+  "nadpis": "Je prochladlý nebo podchlazený",
+  "veta": "Je ospalý, zmatený nebo špatně mluví? Volejte 155. Dejte ho do tepla, svlékněte mokré a zabalte ho.",
+  "volat": [
+   "155",
+   "112"
+  ],
+  "rekni": [
+   "Člověk je podchlazený a ospalý nebo zmatený.",
+   "Jsem na adrese: ulice, číslo domu, obec, patro a jméno na zvonku."
+  ],
+  "nikdy": [
+   "Nedávejte mu alkohol.",
+   "Netřete mu ruce a nohy a nenuťte ho chodit.",
+   "Nedávejte ho do horké vany."
+  ],
+  "kroky": [
+   {
+    "t": "Je ospalý, zmatený nebo špatně mluví? Volejte 155.",
+    "proc": "Těžké podchlazení ohrožuje život.",
+    "jinak": "Zkuste 112. Spojí se i přes jinou síť, když ta vaše nemá signál. Nebo pošlete SMS na 155. Nejde nic? Pošlete souseda na hasičskou stanici, na záchranku nebo do nemocnice."
+   },
+   {
+    "t": "Opatrně ho přeneste do nejteplejší místnosti nebo aspoň do závětří.",
+    "jinak": "Neunesete ho? Nechte ho ležet, dejte pod něj deku a zakryjte ho."
+   },
+   {
+    "t": "Svlékněte mu mokré oblečení a osušte ho.",
+    "jinak": "Nemáte suché oblečení? Zabalte ho rovnou do dek."
+   },
+   {
+    "t": "Zabalte ho do dek i s hlavou. Obličej nechte volný. Deku dejte i pod něj.",
+    "proc": "Od země jde chlad."
+   },
+   {
+    "t": "Je úplně při vědomí a sám pije? Dejte mu teplé sladké pití.",
+    "jinak": "Je ospalý nebo zmatený? Nedávejte mu nic do úst."
+   },
+   {
+    "t": "Zůstaňte u něj a hlídejte, jestli odpovídá a dýchá."
+   }
+  ],
+  "otazka": "Co teď?",
+  "volby": [
+   {
+    "t": "Už nereaguje",
+    "p": "Nehýbe se a neodpovídá",
+    "kam": "zdravi-nereaguje"
+   },
+   {
+    "t": "V bytě se netopí",
+    "p": "Jak se zahřát bez topení",
+    "kam": "teplo"
+   },
+   {
+    "t": "Omrzliny",
+    "kam": "#postup/omrzliny"
+   },
+   {
+    "t": "Nedovolám se",
+    "p": "Nejde signál nebo to nikdo nebere",
+    "kam": "pomoc-nejde"
+   },
+   {
+    "t": "Jsem na to sám nebo sama",
+    "p": "Pomáhám a nikdo další tu není",
+    "kam": "zdravi-sam-pomaham"
+   },
+   {
+    "t": "Zle je mně",
+    "p": "Jsem sám nebo sama",
+    "kam": "zdravi-sam-ja"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "Český červený kříž: Standardy první pomoci",
+    "url": "https://www.cervenykriz.eu/files/files/cz/standardy/standardy-prvni-pomoci-2023-ZL2026.pdf",
+    "datum": "1. 1. 2026"
+   },
+   {
+    "nazev": "Britská zdravotní služba NHS: Podchlazení",
+    "url": "https://www.nhs.uk/conditions/hypothermia/",
+    "datum": "9. 6. 2023"
+   },
+   {
+    "nazev": "ZACHRANNASLUZBA.CZ: První pomoc v doporučeních 2025",
+    "url": "https://zachrannasluzba.cz/prvni-pomoc-v-guidelines-2025/",
+    "datum": "3. 11. 2025"
+   },
+   {
+    "nazev": "NZIP: Zdravotnická záchranná služba",
+    "url": "https://www.nzip.cz/clanek/205-zdravotnicka-zachranna-sluzba",
+    "datum": "29. 2. 2024"
+   },
+   {
+    "nazev": "Hasiči Jihomoravského kraje: Tísňové volání",
+    "url": "https://www.krizport.cz/rady/chytre-blondynky-radi/tisnove-volani",
+    "datum": "otevřeno 24. 12. 2026"
+   }
+  ]
+ },
+ "zdravi-jine": {
+  "nadpis": "Otrava, porod, plyn, léky",
+  "veta": "Vyberte, co se děje.",
+  "otazka": "Co se děje?",
+  "volby": [
+   {
+    "t": "Snědl nebo vypil něco nebezpečného",
+    "p": "Léky, houby, čisticí prostředky",
+    "kam": "zdravi-otrava"
+   },
+   {
+    "t": "Začíná porod",
+    "kam": "zdravi-porod"
+   },
+   {
+    "t": "Kamna, karma, kouř v bytě",
+    "p": "Bolí hlava, je na zvracení",
+    "kam": "zdravi-plyn"
+   },
+   {
+    "t": "Přístroj na dýchání nejede",
+    "p": "Přístroj nebo kyslík bez proudu",
+    "kam": "zdravi-pristroj"
+   },
+   {
+    "t": "Došly léky nebo inzulin",
+    "p": "I inzulin bez lednice",
+    "kam": "#plan/leky-pri-vypadku"
+   },
+   {
+    "t": "Průjem nebo zvracení",
+    "kam": "#plan/prujem-a-dehydratace"
+   },
+   {
+    "t": "Nic z toho",
+    "p": "Je mu náhle zle",
+    "kam": "zdravi-nahle"
+   }
+  ]
+ },
+ "zdravi-plyn": {
+  "nadpis": "Jedovatý plyn z kamen nebo karmy",
+  "veta": "Bolí vás hlava a zvedá se vám žaludek? Všichni hned ven na čerstvý vzduch. Pak volejte 112.",
+  "volat": [
+   "112",
+   "155"
+  ],
+  "rekni": [
+   "Může to být otrava oxidem uhelnatým.",
+   "Řeknu, kolik je nás venku a jestli někdo zůstal uvnitř.",
+   "Jsem na adrese: ulice, číslo domu, obec, patro a jméno na zvonku."
+  ],
+  "nikdy": [
+   "Nevracejte se dovnitř, ani pro věci.",
+   "Nečekejte, až plyn ucítíte. Není vidět ani cítit."
+  ],
+  "kroky": [
+   {
+    "t": "Všichni hned ven na čerstvý vzduch. Probuďte i ty, kdo spí.",
+    "proc": "Oxid uhelnatý je jedovatý plyn a není cítit.",
+    "jinak": "Nemůžete ven? Otevřete dokořán všechna okna a hned volejte 112."
+   },
+   {
+    "t": "Venku volejte 112 na hlasitý odposlech.",
+    "proc": "Přijedou hasiči i záchranka. Hasiči umí plyn změřit.",
+    "jinak": "Zkuste 155 nebo 150. Nejde nic? Pošlete souseda na hasičskou stanici, na záchranku nebo do nemocnice."
+   },
+   {
+    "t": "Zůstal někdo uvnitř? Řekněte to hned do telefonu a dělejte, co vám řeknou.",
+    "proc": "Kdo jde dovnitř bez ochrany, může se otrávit taky."
+   },
+   {
+    "t": "Spočítejte se. Sledujte, jestli každý odpovídá a dýchá."
+   },
+   {
+    "t": "K lékaři musí všichni, i ten, komu se ulevilo.",
+    "proc": "Lékař vás může chtít sledovat i celý den."
+   }
+  ],
+  "otazka": "Co teď?",
+  "volby": [
+   {
+    "t": "Už nereaguje",
+    "p": "Nehýbe se a neodpovídá",
+    "kam": "zdravi-nereaguje"
+   },
+   {
+    "t": "Hoří nebo je tu kouř",
+    "kam": "ohen"
+   },
+   {
+    "t": "Nedovolám se",
+    "p": "Nejde signál nebo to nikdo nebere",
+    "kam": "pomoc-nejde"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "Hasiči Jihomoravského kraje: Únik oxidu uhelnatého",
+    "url": "https://www.krizport.cz/system/files/files/download/16-unik-oxidu-uhelnateho-1.pdf",
+    "datum": "otevřeno 24. 12. 2026"
+   },
+   {
+    "nazev": "Český červený kříž: Standardy první pomoci",
+    "url": "https://www.cervenykriz.eu/files/files/cz/standardy/standardy-prvni-pomoci-2023-ZL2026.pdf",
+    "datum": "1. 1. 2026"
+   },
+   {
+    "nazev": "Britská zdravotní služba NHS: Otrava oxidem uhelnatým",
+    "url": "https://www.nhs.uk/conditions/carbon-monoxide-poisoning/",
+    "datum": "16. 12. 2025"
+   },
+   {
+    "nazev": "Toxikologické informační středisko: První pomoc",
+    "url": "https://www.tis-cz.cz/images/stories/PDFs/prvni-pomoc-chemie.pdf",
+    "datum": "otevřeno 24. 12. 2026"
+   },
+   {
+    "nazev": "NZIP: Zdravotnická záchranná služba",
+    "url": "https://www.nzip.cz/clanek/205-zdravotnicka-zachranna-sluzba",
+    "datum": "29. 2. 2024"
+   },
+   {
+    "nazev": "Hasiči Jihomoravského kraje: Tísňové volání",
+    "url": "https://www.krizport.cz/rady/chytre-blondynky-radi/tisnove-volani",
+    "datum": "otevřeno 24. 12. 2026"
+   }
+  ]
+ },
+ "zdravi-pristroj": {
+  "nadpis": "Přístroj na dýchání nemá proud",
+  "veta": "Volejte 155 hned, dokud je signál. Řekněte, na jak dlouho stačí baterie nebo kyslík.",
+  "volat": [
+   "155",
+   "112"
+  ],
+  "rekni": [
+   "Člověk potřebuje k dýchání přístroj a nejde proud.",
+   "Baterie nebo kyslík vydrží asi tolik hodin.",
+   "Jsem na adrese: ulice, číslo domu, obec, patro a jméno na zvonku."
+  ],
+  "nikdy": [
+   "Nečekejte s voláním, až dojde baterie.",
+   "Nezapalujte u kyslíku svíčku ani jiný oheň."
+  ],
+  "kroky": [
+   {
+    "t": "Volejte 155 hned. Řekněte, na jak dlouho stačí baterie nebo kyslík.",
+    "proc": "Telefony můžou za pár hodin přestat fungovat.",
+    "jinak": "Zkuste 112. Spojí se i přes jinou síť, když ta vaše nemá signál. Nebo pošlete SMS na 155. Nejde nic? Pošlete souseda na hasičskou stanici, na záchranku nebo do nemocnice."
+   },
+   {
+    "t": "Přepněte přístroj na baterii nebo na záložní lahev, jak vás to naučili. Zapište čas.",
+    "proc": "Pískání nejspíš hlásí, že nejde proud.",
+    "jinak": "Nevíte jak? Zeptejte se na lince 155 nebo u firmy, která přístroj dodala. Její číslo bývá na štítku."
+   },
+   {
+    "t": "Na lahvi nastavte jen to, co předepsal lékař. Používejte jen baterii, která k přístroji patří.",
+    "jinak": "Nevíte, kolik má nastaveno? Podívejte se na přístroj nebo do zprávy od lékaře a zeptejte se na 155."
+   },
+   {
+    "t": "Posaďte ho do mírného předklonu, ruce ať má opřené. Zůstaňte u něj.",
+    "proc": "Vsedě se dýchá líp.",
+    "jinak": "Leží a neposadíte ho? Podložte mu hlavu i záda polštáři."
+   },
+   {
+    "t": "Nachystejte přístroj, nabíječku a léky na odvoz tam, kde proud jde.",
+    "jinak": "Nejde výtah? Řekněte to na lince 155 a požádejte sousedy o pomoc."
+   }
+  ],
+  "otazka": "Co teď?",
+  "volby": [
+   {
+    "t": "Nemůže popadnout dech",
+    "kam": "zdravi-dusnost"
+   },
+   {
+    "t": "Už nereaguje",
+    "p": "Nehýbe se a neodpovídá",
+    "kam": "zdravi-nereaguje"
+   },
+   {
+    "t": "Máme elektrocentrálu",
+    "p": "Jen venku, nikdy v bytě",
+    "kam": "#postup/generator"
+   },
+   {
+    "t": "Připravit se předem",
+    "kam": "#postup/pristroj"
+   },
+   {
+    "t": "Nedovolám se",
+    "p": "Nejde signál nebo to nikdo nebere",
+    "kam": "pomoc-nejde"
+   },
+   {
+    "t": "Pomáhám a nikdo tu není",
+    "kam": "zdravi-sam-pomaham"
+   },
+   {
+    "t": "Zle je mně",
+    "p": "A nikdo tu není",
+    "kam": "zdravi-sam-ja"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "Nemocnice Guy’s and St Thomas’: Přístroj a výpadek proudu",
+    "url": "https://www.guysandstthomas.nhs.uk/health-information/power-cut-advice-if-you-use-electrical-medical-equipment",
+    "datum": "otevřeno 24. 12. 2026"
+   },
+   {
+    "nazev": "Britská zdravotní služba NHS Highland: Domácí kyslík a výpadek proudu",
+    "url": "https://www.nhshighland.scot.nhs.uk/media/4dvlvcnv/contingency-planning-for-power-outages-home-oxygen.pdf",
+    "datum": "13. 12. 2022"
+   },
+   {
+    "nazev": "Český červený kříž: Standardy první pomoci",
+    "url": "https://www.cervenykriz.eu/files/files/cz/standardy/standardy-prvni-pomoci-2023-ZL2026.pdf",
+    "datum": "1. 1. 2026"
+   },
+   {
+    "nazev": "72 hodin: Bez elektřiny",
+    "url": "https://www.72h.gov.cz/cs/bez-elektriny",
+    "datum": "otevřeno 24. 12. 2026"
+   },
+   {
+    "nazev": "NZIP: Zdravotnická záchranná služba",
+    "url": "https://www.nzip.cz/clanek/205-zdravotnicka-zachranna-sluzba",
+    "datum": "29. 2. 2024"
+   },
+   {
+    "nazev": "Hasiči Jihomoravského kraje: Tísňové volání",
+    "url": "https://www.krizport.cz/rady/chytre-blondynky-radi/tisnove-volani",
+    "datum": "otevřeno 24. 12. 2026"
+   }
+  ]
+ },
+ "zdravi-sam-ja": {
+  "nadpis": "Jsem na to sám nebo sama",
+  "veta": "Volejte 155 a zapněte hlasitý odposlech. Dojdete ke dveřím? Odemkněte je. Pak si hned sedněte.",
+  "volat": [
+   "155",
+   "112"
+  ],
+  "rekni": [
+   "Je mi zle a jsem doma sám nebo sama.",
+   "Řeknu, jestli mám odemčeno.",
+   "Jsem na adrese: ulice, číslo domu, obec, patro a jméno na zvonku."
+  ],
+  "nikdy": [
+   "Neřiďte auto do nemocnice.",
+   "Je tu kouř, plyn nebo vás bolí hlava od kamen? Tady nezůstávejte, jděte ven."
+  ],
+  "kroky": [
+   {
+    "t": "Volejte 155 a zapněte hlasitý odposlech. Telefon mějte u sebe.",
+    "jinak": "Zkuste 112. Spojí se i přes jinou síť, když ta vaše nemá signál. Nebo pošlete SMS na 155. Nejde nic? Pošlete souseda na hasičskou stanici, na záchranku nebo do nemocnice."
+   },
+   {
+    "t": "Máte cukrovku, třesete se a potíte, ale mluvíte a polykáte normálně? Vypijte sladký nápoj nebo snězte cukr.",
+    "jinak": "Cukrovku nemáte? Jděte na další krok."
+   },
+   {
+    "t": "Jsou dveře jen pár kroků? Odemkněte je a nechte pootevřené.",
+    "proc": "Pomoc se k vám dostane hned.",
+    "jinak": "Zůstaňte, kde jste. Řekněte do telefonu, že máte zamčeno."
+   },
+   {
+    "t": "Sedněte si na zem, pokrčte kolena a opřete se zády o zeď.",
+    "proc": "Když omdlíte, nespadnete z výšky.",
+    "jinak": "Na zem nemůžete? Sedněte si do křesla."
+   },
+   {
+    "t": "Bouchejte do zdi, podlahy nebo topení. Volejte sousedy.",
+    "proc": "Sousedé vás tak spíš uslyší."
+   },
+   {
+    "t": "Nezavěšujte. Když se to zhorší nebo spojení spadne, volejte znovu."
+   }
+  ],
+  "otazka": "Co vám je?",
+  "volby": [
+   {
+    "t": "Tlak na hrudi",
+    "kam": "zdravi-hrud"
+   },
+   {
+    "t": "Dusím se soustem",
+    "kam": "zdravi-duseni-ja"
+   },
+   {
+    "t": "Silně krvácím",
+    "kam": "zdravi-krvaceni-ja"
+   },
+   {
+    "t": "Otékám, mám silnou alergii",
+    "kam": "zdravi-alergie-ja"
+   },
+   {
+    "t": "Těžko se mi dýchá",
+    "kam": "zdravi-dusnost"
+   },
+   {
+    "t": "Ležím a nemůžu vstát",
+    "kam": "zdravi-pad-ja"
+   },
+   {
+    "t": "Nedovolám se",
+    "p": "Nejde signál nebo to nikdo nebere",
+    "kam": "pomoc-nejde"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "Britská zdravotní služba NHS: Infarkt",
+    "url": "https://www.nhs.uk/conditions/heart-attack/",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "NZIP: Zásady první pomoci",
+    "url": "https://www.nzip.cz/clanek/227-zasady-prvni-pomoci",
+    "datum": "29. 8. 2024"
+   },
+   {
+    "nazev": "NZIP: Zdravotnická záchranná služba",
+    "url": "https://www.nzip.cz/clanek/205-zdravotnicka-zachranna-sluzba",
+    "datum": "29. 2. 2024"
+   },
+   {
+    "nazev": "Český červený kříž: Standardy první pomoci",
+    "url": "https://www.cervenykriz.eu/files/files/cz/standardy/standardy-prvni-pomoci-2023-ZL2026.pdf",
+    "datum": "1. 1. 2026"
+   },
+   {
+    "nazev": "Nemocnice Guy’s and St Thomas’: Co dělat po pádu",
+    "url": "https://www.guysandstthomas.nhs.uk/health-information/falls/what-do-if-you-fall",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Hasiči Jihomoravského kraje: Tísňové volání",
+    "url": "https://www.krizport.cz/rady/chytre-blondynky-radi/tisnove-volani",
+    "datum": "otevřeno 24. 12. 2026"
+   }
+  ]
+ },
+ "zdravi-sam-pomaham": {
+  "nadpis": "Pomáhám a nikdo tu není",
+  "veta": "Silně krvácí? Nejdřív tlačte na ránu. Jinak hned volejte 155 na hlasitý odposlech a křičte o pomoc.",
+  "volat": [
+   "155",
+   "112"
+  ],
+  "rekni": [
+   "Jsem na pomoc sám nebo sama.",
+   "Řeknu, jestli člověk reaguje a dýchá.",
+   "Jsem na adrese: ulice, číslo domu, obec, patro a jméno na zvonku."
+  ],
+  "kroky": [
+   {
+    "t": "Silně krvácí? Nejdřív tlačte na ránu. Volejte, jakmile krev zpomalí. Nezpomaluje? Volejte hned a tlačte dál."
+   },
+   {
+    "t": "Volejte 155 na hlasitý odposlech. Telefon položte vedle sebe.",
+    "jinak": "Zkuste 112. Spojí se i přes jinou síť, když ta vaše nemá signál. Nebo pošlete SMS na 155. Nejde nic? Pošlete souseda na hasičskou stanici, na záchranku nebo do nemocnice."
+   },
+   {
+    "t": "Křičte o pomoc a bouchejte na sousedy, když to jde od člověka.",
+    "proc": "Další ruce vás vystřídají."
+   },
+   {
+    "t": "Dospělý nedýchá a telefon nejde? Křičte na chodbu a zabouchejte na nejbližší dveře. Hned se vraťte tlačit na hrudník.",
+    "jinak": "Nikdo tu není? Běžte rychle pro pomoc, soused s telefonem nebo hasiči, a hned se vraťte tlačit."
+   },
+   {
+    "t": "Dítě nedýchá a telefon nejde? Nejdřív minutu oživujte. Pak běžte pro pomoc.",
+    "proc": "Dítěti nejčastěji chybí vzduch."
+   }
+  ],
+  "otazka": "Co se děje?",
+  "volby": [
+   {
+    "t": "Dospělý nedýchá",
+    "kam": "zdravi-ozivovani"
+   },
+   {
+    "t": "Dítě nedýchá",
+    "kam": "zdravi-dite"
+   },
+   {
+    "t": "Silně krvácí",
+    "kam": "zdravi-krvaceni"
+   },
+   {
+    "t": "Nereaguje, ale dýchá",
+    "kam": "zdravi-dycha"
+   },
+   {
+    "t": "Nedovolám se",
+    "p": "Nejde signál nebo to nikdo nebere",
+    "kam": "pomoc-nejde"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "Český červený kříž: Masivní krvácení",
+    "url": "https://www.cervenykriz.eu/files/files/nastenka/ZMEN_LIST_SPP/2_5_Masivni_krvaceni.pdf",
+    "datum": "1. 1. 2026"
+   },
+   {
+    "nazev": "Britská rada pro resuscitaci: Resuscitace dospělých",
+    "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines",
+    "datum": "27. 10. 2025"
+   },
+   {
+    "nazev": "Britská rada pro resuscitaci: Resuscitace dětí",
+    "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/paediatric-basic-life-support-guidelines",
+    "datum": "27. 10. 2025"
+   },
+   {
+    "nazev": "Český červený kříž: Resuscitace dětí",
+    "url": "https://www.cervenykriz.eu/files/files/nastenka/ZMEN_LIST_SPP/2_2_KPR_deti.pdf",
+    "datum": "1. 1. 2026"
+   },
+   {
+    "nazev": "Český červený kříž: Standardy první pomoci",
+    "url": "https://www.cervenykriz.eu/files/files/cz/standardy/standardy-prvni-pomoci-2023-ZL2026.pdf",
+    "datum": "1. 1. 2026"
+   },
+   {
+    "nazev": "NZIP: Zdravotnická záchranná služba",
+    "url": "https://www.nzip.cz/clanek/205-zdravotnicka-zachranna-sluzba",
+    "datum": "29. 2. 2024"
+   },
+   {
+    "nazev": "Hasiči Jihomoravského kraje: Tísňové volání",
+    "url": "https://www.krizport.cz/rady/chytre-blondynky-radi/tisnove-volani",
+    "datum": "otevřeno 24. 12. 2026"
+   }
+  ]
+ },
+ "zdravi-krece": {
+  "nadpis": "Má křeče a škube sebou",
+  "veta": "Nedržte ho a nic mu nedávejte do úst. Dejte mu pod hlavu něco měkkého. Volejte 155.",
+  "volat": [
+   "155",
+   "112"
+  ],
+  "rekni": [
+   "Má křeče a nereaguje.",
+   "Řeknu, kdy to začalo a jestli to má poprvé.",
+   "Jsem na adrese: ulice, číslo domu, obec, patro a jméno na zvonku."
+  ],
+  "nikdy": [
+   "Nic mu nedávejte do úst, ani tablety. Jen předepsaný lék na probíhající záchvat, jak vás to lékař naučil.",
+   "Nedržte ho silou."
+  ],
+  "kroky": [
+   {
+    "t": "Odsuňte židli, stůl a vše tvrdé. Pod hlavu dejte bundu nebo polštář.",
+    "proc": "Mohl by si ublížit o věci kolem."
+   },
+   {
+    "t": "Podívejte se na hodiny, kdy to začalo.",
+    "proc": "Většina záchvatů skončí do pěti minut. Záchranka se na to zeptá."
+   },
+   {
+    "t": "Volejte 155 na hlasitý odposlech.",
+    "proc": "Volat nemusíte jen u člověka s epilepsií, který má svůj běžný záchvat a už se probírá.",
+    "jinak": "Zkuste 112. Nejde nic? Pošlete souseda na hasičskou stanici, na záchranku nebo do nemocnice."
+   },
+   {
+    "t": "Křeče přestaly? Hned zkontrolujte, jestli normálně dýchá.",
+    "proc": "Křeče mohou být i začátek zástavy srdce.",
+    "jinak": "Nedýchá nebo jen lapá po dechu? Začněte hned oživovat."
+   },
+   {
+    "t": "Dýchá? Otočte ho na bok a zůstaňte u něj, dokud se úplně neprobere.",
+    "proc": "Na boku mu z úst vyteče, co by vdechl."
+   }
+  ],
+  "otazka": "Co teď?",
+  "volby": [
+   {
+    "t": "Křeče skončily, neprobouzí se",
+    "kam": "zdravi-nereaguje"
+   },
+   {
+    "t": "Je to dítě s horečkou",
+    "kam": "zdravi-krece-dite"
+   },
+   {
+    "t": "Dýchá, ale spí",
+    "p": "Jak ho otočit na bok",
+    "kam": "zdravi-na-bok"
+   },
+   {
+    "t": "Má cukrovku",
+    "kam": "zdravi-cukr"
+   },
+   {
+    "t": "Nedovolám se",
+    "p": "Nejde signál nebo to nikdo nebere",
+    "kam": "pomoc-nejde"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "Český červený kříž: Standardy první pomoci",
+    "url": "https://www.cervenykriz.eu/files/files/cz/standardy/standardy-prvni-pomoci-2023-ZL2026.pdf",
+    "datum": "1. 1. 2026"
+   },
+   {
+    "nazev": "Britská zdravotní služba NHS: Záchvat křečí",
+    "url": "https://www.nhs.uk/symptoms/what-to-do-if-someone-has-a-seizure-fit/",
+    "datum": "otevřeno 25. 12. 2026"
+   }
+  ]
+ },
+ "zdravi-krece-dite": {
+  "nadpis": "Dítě má horečku a křeče",
+  "veta": "Položte ho na bezpečné místo a nedržte ho. Nic mu nedávejte do úst. Volejte 155.",
+  "volat": [
+   "155",
+   "112"
+  ],
+  "rekni": [
+   "Dítě má horečku a křeče.",
+   "Řeknu jeho věk, kdy to začalo a jestli to má poprvé.",
+   "Jsem na adrese: ulice, číslo domu, obec, patro a jméno na zvonku."
+  ],
+  "nikdy": [
+   "Nic mu nedávejte do úst, ani tablety. Jen předepsaný lék na probíhající záchvat, jak vás to lékař naučil.",
+   "Nedržte ho silou a netřeste s ním.",
+   "Nedávejte ho do studené vody."
+  ],
+  "kroky": [
+   {
+    "t": "Položte dítě na zem nebo do postýlky. Kolem dejte něco měkkého.",
+    "proc": "Z pohovky nebo stolu by mohlo spadnout."
+   },
+   {
+    "t": "Podívejte se na hodiny, kdy to začalo.",
+    "proc": "Obvykle to skončí do pěti minut, i když to vypadá hrozivě."
+   },
+   {
+    "t": "Volejte 155 na hlasitý odposlech.",
+    "jinak": "Zkuste 112. Nejde nic? Pošlete souseda na hasičskou stanici, na záchranku nebo do nemocnice."
+   },
+   {
+    "t": "Křeče přestaly? Zkontrolujte dech a otočte dítě na bok.",
+    "jinak": "Nedýchá normálně? Začněte hned oživovat."
+   },
+   {
+    "t": "Až se úplně probere, dejte mu paracetamol nebo ibuprofen podle váhy. Nikdy ne Aspirin ani Acylpyrin.",
+    "proc": "Dávka je v příbalovém letáku. Aspirin a Acylpyrin mohou dítěti těžce ublížit.",
+    "jinak": "Nemáte lék? Zeptejte se do telefonu nebo u sousedů s dětmi."
+   }
+  ],
+  "otazka": "Co teď?",
+  "volby": [
+   {
+    "t": "Křeče skončily a nedýchá",
+    "p": "Hned oživovat",
+    "kam": "zdravi-dite"
+   },
+   {
+    "t": "Jak ho otočit na bok",
+    "kam": "zdravi-na-bok"
+   },
+   {
+    "t": "Horečka a péče doma",
+    "kam": "#plan/horecka-a-kasel"
+   },
+   {
+    "t": "Nedovolám se",
+    "p": "Nejde signál nebo to nikdo nebere",
+    "kam": "pomoc-nejde"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "Český červený kříž: Standardy první pomoci",
+    "url": "https://www.cervenykriz.eu/files/files/cz/standardy/standardy-prvni-pomoci-2023-ZL2026.pdf",
+    "datum": "1. 1. 2026"
+   },
+   {
+    "nazev": "Britská zdravotní služba NHS: Křeče při horečce",
+    "url": "https://www.nhs.uk/conditions/febrile-seizures/",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Britská zdravotní služba NHS: Záchvat křečí",
+    "url": "https://www.nhs.uk/symptoms/what-to-do-if-someone-has-a-seizure-fit/",
+    "datum": "otevřeno 25. 12. 2026"
+   }
+  ]
+ },
+ "zdravi-alergie": {
+  "nadpis": "Otéká, dusí se, má vyrážku",
+  "veta": "Má pero s adrenalinem? Hned mu ho píchněte zvenku do stehna. Pak volejte 155.",
+  "volat": [
+   "155",
+   "112"
+  ],
+  "rekni": [
+   "Je to silná alergická reakce.",
+   "Řeknu, co snědl nebo co ho píchlo a jestli dostal adrenalin.",
+   "Jsem na adrese: ulice, číslo domu, obec, patro a jméno na zvonku."
+  ],
+  "nikdy": [
+   "Nenechte ho vstát ani chodit, i když se mu uleví.",
+   "Pero nepíchejte do zadku ani do ruky."
+  ],
+  "kroky": [
+   {
+    "t": "Má pero s adrenalinem? Sejměte pojistku a silně ho přitlačte zvenku na stehno. Držte 10 vteřin.",
+    "proc": "Adrenalin zmírní otok a zvedne tlak. Návod je i přímo na peru.",
+    "jinak": "Nemá pero? Volejte hned 155."
+   },
+   {
+    "t": "Volejte 155 na hlasitý odposlech. Řekněte: „Silná alergie.“",
+    "jinak": "Zkuste 112. Nejde nic? Pošlete souseda na hasičskou stanici, na záchranku nebo do nemocnice."
+   },
+   {
+    "t": "Položte ho a zvedněte mu nohy.",
+    "proc": "Pomůže to krvi zpátky k srdci.",
+    "jinak": "Těžko se mu dýchá? Nechte ho sedět. Těhotnou položte na levý bok."
+   },
+   {
+    "t": "Může polykat? Dejte mu jednu tabletu léku na alergii.",
+    "proc": "Tableta pomáhá pomalu. Pero ani záchranku nenahradí."
+   },
+   {
+    "t": "Je v kůži žihadlo? Vyndejte ho."
+   },
+   {
+    "t": "Nelepší se to ani po pěti minutách? Píchněte druhé pero.",
+    "jinak": "Nemá druhé pero? Řekněte to do telefonu, že se to nelepší."
+   }
+  ],
+  "otazka": "Co teď?",
+  "volby": [
+   {
+    "t": "Už nereaguje",
+    "p": "Nehýbe se a neodpovídá",
+    "kam": "zdravi-nereaguje"
+   },
+   {
+    "t": "Mám to já a jsem tu sám",
+    "p": "Nebo sama",
+    "kam": "zdravi-alergie-ja"
+   },
+   {
+    "t": "Uštkla ho zmije",
+    "kam": "zdravi-ustknuti"
+   },
+   {
+    "t": "Nedovolám se",
+    "p": "Nejde signál nebo to nikdo nebere",
+    "kam": "pomoc-nejde"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "Český červený kříž: Standardy první pomoci",
+    "url": "https://www.cervenykriz.eu/files/files/cz/standardy/standardy-prvni-pomoci-2023-ZL2026.pdf",
+    "datum": "1. 1. 2026"
+   },
+   {
+    "nazev": "SÚKL: Pero EpiPen, materiál pro pacienty",
+    "url": "https://sukl.gov.cz/wp-content/uploads/2025/02/Epipen-PACIENT-Edukacni-materialy.pdf",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Britská zdravotní služba NHS: Anafylaxe",
+    "url": "https://www.nhs.uk/conditions/anaphylaxis/",
+    "datum": "otevřeno 25. 12. 2026"
+   }
+  ]
+ },
+ "zdravi-otrava": {
+  "nadpis": "Snědl nebo vypil něco nebezpečného",
+  "veta": "Je ospalý, zmatený, těžko dýchá, nebo to udělal schválně? Volejte 155. Jinak volejte toxikology 224 919 293.",
+  "volat": [
+   "155",
+   "224 919 293"
+  ],
+  "rekni": [
+   "Co snědl nebo vypil a kolik.",
+   "Kdy se to stalo.",
+   "Jeho věk a váhu.",
+   "Co je mu teď."
+  ],
+  "nikdy": [
+   "Nevyvolávejte zvracení, dokud vám to neporadí v telefonu.",
+   "Nedávejte mu mléko ani alkohol."
+  ],
+  "kroky": [
+   {
+    "t": "Udělal to schválně? Volejte 155 hned, i když je mu dobře. Nenechávejte ho samotného.",
+    "proc": "Některé léky a látky začnou škodit až za několik hodin.",
+    "jinak": "Zkuste 112. Nejde nic? Pošlete souseda na hasičskou stanici, na záchranku nebo do nemocnice."
+   },
+   {
+    "t": "Vezměte mu zbytek z ruky a z úst. Ať si vypláchne ústa vodou.",
+    "jinak": "Je ospalý nebo neodpovídá? Nic mu do úst nedávejte a volejte 155."
+   },
+   {
+    "t": "Najděte obal, krabičku nebo zbytek jídla. Mějte je u telefonu.",
+    "proc": "Podle názvu vám řeknou, co dělat.",
+    "jinak": "Nic jste nenašli? Popište barvu a zápach."
+   },
+   {
+    "t": "Zavolejte. Při potížích 155, jinak toxikologům na 224 919 293.",
+    "proc": "Poradí i u léků, hub, rostlin a čisticích prostředků.",
+    "jinak": "Nejde se dovolat? Zkuste 112 nebo druhé číslo toxikologů 224 915 402."
+   },
+   {
+    "t": "Dělejte přesně to, co vám řeknou. Obal vezměte s sebou k lékaři.",
+    "proc": "U každé látky se pomáhá jinak."
+   },
+   {
+    "t": "Jedl houby? Volejte toxikology nebo jeďte k lékaři hned, i když mu nic není.",
+    "proc": "U muchomůrky zelené přijdou obtíže až za 6 až 24 hodin."
+   }
+  ],
+  "otazka": "Co teď?",
+  "volby": [
+   {
+    "t": "Už nereaguje",
+    "p": "Nehýbe se a neodpovídá",
+    "kam": "zdravi-nereaguje"
+   },
+   {
+    "t": "Nadýchal se plynu nebo kouře",
+    "kam": "zdravi-plyn"
+   },
+   {
+    "t": "Polil si oči nebo kůži",
+    "kam": "odejit-chemie-zasah"
+   },
+   {
+    "t": "Už má pomoc, ale nechce žít",
+    "kam": "strach-krize"
+   },
+   {
+    "t": "Nedovolám se",
+    "p": "Nejde signál nebo to nikdo nebere",
+    "kam": "pomoc-nejde"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "Toxikologické informační středisko: Dětské otravy",
+    "url": "https://nempov.lf1.cuni.cz/Data/files/Nemoci%20z%20povolani/detske_otravy.pdf",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Toxikologické informační středisko",
+    "url": "https://www.tis-cz.cz/",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Český červený kříž: Standardy první pomoci",
+    "url": "https://www.cervenykriz.eu/files/files/cz/standardy/standardy-prvni-pomoci-2023-ZL2026.pdf",
+    "datum": "1. 1. 2026"
+   }
+  ]
+ },
+ "zdravi-duseni-ja": {
+  "nadpis": "Dusím se a nikdo tu není",
+  "veta": "Kašlejte. Nejde to? Opřete si břicho nad pupkem o opěradlo židle a prudce se do něj zatlačte.",
+  "volat": [
+   "155",
+   "112"
+  ],
+  "nikdy": [
+   "Jste těhotná? Netlačte si na břicho. Jděte hned k sousedům.",
+   "Nestrkejte si prsty hluboko do krku."
+  ],
+  "kroky": [
+   {
+    "t": "Kašlejte, co nejsilněji to jde.",
+    "proc": "Dokud kašlete, vzduch prochází."
+   },
+   {
+    "t": "Nejde kašlat? Opřete se břichem nad pupkem o opěradlo židle nebo hranu stolu. Prudce se zatlačte dolů.",
+    "proc": "Tlak vyrazí sousto ven.",
+    "jinak": "Jste těhotná? Netlačte na břicho. Jděte hned k sousedům."
+   },
+   {
+    "t": "Nepomohlo pět zatlačení? Vytočte 155 a telefon nechte zapnutý. Jděte bouchat na sousedy.",
+    "proc": "Volejte, i když nemůžete mluvit. Údery do zad od druhého člověka pomohou.",
+    "jinak": "Nedojdete ke dveřím? Bouchejte do zdi nebo do topení."
+   },
+   {
+    "t": "Nikdo nejde? Zatlačujte se dál, dokud sousto nevyletí."
+   },
+   {
+    "t": "Sousto je venku? Zavolejte lékaři ještě dnes.",
+    "proc": "Tlak mohl poranit břicho uvnitř."
+   }
+  ],
+  "otazka": "Co teď?",
+  "volby": [
+   {
+    "t": "Sousto je venku, ale je mi zle",
+    "kam": "zdravi-sam-ja"
+   },
+   {
+    "t": "Přišel ke mně někdo",
+    "p": "Ať čte tohle",
+    "kam": "zdravi-duseni"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "Americká knihovna medicíny MedlinePlus: Dušení, když jste sami",
+    "url": "https://medlineplus.gov/ency/article/001983.htm",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Český červený kříž: Standardy první pomoci",
+    "url": "https://www.cervenykriz.eu/files/files/cz/standardy/standardy-prvni-pomoci-2023-ZL2026.pdf",
+    "datum": "1. 1. 2026"
+   }
+  ]
+ },
+ "zdravi-porod": {
+  "nadpis": "Začíná porod",
+  "veta": "Volejte 155 a zapněte hlasitý odposlech. Provedou vás porodem. Volejte i při krvácení v těhotenství.",
+  "volat": [
+   "155",
+   "112"
+  ],
+  "rekni": [
+   "Žena rodí.",
+   "Řeknu, v kolikátém je týdnu, jak často má bolesti a jestli vidíme hlavičku.",
+   "Jsem na adrese: ulice, číslo domu, obec, patro a jméno na zvonku."
+  ],
+  "nikdy": [
+   "Netahejte za dítě ani za pupeční šňůru.",
+   "Neřiďte sama do porodnice."
+  ],
+  "kroky": [
+   {
+    "t": "Volejte 155 na hlasitý odposlech. Dělejte, co vám řeknou.",
+    "jinak": "Zkuste 112. Nejde nic? Pošlete souseda na hasičskou stanici, na záchranku nebo do nemocnice."
+   },
+   {
+    "t": "Připravte teplo, čisté ručníky a deky. Umyjte si ruce.",
+    "proc": "Dítě po porodu rychle prochladne."
+   },
+   {
+    "t": "Tlačí ji to a je vidět hlavička? Ať si napůl lehne nebo sedne, pod ni dejte čisté ručníky.",
+    "jinak": "Hlavička není vidět? Počkejte na sanitku. Ať leží, jak je jí nejlíp."
+   },
+   {
+    "t": "Je vidět hlavička a přišla bolest? Teď ať tlačí. Dítě jen podepírejte, ať nespadne.",
+    "proc": "Je mokré a klouže.",
+    "jinak": "Hlavička není vidět? Ať zatím netlačí. Volejte 155."
+   },
+   {
+    "t": "Dítě hned osušte, položte mámě na holé břicho a oba přikryjte.",
+    "proc": "Máma ho zahřeje nejlíp."
+   },
+   {
+    "t": "Dítě nekřičí nebo je modré? Třete mu záda ručníkem.",
+    "proc": "Tření ho probudí k dechu.",
+    "jinak": "Pořád nedýchá? Začněte oživovat a řekněte to do telefonu."
+   },
+   {
+    "t": "Pupeční šňůru řešte podle telefonu. Placenta vyjde sama, obvykle do půl hodiny. Za šňůru nikdy netahejte.",
+    "proc": "Dítě může chvíli zůstat spojené s mámou.",
+    "jinak": "Pomoc dlouho nejde a nikomu se nedovoláte? Šňůru pevně podvažte na dvou místech a mezi nimi přestřihněte čistými nůžkami."
+   },
+   {
+    "t": "Krvácí máma hodně? Řekněte to hned do telefonu. Ať leží, přikryjte ji a nedávejte jí pít.",
+    "proc": "Velká ztráta krve ji ohrožuje na životě."
+   }
+  ],
+  "otazka": "Co teď?",
+  "volby": [
+   {
+    "t": "Dítě nedýchá",
+    "p": "Hned oživovat",
+    "kam": "zdravi-ozivovani-kojenec"
+   },
+   {
+    "t": "Rodím a jsem tu sama",
+    "kam": "zdravi-porod-ja"
+   },
+   {
+    "t": "Nedovolám se",
+    "p": "Nejde signál nebo to nikdo nebere",
+    "kam": "pomoc-nejde"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "Český červený kříž: Standardy první pomoci",
+    "url": "https://www.cervenykriz.eu/files/files/cz/standardy/standardy-prvni-pomoci-2023-ZL2026.pdf",
+    "datum": "1. 1. 2026"
+   }
+  ]
+ },
+ "zdravi-elektrina": {
+  "nadpis": "Kopla ho elektřina",
+  "veta": "Venku u drátů zůstaňte 20 metrů daleko a volejte 112. Doma na něj nesahejte a vypněte jistič.",
+  "volat": [
+   "155",
+   "112"
+  ],
+  "rekni": [
+   "Zasáhla ho elektřina.",
+   "Řeknu, jestli je proud vypnutý a jestli dýchá.",
+   "Jsem na adrese: ulice, číslo domu, obec, patro a jméno na zvonku."
+  ],
+  "nikdy": [
+   "Nesahejte na člověka, který se drží drátu nebo přístroje.",
+   "Nechoďte ke spadlému drátu venku."
+  ],
+  "kroky": [
+   {
+    "t": "Stalo se to venku u drátů nebo u trafa? Zůstaňte aspoň 20 metrů daleko a volejte 112. Dál nechoďte.",
+    "proc": "Vysoké napětí zabíjí i bez doteku.",
+    "jinak": "K člověku u drátu smějí jen hasiči. Čekejte na ně v bezpečné vzdálenosti."
+   },
+   {
+    "t": "Stalo se to doma? Vypněte jistič nebo vytáhněte šňůru ze zásuvky.",
+    "proc": "Proud by zasáhl i vás.",
+    "jinak": "Nejde to? Odstrčte ho od přístroje suchým dřevem, třeba koštětem. Venku u drátů nikdy."
+   },
+   {
+    "t": "Víte jistě, že je proud vypnutý? Teprve pak zkontrolujte, jestli reaguje a dýchá.",
+    "jinak": "Nevíte to jistě? Nesahejte na něj a čekejte na hasiče."
+   },
+   {
+    "t": "Popálené místo chlaďte vodou. Volejte 155."
+   },
+   {
+    "t": "K lékaři musí, i když je mu dobře.",
+    "proc": "Elektřina může rozhodit srdce."
+   }
+  ],
+  "otazka": "Co teď?",
+  "volby": [
+   {
+    "t": "Nereaguje",
+    "p": "Nehýbe se a neodpovídá",
+    "kam": "zdravi-nereaguje"
+   },
+   {
+    "t": "Má popáleninu",
+    "kam": "zdravi-popalenina"
+   },
+   {
+    "t": "Spadlé dráty venku",
+    "kam": "draty"
+   },
+   {
+    "t": "Nedovolám se",
+    "p": "Nejde signál nebo to nikdo nebere",
+    "kam": "pomoc-nejde"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "Český červený kříž: Standardy první pomoci",
+    "url": "https://www.cervenykriz.eu/files/files/cz/standardy/standardy-prvni-pomoci-2023-ZL2026.pdf",
+    "datum": "1. 1. 2026"
+   },
+   {
+    "nazev": "Skupina ČEZ: Bezpečnost a první pomoc při zásahu proudem (vzdálenost 20 metrů je opatrný návrh Archy)",
+    "url": "https://www.cez.cz/cs/clanky/bezpecnost-a-prvni-pomoc-pri-zasahu-elektrickym-proudem-163506",
+    "datum": "otevřeno 25. 12. 2026"
+   }
+  ]
+ },
+ "zdravi-pad-lezim": {
+  "nadpis": "Zůstávám ležet a volám pomoc",
+  "veta": "Nevstávejte a ke dveřím nelezte. Volejte 155 a řekněte, že máte zamčeno.",
+  "volat": [
+   "155",
+   "112"
+  ],
+  "rekni": [
+   "Jsem po pádu na zemi a nemůžu vstát.",
+   "Řeknu, co mě bolí.",
+   "Mám zamčeno a neotevřu.",
+   "Jsem na adrese: ulice, číslo domu, obec, patro a jméno na zvonku."
+  ],
+  "nikdy": [
+   "Nevstávejte s bolavou kyčlí, zády nebo krkem."
+  ],
+  "kroky": [
+   {
+    "t": "Volejte 155 na hlasitý odposlech a telefon nechte u sebe.",
+    "jinak": "Zkuste 112 nebo pošlete SMS na 155. Telefon nemáte u sebe? Jděte na další krok."
+   },
+   {
+    "t": "Bouchejte do trubky, topení nebo do zdi. Třikrát, pak chvíli poslouchejte.",
+    "proc": "Pravidelné rány lidé poznají jako volání o pomoc.",
+    "jinak": "Volejte: „Pomoc, spadl jsem!“ a svoje patro."
+   },
+   {
+    "t": "Jde vám internet? Napište rodině: „Spadl jsem. Zavolejte mi 155.“",
+    "jinak": "Internet nejde? Bouchejte dál, každých pár minut."
+   },
+   {
+    "t": "Přikryjte se vším, na co dosáhnete. Kabát, deka, koberec, ručník.",
+    "proc": "Na zemi rychle prochladnete."
+   },
+   {
+    "t": "Hýbejte tím, co nebolí. Bolavé místo nechte v klidu.",
+    "proc": "Dlouhé ležení na jednom místě škodí."
+   }
+  ],
+  "otazka": "Co teď?",
+  "volby": [
+   {
+    "t": "Nedovolám se",
+    "p": "Nejde signál nebo to nikdo nebere",
+    "kam": "pomoc-nejde"
+   },
+   {
+    "t": "Krvácím",
+    "kam": "zdravi-krvaceni-ja"
+   },
+   {
+    "t": "Je mi zima",
+    "kam": "zdravi-podchlazeni"
+   },
+   {
+    "t": "Nic nebolí a všechno jde hýbat",
+    "kam": "zdravi-pad-vstat"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "Britská zdravotní služba NHS: Pády",
+    "url": "https://www.nhs.uk/conditions/falls/",
+    "datum": "6. 3. 2025"
+   },
+   {
+    "nazev": "Nemocnice Guy’s and St Thomas’: Co dělat po pádu",
+    "url": "https://www.guysandstthomas.nhs.uk/health-information/falls/what-do-if-you-fall",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Nemocnice Wye Valley: Co dělat po pádu",
+    "url": "https://www.wyevalley.nhs.uk/services/community-services/falls-service/what-to-do-if-you-have-a-fall.aspx",
+    "datum": "otevřeno 25. 12. 2026"
+   }
+  ]
+ },
+ "zdravi-pad-vstat": {
+  "nadpis": "Zkouším pomalu vstát",
+  "veta": "Nespěchejte. Začne něco bolet? Lehněte si zpátky a volejte 155.",
+  "volat": [
+   "155",
+   "112"
+  ],
+  "kroky": [
+   {
+    "t": "Otočte se na bok. Pak se opřete o ruce a kolena.",
+    "jinak": "Nezkoušejte to pořád dokola, šetřete síly. Volejte 155."
+   },
+   {
+    "t": "Dolezte k pevné židli nebo křeslu. Opřete se o ně rukama.",
+    "jinak": "Žádný pevný nábytek není blízko? Pomůže i spodek schodů."
+   },
+   {
+    "t": "Jedno chodidlo postavte na zem, silnější nohu dopředu. Pomalu se zvedněte a sedněte si.",
+    "jinak": "Nejde to? Lehněte si zpátky a volejte 155."
+   },
+   {
+    "t": "Zůstaňte chvíli sedět. Řekněte někomu, že jste spadli.",
+    "proc": "Po pádu se může zatočit hlava."
+   }
+  ],
+  "otazka": "Povedlo se to?",
+  "volby": [
+   {
+    "t": "Nejde to, zůstávám na zemi",
+    "kam": "zdravi-pad-lezim"
+   },
+   {
+    "t": "Vstal jsem, ale je mi zle",
+    "kam": "zdravi-sam-ja"
+   },
+   {
+    "t": "Ano, sedím a je mi dobře",
+    "kam": "domu"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "Britská zdravotní služba NHS: Pády",
+    "url": "https://www.nhs.uk/conditions/falls/",
+    "datum": "6. 3. 2025"
+   },
+   {
+    "nazev": "Nemocnice Guy’s and St Thomas’: Co dělat po pádu",
+    "url": "https://www.guysandstthomas.nhs.uk/health-information/falls/what-do-if-you-fall",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Nemocnice Wye Valley: Co dělat po pádu",
+    "url": "https://www.wyevalley.nhs.uk/services/community-services/falls-service/what-to-do-if-you-have-a-fall.aspx",
+    "datum": "otevřeno 25. 12. 2026"
+   }
+  ]
+ },
+ "zdravi-krvaceni-ja": {
+  "nadpis": "Krvácím a nikdo tu není",
+  "veta": "Tlačte si na ránu druhou rukou a nepouštějte. Volejte 155 na hlasitý odposlech.",
+  "volat": [
+   "155",
+   "112"
+  ],
+  "rekni": [
+   "Silně krvácím a jsem tu sám nebo sama.",
+   "Řeknu odkud a jestli mám odemčeno.",
+   "Jsem na adrese: ulice, číslo domu, obec, patro a jméno na zvonku."
+  ],
+  "nikdy": [
+   "Nevytahujte z rány sklo, nůž ani jiný předmět.",
+   "Neřiďte auto do nemocnice."
+  ],
+  "kroky": [
+   {
+    "t": "Tlačte na ránu druhou rukou, silně. Trčí z ní sklo, nůž nebo kost? Nechte je tam a tlačte těsně vedle.",
+    "proc": "Tlak zastaví většinu krvácení.",
+    "jinak": "Neudržíte tlak? Přitlačte ránu na koleno nebo na hranu stolu přes složený ručník."
+   },
+   {
+    "t": "Volejte 155 na hlasitý odposlech.",
+    "proc": "Telefon položte vedle sebe a tlačte dál.",
+    "jinak": "Zkuste 112. Nejde nic? Křičte o pomoc z okna nebo na chodbu."
+   },
+   {
+    "t": "Sedněte si na zem a opřete se. Tlačte pořád.",
+    "proc": "Když omdlíte, nespadnete z výšky."
+   },
+   {
+    "t": "Křičte: „Pomoc, krvácím!“ a svoje patro.",
+    "proc": "Nebouchejte rukou, kterou tlačíte.",
+    "jinak": "Bouchejte do dveří nebo do zdi nohou."
+   },
+   {
+    "t": "Krev už neteče? Ránu přes látku pevně ovažte a zůstaňte sedět."
+   }
+  ],
+  "otazka": "Teče krev dál proudem?",
+  "volby": [
+   {
+    "t": "Ano, z ruky nebo nohy",
+    "p": "Tlak rukou nestačí",
+    "kam": "zdravi-skrtidlo"
+   },
+   {
+    "t": "Ano, ale odjinud",
+    "kam": "zdravi-krvaceni-telo"
+   },
+   {
+    "t": "Nedovolám se",
+    "p": "Nejde signál nebo to nikdo nebere",
+    "kam": "pomoc-nejde"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "Záchranná služba hl. m. Prahy: Krvácení",
+    "url": "https://www.zzshmp.cz/prvni-pomoc/krvaceni/",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Český červený kříž: Masivní krvácení",
+    "url": "https://www.cervenykriz.eu/files/files/nastenka/ZMEN_LIST_SPP/2_5_Masivni_krvaceni.pdf",
+    "datum": "1. 1. 2026"
+   },
+   {
+    "nazev": "Český červený kříž: Standardy první pomoci",
+    "url": "https://www.cervenykriz.eu/files/files/cz/standardy/standardy-prvni-pomoci-2023-ZL2026.pdf",
+    "datum": "1. 1. 2026"
+   },
+   {
+    "nazev": "ZACHRANNASLUZBA.CZ: První pomoc v doporučeních 2025",
+    "url": "https://zachrannasluzba.cz/prvni-pomoc-v-guidelines-2025/",
+    "datum": "3. 11. 2025"
+   },
+   {
+    "nazev": "Britská rada pro resuscitaci: První pomoc",
+    "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+    "datum": "27. 10. 2025"
+   },
+   {
+    "nazev": "NZIP: Zdravotnická záchranná služba",
+    "url": "https://www.nzip.cz/clanek/205-zdravotnicka-zachranna-sluzba",
+    "datum": "29. 2. 2024"
+   },
+   {
+    "nazev": "Hasiči Jihomoravského kraje: Tísňové volání",
+    "url": "https://www.krizport.cz/rady/chytre-blondynky-radi/tisnove-volani",
+    "datum": "otevřeno 24. 12. 2026"
+   },
+   {
+    "nazev": "Britský Červený kříž: Silné krvácení",
+    "url": "https://www.redcross.org.uk/first-aid/learn-first-aid/bleeding-heavily",
+    "datum": "otevřeno 25. 12. 2026"
+   }
+  ]
+ },
+ "zdravi-ozivovani-kojenec": {
+  "nadpis": "Oživování miminka do 1 roku",
+  "veta": "Dýchněte mu pětkrát do úst i nosu. Pak 30krát stlačte hrudník dvěma palci a dvakrát dýchněte. Opakujte to.",
+  "volat": [
+   "155",
+   "112"
+  ],
+  "nikdy": [
+   "Nepřestávejte, když občas lapne po dechu. To není normální dýchání."
+  ],
+  "kroky": [
+   {
+    "t": "Položte miminko na záda na pevnou podložku. Hlavu nechte rovně a jen lehce zvedněte bradu.",
+    "proc": "Zakloněná hlava by mu zavřela cestu pro vzduch."
+   },
+   {
+    "t": "Obemkněte ústy jeho ústa i nos a pětkrát jemně dýchněte. Hrudník se musí zvednout.",
+    "proc": "Dětem nejčastěji chybí vzduch.",
+    "jinak": "Hrudník se nezvedá? Vyndejte z úst jen to, co vidíte, a znovu srovnejte hlavu."
+   },
+   {
+    "t": "Obejměte mu hrudník a dvěma palci ho třicetkrát stlačte uprostřed. Do třetiny hloubky, skoro dvakrát za vteřinu."
+   },
+   {
+    "t": "Dvakrát dýchněte. Pak zase třicetkrát tlačte. Takhle pořád dokola.",
+    "jinak": "Nemůžete dýchat do úst? Tlačte bez přestávky."
+   },
+   {
+    "t": "Je vás víc? Střídejte se. Jeden ať přinese přístroj AED, je-li blízko.",
+    "proc": "AED dává srdci elektrický výboj a sám radí, co dělat.",
+    "jinak": "Nikdo další tu není? Pro přístroj nechoďte a pokračujte."
+   },
+   {
+    "t": "Přestaňte, až se dítě začne hýbat a normálně dýchat, nebo až ho převezme záchranka."
+   }
+  ],
+  "otazka": "Co se změnilo?",
+  "volby": [
+   {
+    "t": "Už normálně dýchá",
+    "kam": "zdravi-dycha"
+   },
+   {
+    "t": "Nedovolám se",
+    "p": "Nejde signál nebo to nikdo nebere",
+    "kam": "pomoc-nejde"
+   },
+   {
+    "t": "Jsem na to sám nebo sama",
+    "p": "Pomáhám a nikdo další tu není",
+    "kam": "zdravi-sam-pomaham"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "Český červený kříž: Resuscitace dětí",
+    "url": "https://www.cervenykriz.eu/files/files/nastenka/ZMEN_LIST_SPP/2_2_KPR_deti.pdf",
+    "datum": "1. 1. 2026"
+   },
+   {
+    "nazev": "Britská rada pro resuscitaci: Resuscitace dětí",
+    "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/paediatric-basic-life-support-guidelines",
+    "datum": "27. 10. 2025"
+   },
+   {
+    "nazev": "ZACHRANNASLUZBA.CZ: Základní resuscitace podle evropských doporučení 2025",
+    "url": "https://zachrannasluzba.cz/wp-content/uploads/2025/10/BLS_2025.pdf",
+    "datum": "říjen 2025"
+   }
+  ]
+ },
+ "zdravi-zlomenina": {
+  "nadpis": "Možná má zlomenou ruku nebo nohu",
+  "veta": "Nehýbejte s ní a nerovnejte ji. Je křivá, bledá, studená nebo krvácí? Volejte 155.",
+  "volat": [
+   "155",
+   "112"
+  ],
+  "rekni": [
+   "Má asi zlomenou ruku nebo nohu.",
+   "Řeknu, jestli je křivá, studená nebo krvácí.",
+   "Jsem na adrese: ulice, číslo domu, obec, patro a jméno na zvonku."
+  ],
+  "nikdy": [
+   "Nerovnejte zlomeninu ani vykloubený kloub.",
+   "Nechtějte po něm, aby na nohu došlápl."
+  ],
+  "kroky": [
+   {
+    "t": "Krvácí? Tlačte na ránu čistou látkou. Trčí z ní kost? Netlačte na kost, tlačte těsně vedle."
+   },
+   {
+    "t": "Nechte ruku nebo nohu v poloze, ve které je. Podložte ji dekou nebo polštářem.",
+    "proc": "Každý pohyb bolí a může poškodit cévy."
+   },
+   {
+    "t": "Je křivá, bledá, studená, necitlivá, nejde s ní hýbat nebo na ni došlápnout? Volejte 155.",
+    "jinak": "Zkuste 112. Nejde nic? Pošlete souseda na hasičskou stanici, na záchranku nebo do nemocnice."
+   },
+   {
+    "t": "Chlaďte ji přes látku, nejdéle 20 minut v kuse.",
+    "proc": "Zmírní to bolest a otok."
+   },
+   {
+    "t": "Pomoc nepřijde? Přiložte pevné prkénko obalené látkou a přivažte ho nad i pod zlomeninou.",
+    "proc": "Zpevnit se musí i kloub nad ní a pod ní.",
+    "jinak": "Nemáte prkénko? Poslouží složené noviny nebo časopis."
+   }
+  ],
+  "otazka": "Co teď?",
+  "volby": [
+   {
+    "t": "Silně krvácí",
+    "kam": "zdravi-krvaceni"
+   },
+   {
+    "t": "Bolí ho kyčel nebo záda",
+    "kam": "zdravi-pad-nekdo"
+   },
+   {
+    "t": "Leží na něm něco těžkého",
+    "kam": "#plan/zavaleni-crush-syndrom"
+   },
+   {
+    "t": "Nedovolám se",
+    "p": "Nejde signál nebo to nikdo nebere",
+    "kam": "pomoc-nejde"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "Český červený kříž: Standardy první pomoci",
+    "url": "https://www.cervenykriz.eu/files/files/cz/standardy/standardy-prvni-pomoci-2023-ZL2026.pdf",
+    "datum": "1. 1. 2026"
+   }
+  ]
+ },
+ "zdravi-ustknuti": {
+  "nadpis": "Uštkla ho zmije",
+  "veta": "Ať se vůbec nehýbe. Přiložte studený obklad a volejte 155.",
+  "volat": [
+   "155",
+   "112"
+  ],
+  "rekni": [
+   "Uštkl ho had, asi zmije.",
+   "Řeknu, kdy se to stalo a jestli otéká nebo těžko dýchá.",
+   "Jsem na místě: obec, cesta nebo turistická značka."
+  ],
+  "nikdy": [
+   "Nevysávejte jed, ránu nerozřezávejte.",
+   "Ruku ani nohu nestahujte obvazem."
+  ],
+  "kroky": [
+   {
+    "t": "Odejděte od hada. Pak ať si postižený sedne nebo lehne."
+   },
+   {
+    "t": "Ať se nehýbe a nikam nechodí.",
+    "proc": "Pohyb roznáší jed.",
+    "jinak": "Není tu signál? Pošlete pro pomoc někoho jiného."
+   },
+   {
+    "t": "Volejte 155.",
+    "jinak": "Zkuste 112. Nejde nic? Pošlete souseda na hasičskou stanici, na záchranku nebo do nemocnice."
+   },
+   {
+    "t": "Na ránu přiložte studený obklad."
+   },
+   {
+    "t": "Sledujte ho do příjezdu záchranky.",
+    "jinak": "Otéká mu obličej nebo těžko dýchá? Je to alergie, řekněte to hned do telefonu."
+   }
+  ],
+  "otazka": "Co teď?",
+  "volby": [
+   {
+    "t": "Otéká mu obličej, dusí se",
+    "kam": "zdravi-alergie"
+   },
+   {
+    "t": "Už nereaguje",
+    "kam": "zdravi-nereaguje"
+   },
+   {
+    "t": "Nedovolám se",
+    "p": "Nejde signál nebo to nikdo nebere",
+    "kam": "pomoc-nejde"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "Český červený kříž: Standardy první pomoci",
+    "url": "https://www.cervenykriz.eu/files/files/cz/standardy/standardy-prvni-pomoci-2023-ZL2026.pdf",
+    "datum": "1. 1. 2026"
+   }
+  ]
+ },
+ "zdravi-alergie-ja": {
+  "nadpis": "Silná alergie a nikdo tu není",
+  "veta": "Máte pero s adrenalinem? Hned si ho píchněte zvenku do stehna. Volejte 155. Lehněte si. Těžko se vám dýchá? Radši seďte.",
+  "volat": [
+   "155",
+   "112"
+  ],
+  "rekni": [
+   "Mám silnou alergickou reakci a jsem tu sám nebo sama.",
+   "Řeknu, jestli jsem si píchl adrenalin a jestli mám zamčeno.",
+   "Jsem na adrese: ulice, číslo domu, obec, patro a jméno na zvonku."
+  ],
+  "nikdy": [
+   "Nevstávejte a nechoďte, ani když se vám uleví.",
+   "Neřiďte auto do nemocnice."
+  ],
+  "kroky": [
+   {
+    "t": "Máte pero s adrenalinem? Sejměte pojistku a silně ho přitlačte zvenku na stehno. Držte 10 vteřin.",
+    "proc": "Adrenalin zmírní otok a zvedne tlak.",
+    "jinak": "Nemáte pero? Volejte hned 155."
+   },
+   {
+    "t": "Volejte 155 na hlasitý odposlech. Řekněte: „Silná alergie, jsem tu sám.“",
+    "jinak": "Zkuste 112. Nejde nic? Bouchejte na sousedy, ať někdo dojede na hasičskou stanici, na záchranku nebo do nemocnice."
+   },
+   {
+    "t": "Lehněte si a zvedněte nohy, třeba na židli. Těžko se vám dýchá? Zůstaňte sedět.",
+    "proc": "Pomůže to krvi zpátky k srdci.",
+    "jinak": "Jste těhotná? Lehněte si na levý bok."
+   },
+   {
+    "t": "Můžete polykat? Vezměte si jednu tabletu na alergii, jen když ji máte na dosah.",
+    "proc": "Tableta pomáhá pomalu. Pero ani záchranku nenahradí."
+   },
+   {
+    "t": "Nelepší se to ani po pěti minutách? Píchněte si druhé pero.",
+    "jinak": "Nemáte druhé pero? Řekněte do telefonu, že se to nelepší."
+   }
+  ],
+  "otazka": "Co teď?",
+  "volby": [
+   {
+    "t": "Přišel ke mně někdo",
+    "p": "Ať čte tohle",
+    "kam": "zdravi-alergie"
+   },
+   {
+    "t": "Nedovolám se",
+    "p": "Nejde signál nebo to nikdo nebere",
+    "kam": "pomoc-nejde"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "Český červený kříž: Standardy první pomoci",
+    "url": "https://www.cervenykriz.eu/files/files/cz/standardy/standardy-prvni-pomoci-2023-ZL2026.pdf",
+    "datum": "1. 1. 2026"
+   },
+   {
+    "nazev": "SÚKL: Pero EpiPen, materiál pro pacienty",
+    "url": "https://sukl.gov.cz/wp-content/uploads/2025/02/Epipen-PACIENT-Edukacni-materialy.pdf",
+    "datum": "otevřeno 25. 12. 2026"
+   },
+   {
+    "nazev": "Britská zdravotní služba NHS: Anafylaxe",
+    "url": "https://www.nhs.uk/conditions/anaphylaxis/",
+    "datum": "otevřeno 25. 12. 2026"
+   }
+  ]
+ },
+ "zdravi-cukr-ja": {
+  "nadpis": "Mám cukrovku a je mi zle",
+  "veta": "Třesete se, potíte nebo se vám motá hlava? Vypijte hned sklenici džusu nebo slazené limonády. Pak volejte 155.",
+  "volat": [
+   "155",
+   "112"
+  ],
+  "rekni": [
+   "Mám cukrovku, je mi zle a jsem tu sám nebo sama.",
+   "Řeknu, co jsem snědl a jestli mám zamčeno.",
+   "Jsem na adrese: ulice, číslo domu, obec, patro a jméno na zvonku."
+  ],
+  "nikdy": [
+   "Nepíchejte si inzulin, dokud nevíte, jaký máte cukr.",
+   "Neřiďte auto."
+  ],
+  "kroky": [
+   {
+    "t": "Vypijte čtvrt litru sladkého nápoje. Ne limonádu bez cukru.",
+    "proc": "Třes, pot, hlad a zmatenost bývají z nízkého cukru.",
+    "jinak": "Nemáte sladké pití? Snězte pět kostek cukru nebo bonbony."
+   },
+   {
+    "t": "Sedněte si a volejte 155 na hlasitý odposlech.",
+    "proc": "Když se to zhorší, už budete mít pomoc na telefonu.",
+    "jinak": "Zkuste 112. Nejde nic? Bouchejte na sousedy, ať někdo dojede na hasičskou stanici, na záchranku nebo do nemocnice."
+   },
+   {
+    "t": "Máte přístroj na cukr? Změřte se. Pod 4 je to nízký cukr.",
+    "jinak": "Přístroj není? Nečekejte, sladké si dejte i tak."
+   },
+   {
+    "t": "Čtvrt hodiny po prvním nápoji pořád není dobře? Dejte si sladké znovu."
+   },
+   {
+    "t": "Je vám líp? Snězte rohlík nebo chleba a řekněte někomu, co se stalo.",
+    "proc": "Cukr by mohl zase klesnout."
+   }
+  ],
+  "otazka": "Co teď?",
+  "volby": [
+   {
+    "t": "Přišel ke mně někdo",
+    "p": "Ať čte tohle",
+    "kam": "zdravi-cukr"
+   },
+   {
+    "t": "Došel inzulin nebo léky",
+    "kam": "#plan/leky-pri-vypadku"
+   },
+   {
+    "t": "Nedovolám se",
+    "p": "Nejde signál nebo to nikdo nebere",
+    "kam": "pomoc-nejde"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "Český červený kříž: Standardy první pomoci",
+    "url": "https://www.cervenykriz.eu/files/files/cz/standardy/standardy-prvni-pomoci-2023-ZL2026.pdf",
+    "datum": "1. 1. 2026"
+   },
+   {
+    "nazev": "ZACHRANNASLUZBA.CZ: První pomoc v doporučeních 2025",
+    "url": "https://zachrannasluzba.cz/prvni-pomoc-v-guidelines-2025/",
+    "datum": "3. 11. 2025"
+   },
+   {
+    "nazev": "NZIP: Nízký cukr u diabetiků",
+    "url": "https://www.nzip.cz/clanek/505-uprava-hypoglykemie-u-diabetiku",
+    "datum": "16. 9. 2020"
+   },
+   {
+    "nazev": "Záchranná služba Moravskoslezského kraje: Cukrovka",
+    "url": "https://www.zzsmsk.cz/Default.aspx?clanek=2702",
+    "datum": "11. 6. 2008"
+   },
+   {
+    "nazev": "NZIP: Zdravotnická záchranná služba",
+    "url": "https://www.nzip.cz/clanek/205-zdravotnicka-zachranna-sluzba",
+    "datum": "29. 2. 2024"
+   },
+   {
+    "nazev": "Hasiči Jihomoravského kraje: Tísňové volání",
+    "url": "https://www.krizport.cz/rady/chytre-blondynky-radi/tisnove-volani",
+    "datum": "otevřeno 24. 12. 2026"
+   }
+  ]
+ },
+ "zdravi-na-bok": {
+  "nadpis": "Jak ho otočit na bok",
+  "veta": "Jen když normálně dýchá. Klekněte vedle něj a přetočte ho k sobě. Pak znovu zkontrolujte dech.",
+  "volat": [
+   "155",
+   "112"
+  ],
+  "nikdy": [
+   "Nedýchá nebo jen lapá po dechu? Neotáčejte ho a hned oživujte.",
+   "Spadl z výšky nebo měl nehodu? Otočte ho, jen když zvrací nebo se dusí."
+  ],
+  "kroky": [
+   {
+    "t": "Je to miminko do 1 roku? Neotáčejte ho na zemi. Držte ho v náručí, hlavičku níž než bříško, a hlídejte dech.",
+    "jinak": "Není to miminko? Jděte na další krok."
+   },
+   {
+    "t": "Klekněte vedle něj a narovnejte mu nohy. Sundejte mu brýle."
+   },
+   {
+    "t": "Ruku, která je blíž k vám, mu položte stranou, ohnutou v lokti dlaní nahoru."
+   },
+   {
+    "t": "Druhou ruku mu dejte přes hrudník hřbetem na tvář, která je blíž k vám. Držte ji tam.",
+    "proc": "Ruka mu podepře hlavu."
+   },
+   {
+    "t": "Vzdálenější koleno mu zvedněte, ať stojí na chodidle. Zatáhněte za ně a přetočte ho k sobě na bok.",
+    "jinak": "Je moc těžký? Zavolejte někoho na pomoc. Zatím mu držte zakloněnou hlavu a zvednutou bradu."
+   },
+   {
+    "t": "Koleno, které je nahoře, nechte pokrčené před tělem.",
+    "proc": "Nepřevalí se na břicho."
+   },
+   {
+    "t": "Mírně mu zakloňte hlavu a ústa natočte k zemi.",
+    "proc": "Vzduch projde dovnitř a zvratky ven."
+   },
+   {
+    "t": "Zkontrolujte, jestli dýchá. Sledujte dech, dokud nepřijede záchranka.",
+    "jinak": "Přestal normálně dýchat? Otočte ho na záda a hned oživujte."
+   }
+  ],
+  "otazka": "Co teď?",
+  "volby": [
+   {
+    "t": "Dospělý už normálně nedýchá",
+    "kam": "zdravi-ozivovani"
+   },
+   {
+    "t": "Dítě už normálně nedýchá",
+    "kam": "zdravi-dite"
+   },
+   {
+    "t": "Dýchá, zůstávám u něj",
+    "kam": "zdravi-dycha"
+   },
+   {
+    "t": "Nedovolám se",
+    "p": "Nejde signál nebo to nikdo nebere",
+    "kam": "pomoc-nejde"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "St John Ambulance: Poloha na boku",
+    "url": "https://www.sja.org.uk/first-aid-advice/recovery-position/",
+    "datum": "2025-04-28"
+   },
+   {
+    "nazev": "Český červený kříž: Bezvědomí",
+    "url": "https://www.cervenykriz.eu/files/files/nastenka/ZMEN_LIST_SPP/2_4_Bezvedomi.pdf",
+    "datum": "1. 1. 2026"
+   },
+   {
+    "nazev": "St John Ambulance: Poloha pro miminko",
+    "url": "https://www.sja.org.uk/first-aid-advice/baby-recovery-position/"
+   }
+  ]
+ },
+ "zdravi-porod-ja": {
+  "nadpis": "Rodím a jsem tu sama",
+  "veta": "Volejte 155 a nechte zapnutý hlasitý odposlech. Provedou vás. Jsou dveře blízko? Odemkněte je.",
+  "volat": [
+   "155",
+   "112"
+  ],
+  "rekni": [
+   "Rodím a jsem tu sama.",
+   "Řeknu, v kolikátém jsem týdnu, jak často mám bolesti a jestli mám zamčeno.",
+   "Jsem na adrese: ulice, číslo domu, obec, patro a jméno na zvonku."
+  ],
+  "nikdy": [
+   "Neřiďte do porodnice.",
+   "Netahejte za dítě ani za pupeční šňůru."
+  ],
+  "kroky": [
+   {
+    "t": "Volejte 155 na hlasitý odposlech. Telefon mějte pořád u sebe.",
+    "jinak": "Zkuste 112. Nejde nic? Bouchejte na sousedy, ať někdo dojede na hasičskou stanici, na záchranku nebo do nemocnice."
+   },
+   {
+    "t": "Připravte si na dosah čisté ručníky a deky. Sedněte si nebo si napůl lehněte na zem na ručníky.",
+    "proc": "Dítě pak nespadne z výšky."
+   },
+   {
+    "t": "Cítíte hlavičku a přišla bolest? Teď tlačte. Rukama dítě podepřete.",
+    "jinak": "Hlavičku necítíte? Zatím netlačte a volejte 155."
+   },
+   {
+    "t": "Dítě hned osušte, položte si ho na holé břicho a oba se přikryjte.",
+    "proc": "Nejlíp ho zahřejete vy."
+   },
+   {
+    "t": "Nekřičí nebo je modré? Třete mu záda ručníkem.",
+    "proc": "Tření ho probudí k dechu.",
+    "jinak": "Pořád nedýchá? Začněte oživovat a řekněte to do telefonu."
+   },
+   {
+    "t": "Šňůru nechte být. Placenta vyjde sama, obvykle do půl hodiny.",
+    "proc": "Dítě může chvíli zůstat spojené s vámi."
+   },
+   {
+    "t": "Teče vám hodně krve? Řekněte to hned do telefonu a zůstaňte ležet.",
+    "proc": "Velká ztráta krve ohrožuje život."
+   }
+  ],
+  "otazka": "Co teď?",
+  "volby": [
+   {
+    "t": "Dítě nedýchá",
+    "p": "Hned oživovat",
+    "kam": "zdravi-ozivovani-kojenec"
+   },
+   {
+    "t": "Přišel ke mně někdo",
+    "p": "Ať čte tohle",
+    "kam": "zdravi-porod"
+   },
+   {
+    "t": "Nedovolám se",
+    "p": "Nejde signál nebo to nikdo nebere",
+    "kam": "pomoc-nejde"
+   }
+  ],
+  "zdroje": [
+   {
+    "nazev": "Český červený kříž: Standardy první pomoci",
+    "url": "https://www.cervenykriz.eu/files/files/cz/standardy/standardy-prvni-pomoci-2023-ZL2026.pdf",
+    "datum": "1. 1. 2026"
+   }
+  ]
+ }
+}

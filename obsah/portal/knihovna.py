@@ -9,14 +9,15 @@ from zim import fold
 
 SLOZKA=Path(__file__).resolve().parent.parent/'knihovna.nosync'
 KNIHY={
- 'wiki':dict(soubor='wikipedia_cs_all_*.zim',nazev='Wikipedie',popis='Celá česká Wikipedie bez obrázků',licence='CC BY-SA 4.0',web='https://cs.wikipedia.org/wiki/'),
+ 'wiki':dict(soubor='wikipedia_cs_all_*.zim',nazev='Wikipedie',popis='Celá česká Wikipedie',licence='CC BY-SA 4.0',web='https://cs.wikipedia.org/wiki/'),
  'zdravi':dict(soubor='wikiskripta_cs_*.zim',nazev='WikiSkripta',popis='Lékařské učebnice od českých a slovenských lékařských fakult',licence='CC BY 4.0',web='https://www.wikiskripta.eu/w/'),
  'knihy':dict(soubor='wikibooks_cs_*.zim',nazev='Wikiknihy',popis='Volné učebnice a příručky',licence='CC BY-SA 4.0',web='https://cs.wikibooks.org/wiki/'),
  'ifixit':dict(soubor='ifixit_en_*.zim',nazev='iFixit',popis='Fotonávody na opravy, anglicky',licence='CC BY-NC-SA 3.0',web='https://www.ifixit.com/'),
 }
 _otevrene={}; _zamek=threading.Lock()
 def soubor(k):
-    f=sorted(SLOZKA.glob(KNIHY[k]['soubor'])); return f[-1] if f else None
+    # Přednost má verze s obrázky (maxi), potom bez obrázků (nopic), při shodě novější.
+    f=sorted(SLOZKA.glob(KNIHY[k]['soubor']),key=lambda f:('_maxi_' in f.name,'_nopic_' in f.name,f.name)); return f[-1] if f else None
 def kniha(k):
     if k not in KNIHY: return None
     with _zamek:
@@ -225,6 +226,44 @@ def postav(k):
     d.executemany('insert into m values(?,?)',[('clanku',clanku),('chyb',chyb),('soubor',f.name),('datum',z.meta('Date'))]); d.commit(); d.close()
     os.replace(tmp,index(k)); print(k,'HOTOVO článků',clanku,'názvů',r,'chyb',chyb,round(time.time()-t0),'s',index(k).stat().st_size>>20,'MB')
 
+# ---------- články na mapě ----------
+_geo=re.compile(rb'<meta name="geo\.position" content="(-?[\d.]+);(-?[\d.]+)"')
+def _davka_geo(a):
+    f,ids=a; global _z
+    try: z=_z
+    except NameError: z=_z=zim.Zim(f)
+    out=[]
+    for i in ids:
+        try:
+            _,p,t,m,(c,b)=z.entry(i); g=_geo.search(z.blob(c,b)[:6000])
+            if g: out.append((p,float(g[1]),float(g[2])))
+        except Exception: pass
+    return out
+def postav_polohu():
+    """Články Wikipedie se souřadnicemi ve střední Evropě -> wiki-poloha.db (python3 -B knihovna.py poloha)"""
+    import multiprocessing as mp
+    f=soubor('wiki'); d0=spoj('wiki')
+    if not f or d0 is None: print('Wikipedie chybí'); return
+    t0=time.time(); z=zim.Zim(f); ids=[]
+    for i in range(z.count):
+        ns,p,t,m,x=z.entry(i)
+        if ns=='C' and m and m.startswith('text/html'): ids.append((x[0],i))
+    ids=[i for _,i in sorted(ids)]; n=400; cil=SLOZKA/'wiki-poloha.db'; tmp=cil.with_suffix('.tmp'); tmp.unlink(missing_ok=True)
+    d=sqlite3.connect(tmp); d.executescript('create table b(id integer primary key,cesta text,titul text,uryvek text,delka int,x real,y real);create virtual table r using rtree(id,x0,x1,y0,y1);')
+    info={c:(t,u,l) for c,t,u,l in d0.execute("select cesta,titul,uryvek,delka from a where cs<>'→'")}; k=0
+    with mp.get_context('spawn').Pool(max(2,(os.cpu_count() or 4)-3)) as pool:
+        for davka in pool.imap_unordered(_davka_geo,[(str(f),ids[i:i+n]) for i in range(0,len(ids),n)]):
+            for p,y,x in davka:
+                if p in info and 4<=x<=26 and 45<=y<=57:
+                    t,u,l=info[p]; k+=1; d.execute('insert into b values(?,?,?,?,?,?,?)',(k,p,t,u,l,x,y)); d.execute('insert into r values(?,?,?,?,?)',(k,x,x,y,y))
+    d.commit(); d.close(); os.replace(tmp,cil); print('poloha HOTOVO',k,'článků',round(time.time()-t0),'s',cil.stat().st_size>>20,'MB')
+def na_mape(x0,y0,x1,y1,limit=60):
+    f=SLOZKA/'wiki-poloha.db'
+    if not f.is_file(): return []
+    s=_db.__dict__.setdefault('s',{})
+    if 'poloha' not in s: s['poloha']=sqlite3.connect(f.as_uri()+'?mode=ro&immutable=1',uri=True)
+    return [dict(zip(('cesta','titul','uryvek','x','y'),r)) for r in s['poloha'].execute('select b.cesta,b.titul,b.uryvek,b.x,b.y from r join b on b.id=r.id where r.x0>=? and r.x1<=? and r.y0>=? and r.y1<=? order by b.delka desc limit ?',(x0,x1,y0,y1,limit))]
+
 # ---------- hledání ----------
 _db=threading.local()
 def spoj(k):
@@ -284,8 +323,8 @@ def stav():
     out=[]
     for k,v in KNIHY.items():
         d=spoj(k); m=dict(d.execute('select k,v from m')) if d else {}
-        out.append(dict(id=k,nazev=v['nazev'],popis=v['popis'],licence=v['licence'],web=v['web'],je=bool(soubor(k)),clanku=m.get('clanku',0),datum=m.get('datum')))
+        out.append(dict(id=k,nazev=v['nazev'],popis=v['popis']+({True:' s obrázky',False:' bez obrázků'}['_maxi_' in soubor(k).name] if k=='wiki' and soubor(k) else ''),licence=v['licence'],web=v['web'],je=bool(soubor(k)),clanku=m.get('clanku',0),datum=m.get('datum')))
     return out
 
 if __name__=='__main__':
-    for k in sys.argv[1:] or [k for k in KNIHY if not index(k).is_file()]: postav(k)
+    for k in sys.argv[1:] or [k for k in KNIHY if not index(k).is_file()]: postav_polohu() if k=='poloha' else postav(k)
