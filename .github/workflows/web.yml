@@ -1,5 +1,6 @@
 name: Zveřejnit Archu pro telefon
-# Hotový web se sestaví na počítači (vydej_mobil.py) a nahraje k vydání jako archa-web.tar. Tady se jen vystaví.
+# Hotový web se sestaví na počítači (vydej_mobil.py) a nahraje k vydání: archa-web.tar (vše) a archa-web-texty.tar
+# (jen program a texty, bez mapy a hlasu). Tady se rozbalí přes sebe a vystaví.
 on:
   workflow_dispatch:
 permissions:
@@ -19,8 +20,8 @@ jobs:
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release download data-2026-12 -R "$GITHUB_REPOSITORY" -p archa-web.tar
-          mkdir web && tar -xf archa-web.tar -C web && rm archa-web.tar
+          gh release download data-2026-12 -R "$GITHUB_REPOSITORY" -p 'archa-web*.tar'
+          mkdir web && tar -xf archa-web.tar -C web && tar -xf archa-web-texty.tar -C web && rm archa-web*.tar
           test -f web/sw.js && test -f web/index.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

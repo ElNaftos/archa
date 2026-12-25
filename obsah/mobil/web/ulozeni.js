@@ -49,7 +49,7 @@ async function stahni(co,hlas){
      const r=await fetch(u,{cache:'no-store'});if(!r.ok)throw Error('sit');const b=await r.arrayBuffer()
      if(b.byteLength!==n||await otisk(b)!==h)throw Error('sit')
      await c.put(u,new Response(b,{headers:{'Content-Type':'application/octet-stream'}}));hot+=n;hlas(hot/celkem,`Uloženo ${Math.round(hot/1e6)} z ${Math.round(celkem/1e6)} MB`);break
-    }catch(e){if(e.name==='QuotaExceededError'){chyba=Error('misto');break}if(p>=4||chyba){chyba??=Error('sit');break}await new Promise(o=>setTimeout(o,800*2**p))}}}
+    }catch(e){if(e.name==='QuotaExceededError'){chyba=Error('misto');break}if(p>=4||chyba){chyba??=Error('sit');break}hlas(hot/celkem,'Spojení vypadlo, zkouším to znovu…');await new Promise(o=>setTimeout(o,800*2**p))}}}
    await Promise.all([1,2,3,4].map(pracuj));if(chyba)throw chyba
    // Staré balíčky z minulé verze se smažou, až když je nová celá.
    const M=await balicky(),dobre=new Set([...Object.entries(M.mapa).map(([k,v])=>`__ZAKLAD__/mapa/${k}.${v[0]}.bin`),...Object.entries(M.balik).map(([k,v])=>`__ZAKLAD__/balik/${k}.${v[0]}.bin`)])
@@ -78,6 +78,7 @@ function navodIkona(){
 }
 export async function stranka(koren){
  if(NEJDE){koren.innerHTML=`<div class="hlava"><h1>Otevřete Archu v běžném okně</h1><p class="uvod">Tohle okno ukládání nedovolí. Nejspíš je soukromé (anonymní), uvnitř jiné aplikace, nebo je prohlížeč starý.</p></div>`+kroky([`Zkopírujte si odkaz.`,`Otevřete ${IOS?'<b>Safari</b>':'<b>Chrome</b>'} a běžné okno.`,'Vložte odkaz nahoru do řádku s adresou a otevřete ho.'])+`<div class="rada"><button class="tl hlavni obri" id="kopie">Zkopírovat odkaz</button><a class="tl" href="__ZAKLAD__/archa-na-papir.pdf">Archa na papír (PDF)</a></div>`;$('#kopie').onclick=kopie;return}
+ if(ikona())uloz('uvitani',true)
  const vic=ikona(),s=await stav().catch(()=>({})),maIkonu=vic||cti('ikona',false),jinde=!vic&&(IOS||SAFARI)
  const hl=(h,p)=>`<div class="hlava"><h1>${h}</h1><p class="uvod">${p}</p></div>`
  const dalsi=`<section class="oddil"><h2>Pošlete ji rodině</h2><p class="uvod">Každý si ji uloží sám do svého telefonu.</p><div class="rada" style="margin:.9rem 0"><button class="tl hlavni" id="poslat">${ik('users')}Poslat odkaz</button></div><p class="mono odkaz">${esc(ADRESA.replace(/^https?:\/\//,''))}</p><img class="qr" src="/web/qr.png" width="190" height="190" alt="QR kód s odkazem na Archu"><p class="poz">Druhý telefon stačí namířit fotoaparátem na tento kód.</p></section>
