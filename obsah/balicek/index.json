@@ -1,6 +1,6 @@
 {
   "verze": 1,
-  "vytvoreno": "2026-12-25T03:33:12Z",
+  "vytvoreno": "2026-12-25T03:59:21Z",
   "polozky": [
     {
       "id": "rodinny-plan",
@@ -11,7 +11,7 @@
       "zdroj": "Vlastní šablona ARCHA",
       "url": null,
       "vydano": null,
-      "ulozeno": "2026-12-25T03:33:12Z",
+      "ulozeno": "2026-12-25T03:59:21Z",
       "soubor": "data/plan.txt",
       "licence": "Vlastní obsah ARCHA (CC0)",
       "demo": false
@@ -25,7 +25,7 @@
       "zdroj": "Vlastní obsah ARCHA",
       "url": null,
       "vydano": null,
-      "ulozeno": "2026-12-25T03:33:12Z",
+      "ulozeno": "2026-12-25T03:59:21Z",
       "soubor": "data/checklist.txt",
       "licence": "Vlastní obsah ARCHA (CC0)",
       "demo": false
@@ -39,7 +39,7 @@
       "zdroj": "Vlastní obsah ARCHA",
       "url": null,
       "vydano": null,
-      "ulozeno": "2026-12-25T03:33:12Z",
+      "ulozeno": "2026-12-25T03:59:21Z",
       "soubor": "data/mapa-cr-schema.png",
       "licence": "Vlastní obsah ARCHA (CC0)",
       "demo": false
@@ -53,7 +53,7 @@
       "zdroj": "Vlastní šablona ARCHA",
       "url": null,
       "vydano": null,
-      "ulozeno": "2026-12-25T03:33:12Z",
+      "ulozeno": "2026-12-25T03:59:21Z",
       "soubor": "data/plan.txt",
       "licence": "Vlastní obsah",
       "demo": true

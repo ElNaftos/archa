@@ -17,10 +17,12 @@ const uklid=()=>{
  $$('[data-cti]').forEach(b=>{b.innerHTML=ik('volume-2')+(b.dataset.cti||'Přečíst nahlas');b.setAttribute('aria-pressed','false')})
 }
 export function ticho(){beh++;zv.pause();if(mluvi)speechSynthesis.cancel();mluvi=false;cil=null;uklid()}
-const nahravka=t=>new Promise((ok,ne)=>{
+/** iPhone neumí zvuk z uloženého balíčku pustit přímo, proto se nahrávka nejdřív načte celá. */
+let minuly='';const adresa=async u=>{if(!('mobil' in document.documentElement.dataset))return u;const r=await fetch(u);if(!r.ok)throw 0;if(minuly)URL.revokeObjectURL(minuly);return minuly=URL.createObjectURL(await r.blob())}
+const nahravka=async t=>{const u=await adresa('/web/zvuk/'+klic(t)+'.m4a');return new Promise((ok,ne)=>{
  zv.onended=ok;zv.onerror=ne;zv.onpause=()=>{if(!zv.ended)ok()}
- zv.src='/web/zvuk/'+klic(t)+'.m4a';zv.preservesPitch=true;zv.defaultPlaybackRate=zv.playbackRate=cti('tempo',1);zv.play().catch(ne)
-})
+ zv.src=u;zv.preservesPitch=true;zv.defaultPlaybackRate=zv.playbackRate=cti('tempo',1);zv.play().catch(ne)
+})}
 const rec=t=>new Promise((ok,ne)=>{
  const h=mistni();if(!h)return ne()
  const u=new SpeechSynthesisUtterance(t);u.voice=h;u.lang='cs-CZ';u.rate=.88*cti('tempo',1);u.onend=ok;u.onerror=ok;mluvi=true;speechSynthesis.speak(u)

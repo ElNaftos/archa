@@ -1,6 +1,18 @@
 # Archa
 
-**Krizový portál do vašeho počítače, který funguje i bez internetu.** Stáhnete ho teď, dokud síť jede. Když vypadne proud, operátor nebo internet, otevřete ho v notebooku stejně jako jindy.
+**Co dělat v nouzi, krok za krokem a česky. Funguje i bez internetu.** Uložíte si ji teď, dokud síť jede. Když vypadne proud, operátor nebo internet, otevřete ji stejně jako jindy.
+
+# 👉 [Otevřít a uložit Archu](https://elnaftos.github.io/archa/)
+
+Pro iPhone, Android i počítač. Zdarma, bez přihlášení a bez instalace z obchodu.
+
+**Android a počítač (Chrome nebo Edge):** otevřete odkaz, napište svou obec a klepněte na **Uložit Archu**.
+
+**iPhone:** otevřete odkaz v Safari, klepněte na **Sdílet** a **Přidat na plochu**. Potom otevřete Archu z nové ikony a klepněte na **Stáhnout Archu**.
+
+Stáhne se asi 150 MB, nejlépe přes Wi-Fi. **Potom zapněte režim Letadlo a zkuste ji otevřít.** Jen tak budete vědět, že je připravená.
+
+Vytiskněte si i [Archu na papír](https://elnaftos.github.io/archa/archa-na-papir.pdf) (asi 16 stran). Vybitý telefon nepomůže.
 
 ![Úvodní stránka Archy](docs/domu.jpg)
 
@@ -10,11 +22,13 @@
 - **Co se děje?** Osm velkých tlačítek na úvodu. Archa se zeptá a vede vás krok za krokem.
 - **Čtení nahlas:** česky a bez internetu, i pomaleji.
 - **Krizové plány:** 32 postupů krok za krokem, například výpadek proudu, voda, těžké krvácení, radiace nebo ukrytí.
-- **Mapa Česka bez signálu:** ulice, nemocnice, lékárny, studny, úkryty, místa z Wikipedie a trasa pěšky, na kole i autem.
-- **Knihy a návody:** česká Wikipedie, lékařská WikiSkripta a návody na opravy z iFixitu, z toho 17 v češtině.
+- **Mapa Česka bez signálu:** ulice, nemocnice, lékárny, studny a úkryty. Trasu a místa z Wikipedie umí jen velká Archa.
+- **Knihy a návody:** 17 českých návodů na opravy a 140 vybraných článků z Wikipedie. Velká Archa má Wikipedii celou.
 - **Moje rodina:** rodinné kontakty a místo setkání. Zůstávají jen ve vašem prohlížeči, nikam se neposílají.
 
-## Jak si ji stáhnout
+## Velká Archa do počítače
+
+Pro ty, kdo se v počítači vyznají. Navíc umí celou Wikipedii, lékařská WikiSkripta, tisíce návodů na opravy, plánování trasy a mapy okolních zemí. Pro většinu lidí stačí verze z odkazu nahoře.
 
 1. Stáhněte **[archa.zip](https://github.com/ElNaftos/archa/releases/latest/download/archa.zip)** a rozbalte ho. Ve Windows klikněte pravým tlačítkem a zvolte **Extrahovat vše**.
 2. Dvojklikem spusťte **Spustit Archu - Windows** nebo **Spustit Archu - Mac**. V Linuxu spusťte `./spustit.sh`.
@@ -42,7 +56,7 @@ Archa není podepsaná placeným vývojářským certifikátem, proto se systém
 
 Spusťte **Spustit Archu i pro telefony**. Telefony na stejné Wi-Fi pak Archu otevřou podle QR kódu, který najdete v části Moje rodina. Router i počítač musí mít proud. Zapínejte to jen v síti, které věříte.
 
-Bez počítače pomůže [kapesní verze](https://github.com/ElNaftos/archa/releases/latest/download/archa-do-telefonu.html). Je to jeden soubor se základními návody a čísly, který si uložíte do telefonu.
+Sami si do telefonu uložte Archu z [odkazu nahoře](https://elnaftos.github.io/archa/). Kdyby to na starém telefonu nešlo, pomůže [kapesní verze](https://github.com/ElNaftos/archa/releases/latest/download/archa-do-telefonu.html). Je to jeden soubor se základními návody a čísly, který si uložíte do telefonu.
 
 ## Než se na ni spolehnete
 
@@ -51,7 +65,8 @@ Bez počítače pomůže [kapesní verze](https://github.com/ElNaftos/archa/rele
 - Ani ostatní plány odborník jako celek neschválil. Archu zatím nezkoušeli skuteční senioři.
 - Hlas je počítačový. Když něčemu nerozumíte, přečtěte si text na obrazovce.
 - Mapa neví o jednosměrkách, uzavírkách ani zničených mostech. Seznam úkrytů je velmi neúplný.
-- Data odpovídají prosinci 2026 a sama se neaktualizují.
+- Data odpovídají prosinci 2026.
+- Verze do telefonu prošla zkouškou bez internetu v prohlížečových jádrech Chrome a Safari na počítači. Na skutečném iPhonu a Androidu ji zatím nikdo nezkoušel, proto ji po uložení opravdu vyzkoušejte v režimu Letadlo.
 
 Našli jste chybu? [Napište ji sem](https://github.com/ElNaftos/archa/issues). U zdravotních rad prosím přidejte zdroj.
 

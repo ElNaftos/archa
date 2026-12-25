@@ -149,3 +149,4 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:.6rem .8
 .druh{margin-top:1.8rem}.dalsi-zpravy>summary{cursor:pointer;min-height:52px;display:flex;align-items:center;font-weight:600;color:var(--odkaz)}
 .specha{margin:12px 0 4px;padding:10px 14px;border-left:4px solid var(--cerv);font-weight:600}
 .specha a{display:inline-block;padding:6px 4px;min-height:32px}
+[hidden]{display:none!important}

@@ -1,0 +1,30 @@
+name: Zveřejnit Archu pro telefon
+# Hotový web se sestaví na počítači (vydej_mobil.py) a nahraje k vydání jako archa-web.tar. Tady se jen vystaví.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment:
+      name: github-pages
+      url: ${{ steps.nasazeni.outputs.page_url }}
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download data-2026-12 -R "$GITHUB_REPOSITORY" -p archa-web.tar
+          mkdir web && tar -xf archa-web.tar -C web && rm archa-web.tar
+          test -f web/sw.js && test -f web/index.html
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: web
+      - id: nasazeni
+        uses: actions/deploy-pages@v4

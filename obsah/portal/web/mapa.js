@@ -1,5 +1,5 @@
 // Offline mapa: vektorový podklad, nejbližší pomoc, trasy, vlastní body.
-import {$,$$,esc,ik,cti,uloz,api,rekni,delka,smer,seznam,naseptavac,domov} from '/web/app.js'
+import {$,$$,esc,ik,cti,uloz,api,rekni,delka,smer,seznam,naseptavac,domov,MOBIL} from '/web/app.js'
 import * as ML from '/web/vendor/maplibre-gl.mjs'
 ML.setWorkerUrl('/web/vendor/maplibre-gl-worker.mjs')
 await new Promise((ok,ne)=>{const s=document.createElement('script');s.src='/web/vendor/basemaps.js';s.onload=ok;s.onerror=ne;document.head.append(s)})
@@ -22,10 +22,13 @@ function styl(){
  const det=L('cesko',l=>l.type!=='background'&&!(l.maxzoom<=11)).map(l=>({...l,id:'c-'+l.id,minzoom:Math.max(l.minzoom||0,11)}))
  const v=[...pre.filter(l=>l.type!=='symbol'),...det.filter(l=>l.type!=='symbol'),...pre.filter(l=>l.type==='symbol'),...det.filter(l=>l.type==='symbol')]
  const zdroj=(n,a,b,bounds)=>({type:'vector',tiles:[u+'/dlazdice/'+n+'/{z}/{x}/{y}'],minzoom:a,maxzoom:b,bounds,attribution:'© OpenStreetMap, Protomaps'})
- return{version:8,glyphs:u+'/web/vendor/fonts/{fontstack}/{range}.pbf',sprite:u+'/web/vendor/sprites/'+(tma?'dark':'light'),sources:{evropa:zdroj('evropa',0,10,[5.5,45.5,25,55.5]),cesko:zdroj('cesko',11,15,[12.05,48.5,18.9,51.1])},layers:v}
+ return{version:8,glyphs:u+'/web/vendor/fonts/{fontstack}/{range}.pbf',sprite:u+'/web/vendor/sprites/'+(tma?'dark':'light'),sources:{evropa:zdroj('evropa',0,10,[5.5,45.5,25,55.5]),cesko:zdroj('cesko',11,MOBIL?14:15,[12.05,48.5,18.9,51.1])},layers:v}
 }
 const CS={'NavigationControl.ZoomIn':'Přiblížit','NavigationControl.ZoomOut':'Oddálit','NavigationControl.ResetBearing':'Natočit na sever','Popup.Close':'Zavřít','ScaleControl.Meters':'m','ScaleControl.Kilometers':'km','Map.Title':'Mapa','AttributionControl.ToggleAttribution':'Zdroje mapy','GeolocateControl.FindMyLocation':'Kde jsem','GeolocateControl.LocationNotAvailable':'Poloha není dostupná'}
-const nova=(el,o)=>new ML.Map({container:el,style:styl(),locale:CS,attributionControl:{compact:true},maxZoom:18.5,minZoom:4.5,maxBounds:[[2,43.5],[28,57.5]],fadeDuration:0,...o})
+// V Safari se pomocné vlákno mapy k offline úložišti nedostane, dlaždice proto v telefonu načítá stránka.
+if(MOBIL)ML.addProtocol('archa',async(p,ac)=>{const r=await fetch(p.url.replace(/^archa:/,location.protocol),{signal:ac.signal});if(!r.ok)throw Object.assign(new Error('Chybí '+r.status),{status:r.status});return{data:p.type==='json'?await r.json():await r.arrayBuffer()}})
+const pres=(url,typ)=>typ==='Tile'||typ==='Source'?{url:new URL(url,location.href).href.replace(/^https?:/,'archa:')}:undefined
+const nova=(el,o)=>new ML.Map({container:el,...(MOBIL?{transformRequest:pres}:{}),style:styl(),locale:CS,attributionControl:{compact:true},maxZoom:18.5,minZoom:4.5,maxBounds:[[2,43.5],[28,57.5]],fadeDuration:0,...o})
 const znacka=b=>{const e=document.createElement('div');e.style.cssText=`width:22px;height:22px;border-radius:50%;background:${b};border:4px solid #fff;box-shadow:0 1px 6px #0007`;return e}
 export function mini(el,d){
  try{const m=nova(el,{center:[d.x,d.y],zoom:12.6,interactive:false,attributionControl:false});new ML.Marker({element:znacka('#a83f2c')}).setLngLat([d.x,d.y]).addTo(m);return m}catch{el.innerHTML='<p style="padding:1.2rem">Náhled mapy tento prohlížeč nezobrazí.</p>';return null}
@@ -35,10 +38,10 @@ const cas=m=>m<60?m+' min':Math.floor(m/60)+' h '+(m%60?m%60+' min':'')
 
 export function mapa(koren,par){
  const cis=par.split(',').map(Number),bodP=cis.length>=3&&cis.slice(0,3).every(isFinite)?cis:null,d=domov(),pohled=cti('pohled',null)
- let zal=par==='trasa'?'trasa':par==='nejblizsi'||!bodP?'nejblizsi':'nejblizsi'
+ let zal=par==='trasa'&&!MOBIL?'trasa':par==='nejblizsi'||!bodP?'nejblizsi':'nejblizsi'
  const od={misto:{n:d.n,x:d.x,y:d.y},kam:null},vrstvy=new Set(cti('vrstvy2',[8]).map(Number)),body=cti('pins',[])
  koren.innerHTML=`<div class="mapa"><aside class="bok" aria-label="Ovládání mapy"><h1 class="jenTisk">Mapa a trasa</h1><div id="najdi" class="bezTisku"></div>
- <div class="zalozky" role="tablist">${[['nejblizsi','Nejbližší'],['trasa','Trasa'],['vrstvy','Vrstvy'],['body','Body']].map(([k,n])=>`<button role="tab" data-z="${k}">${n}</button>`).join('')}</div><div id="obsahBoku"></div></aside>
+ <div class="zalozky" role="tablist">${[['nejblizsi','Nejbližší'],['trasa','Trasa'],['vrstvy','Vrstvy'],['body','Body']].filter(x=>!MOBIL||x[0]!=='trasa').map(([k,n])=>`<button role="tab" data-z="${k}">${n}</button>`).join('')}</div><div id="obsahBoku"></div></aside>
  <div class="plocha"><div id="mapa"></div><div class="naMape"><button class="tl" id="kde">${ik('locate-fixed')}Kde jsem</button><button class="tl" data-tisk aria-label="Vytisknout mapu">${ik('printer')}</button></div></div></div>`
  let m;try{m=nova('mapa',{center:bodP?[bodP[1],bodP[0]]:pohled?.slice(0,2)||[d.x,d.y],zoom:bodP?.[2]||pohled?.[2]||13,canvasContextAttributes:{preserveDrawingBuffer:true}})}
  catch{$('#mapa').innerHTML='<p style="padding:2rem;max-width:34rem">Tento prohlížeč neumí vykreslit mapu (chybí WebGL). Trasy a nejbližší místa vlevo fungují i bez ní. Zkuste novější Chrome, Safari nebo Firefox.</p>';m=null}
@@ -57,7 +60,7 @@ export function mapa(koren,par){
  // --- bublina ---
  function otevri(p,f){
   pop?.remove();const druh=f?.k&&DRUHY[f.k],el=document.createElement('div')
-  el.innerHTML=`<h3>${esc(f?.n||druh?.[2]||'Zvolené místo')}</h3>${f?.n&&druh?`<div>${f.cesta?esc(f.d||druh[2]):esc(druh[2])+(f.d?', '+esc(f.d):'')}</div>`:''}${POZN[f?.k]?`<div style="color:var(--ink2);margin-top:.3rem">${POZN[f.k]}</div>`:''}<div class="mono" style="color:var(--ink2);margin-top:.3rem">${p.lat.toFixed(5)}, ${p.lng.toFixed(5)}</div><div class="rada">${f?.cesta?`<a class="tl hlavni" href="#clanek/wiki/${esc(encodeURIComponent(f.cesta))}">${ik('book-open')}Přečíst článek</a>`:''}<button class="tl ${f?.cesta?'':'hlavni'}" data-a="sem">Trasa sem</button><button class="tl" data-a="odtud">Odtud</button><button class="tl" data-a="okoli">Co je blízko</button><button class="tl" data-a="uloz">Uložit bod</button></div>`
+  el.innerHTML=`<h3>${esc(f?.n||druh?.[2]||'Zvolené místo')}</h3>${f?.n&&druh?`<div>${f.cesta?esc(f.d||druh[2]):esc(druh[2])+(f.d?', '+esc(f.d):'')}</div>`:''}${POZN[f?.k]?`<div style="color:var(--ink2);margin-top:.3rem">${POZN[f.k]}</div>`:''}<div class="mono" style="color:var(--ink2);margin-top:.3rem">${p.lat.toFixed(5)}, ${p.lng.toFixed(5)}</div><div class="rada">${f?.cesta?`<a class="tl hlavni" href="#clanek/wiki/${esc(encodeURIComponent(f.cesta))}">${ik('book-open')}Přečíst článek</a>`:''}${MOBIL?'':`<button class="tl ${f?.cesta?'':'hlavni'}" data-a="sem">Trasa sem</button><button class="tl" data-a="odtud">Odtud</button>`}<button class="tl" data-a="okoli">Co je blízko</button><button class="tl" data-a="uloz">Uložit bod</button></div>`
   const misto={n:f?.n||druh?.[2]||p.lat.toFixed(4)+', '+p.lng.toFixed(4),x:p.lng,y:p.lat}
   el.onclick=e=>{const a=e.target.closest('[data-a]')?.dataset.a;if(!a)return
    if(a==='sem'){od.kam=misto;prepni('trasa');spocti()}if(a==='odtud'){od.misto=misto;prepni('trasa');if(od.kam)spocti()}
@@ -140,7 +143,7 @@ export function mapa(koren,par){
    $$('[data-r]',bok).forEach(b=>b.onclick=()=>{rezim=b.dataset.r;uloz('rezim',rezim);$$('[data-r]',bok).forEach(x=>x.setAttribute('aria-pressed',x===b));spocti()});if(od.kam)spocti()
   },
   vrstvy(){
-   bok.innerHTML=`<p class="poz" style="margin:0 0 .4rem">Co se má na mapě ukazovat.</p>`+Object.entries(DRUHY).map(([k,[n,b]])=>`<label class="vrstva zaskrt"><i style="--b:${b}"></i><span>${n}</span><input type="checkbox" value="${k}" ${vrstvy.has(+k)?'checked':''}></label>`).join('')+'<p class="poz">Kryty: ověřené seznamy máme jen pro části Prahy, Bratislavu a Polsko. Jinde se ptejte obecního úřadu, nejbližší ochranu dá sklep nebo podzemní garáž.</p><p class="poz">Podrobný podklad pokrývá Česko a pohraničí. Zbytek střední Evropy je přehledový.</p>'
+   bok.innerHTML=`<p class="poz" style="margin:0 0 .4rem">Co se má na mapě ukazovat.</p>`+Object.entries(DRUHY).filter(([k])=>!MOBIL||k!=='99').map(([k,[n,b]])=>`<label class="vrstva zaskrt"><i style="--b:${b}"></i><span>${n}</span><input type="checkbox" value="${k}" ${vrstvy.has(+k)?'checked':''}></label>`).join('')+'<p class="poz">Kryty: ověřené seznamy máme jen pro části Prahy, Bratislavu a Polsko. Jinde se ptejte obecního úřadu, nejbližší ochranu dá sklep nebo podzemní garáž.</p><p class="poz">'+(MOBIL?'Uložená je podrobná mapa kolem vaší obce a přehled zbytku Česka. Další místo přidáte v nabídce <a href="#ulozit">Uložit Archu</a>.':'Podrobný podklad pokrývá Česko a pohraničí. Zbytek střední Evropy je přehledový.')+'</p>'
    bok.onchange=e=>{if(e.target.type!=='checkbox')return;const k=+e.target.value;e.target.checked?vrstvy.add(k):vrstvy.delete(k);uloz('vrstvy2',[...vrstvy]);nactiVrstvy()}
   },
   body(){
