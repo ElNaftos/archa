@@ -229,7 +229,11 @@ def postav(k):
 def na_misto(tmp,cil):
     """Nejdřív opravdu zapsat na disk, potom přejmenovat. Výpadek proudu pak nenechá poloviční soubor."""
     with open(tmp,'rb+') as f: os.fsync(f.fileno())
-    os.replace(tmp,cil)
+    for pokus in range(90):                     # Windows nepustí výměnu, dokud má běžící Archa starý soubor otevřený
+        try: return os.replace(tmp,cil)
+        except PermissionError:
+            if pokus==89: raise
+            time.sleep(1)
 
 # ---------- články na mapě ----------
 _geo=re.compile(rb'<meta name="geo\.position" content="(-?[\d.]+);(-?[\d.]+)"')
@@ -268,11 +272,15 @@ def na_mape(x0,y0,x1,y1,limit=60):
     s=_db.__dict__.setdefault('s',{})
     if 'poloha' not in s: s['poloha']=sqlite3.connect(f.as_uri()+'?mode=ro&immutable=1',uri=True)
     try: rady=s['poloha'].execute('select b.cesta,b.titul,b.uryvek,b.x,b.y from r join b on b.id=r.id where r.x0>=? and r.x1<=? and r.y0>=? and r.y1<=? order by b.delka desc limit ?',(x0,x1,y0,y1,limit)).fetchall()
-    except sqlite3.Error: return []
+    except sqlite3.Error: zavri(); return []
     return [dict(zip(('cesta','titul','uryvek','x','y'),r)) for r in rady]
 
 # ---------- hledání ----------
 _db=threading.local()
+def zavri():
+    """Zavře rejstříky tohoto vlákna. Na Windows by otevřený soubor nešel vyměnit za opravený."""
+    s=_db.__dict__.pop('s',{})
+    for d in s.values(): d.close()
 def spoj(k):
     s=_db.__dict__.setdefault('s',{})
     if k not in s:
@@ -288,7 +296,7 @@ def kmen(w): return w if len(w)<5 or w[-1].isdigit() else w[:-1] if len(w)<8 els
 def hledej(k,q,limit=8):
     """Vadný index jedné knihy nesmí vypnout hledání v ostatních."""
     try: return _hledej(k,q,limit)
-    except sqlite3.Error: return []
+    except sqlite3.Error: zavri(); return []
 def _hledej(k,q,limit):
     d=spoj(k)
     if d is None: return []
@@ -334,7 +342,7 @@ def stav():
     out=[]
     for k,v in KNIHY.items():
         try: d=spoj(k); m=dict(d.execute('select k,v from m')) if d else {}
-        except sqlite3.Error: m={}
+        except sqlite3.Error: zavri(); m={}
         out.append(dict(id=k,nazev=v['nazev'],popis=v['popis']+({True:' s obrázky',False:' bez obrázků'}['_maxi_' in soubor(k).name] if k=='wiki' and soubor(k) else ''),licence=v['licence'],web=v['web'],je=bool(soubor(k)),clanku=m.get('clanku',0),datum=m.get('datum')))
     return out
 

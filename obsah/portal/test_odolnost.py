@@ -27,6 +27,29 @@ class Server(unittest.TestCase):
                 kod,b=s.g('/api/stav'); s.assertEqual(kod,200); s.assertEqual(json.loads(b)['archa'],2)
                 kod,b=s.g('/api/hledat?q=voda'); s.assertEqual(kod,200); s.assertTrue(all(v==[] for v in json.loads(b)['knihy'].values()))
                 s.assertEqual(s.g('/api/clanky?x0=14&y0=49&x1=15&y1=50'),(200,b'[]'))
+            # Po odpovědi nesmí zůstat rejstřík otevřený, jinak ho na Windows nejde vyměnit za opravený.
+            for f in (*Path(t).glob('*.idx'),Path(t)/'wiki-poloha.db'):
+                novy=Path(t)/'novy.tmp'; novy.write_bytes(b'novy')
+                with mock.patch.object(knihovna.time,'sleep',lambda x,spi=time.sleep: spi(x/20)): knihovna.na_misto(novy,f)
+                s.assertEqual(f.read_bytes(),b'novy')
+    def test_rejstriky_se_zavrou(s):
+        class D:
+            zavreno=0
+            def execute(self,*a): raise sqlite3.DatabaseError
+            def close(self): D.zavreno+=1
+        with mock.patch.object(knihovna.sqlite3,'connect',lambda *a,**k:D()), mock.patch.object(knihovna,'index',lambda k:Path(__file__)): knihovna.hledej('wiki','voda')
+        s.assertEqual(D.zavreno,1); zavreni=threading.Event()
+        puvodni=knihovna.zavri
+        with mock.patch.object(knihovna,'zavri',lambda:(puvodni(),zavreni.set())): s.g('/api/stav'); s.assertTrue(zavreni.wait(5),'po konci spojení se rejstříky nezavřely')
+    def test_vymena_pocka_na_otevreny_soubor(s):
+        with tempfile.TemporaryDirectory() as t:
+            a,b=Path(t)/'a',Path(t)/'b'; a.write_bytes(b'nova'); b.write_bytes(b'stara'); prava=os.replace; pokusy=[]
+            def zamceno(x,y):
+                pokusy.append(1)
+                if len(pokusy)<3: raise PermissionError(13,'používá jiný program')
+                prava(x,y)
+            with mock.patch.object(knihovna.os,'replace',zamceno), mock.patch.object(knihovna.time,'sleep',lambda x:None): knihovna.na_misto(a,b)
+            s.assertEqual((len(pokusy),b.read_bytes()),(3,b'nova'))
     def test_vadna_mapova_data_nevezmou_radio(s):
         @contextlib.contextmanager
         def vadna(z): raise sqlite3.DatabaseError('file is not a database'); yield
@@ -73,8 +96,9 @@ class Instalator(unittest.TestCase):
                 self.send_response(206); self.send_header('Content-Length',str(len(my.data)-od)); self.end_headers(); self.wfile.write(d); self.close_connection=True
         s.s=http.server.ThreadingHTTPServer(('127.0.0.1',0),H); threading.Thread(target=s.s.serve_forever,daemon=True).start()
         s.f=dict(nazev='zkouška',kam='data/x.bin',url=f'http://127.0.0.1:{s.s.server_port}/x',velikost=len(s.data),sha256=hashlib.sha256(s.data).hexdigest(),sada='zaklad')
-        s.p=[mock.patch.object(instalace,'KOREN',s.k),mock.patch.object(instalace,'VOLBA',s.k/'volba.txt'),mock.patch.object(instalace,'DATA',{'soubory':[s.f,{**s.f,'kam':'data/y.bin'}],'prirucky':[],'knihy':{}}),mock.patch.object(instalace.time,'sleep',lambda x:None),mock.patch.object(sys,'argv',['x','zaklad'])]
+        s.p=[mock.patch.object(instalace,'KOREN',s.k),mock.patch.object(instalace,'VOLBA',s.k/'volba.txt'),mock.patch.object(instalace,'DATA',{'soubory':[s.f,{**s.f,'kam':'data/y.bin'}],'prirucky':[],'knihy':{}}),mock.patch.object(instalace.time,'sleep',lambda x:None),mock.patch.object(sys,'argv',['x','zaklad']),mock.patch.dict(os.environ)]
         for x in s.p: x.start()
+        os.environ.pop('ARCHA_JEN_PRIPRAV',None)          # automat na GitHubu ji má nastavenou, člověk ne
     def tearDown(s):
         for x in s.p: x.stop()
         s.s.shutdown(); s.s.server_close(); s.t.cleanup()
@@ -88,6 +112,7 @@ class Instalator(unittest.TestCase):
         for rezim in ('nesmysl','prazdno'):
             s.rezim=rezim; s.dotazu=0; r,o=s.spust(); s.assertEqual(r,0); s.assertIn('s tím, co už má',o); s.assertLessEqual(s.dotazu,3)
         s.s.server_close(); r,o=s.spust(); s.assertEqual(r,0)
+        os.environ['ARCHA_JEN_PRIPRAV']='1'; r,o=s.spust(); s.assertEqual(r,3)          # automat naopak nesmí projít bez dat
     def test_jiny_obsah_se_neprijme(s):
         s.rezim='jine'; r,o=s.spust(); s.assertFalse((s.k/'data/x.bin').exists()); s.assertIn('poškozený',o)
     def test_plny_disk(s):

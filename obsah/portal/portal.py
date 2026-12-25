@@ -70,6 +70,9 @@ class Obsluha(BaseHTTPRequestHandler):
     timeout=60          # telefon, který usnul nebo odešel z dosahu, nesmí držet spojení navždy
     odeslano=False
     def log_message(self,*a): pass
+    def finish(self):
+        try: super().finish()
+        finally: knihovna.zavri()
     def povoleno(self):
         h=(self.headers.get('Host') or '').rsplit(':',1)[0]
         return h in ('127.0.0.1','localhost') or bool(self.server.sdileni and h==urlsplit(self.server.sdileni).hostname)
